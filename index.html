@@ -356,6 +356,8 @@ td{padding:12px 14px;border-bottom:1px solid #EFE8D6;vertical-align:middle}
 .renewc{display:flex;flex-wrap:wrap;gap:14px;align-items:center;border:2px solid #E0C27F;background:#FFFBEF}.fcode{font-size:20px;font-weight:700;letter-spacing:.08em;background:#F3EEE1;border:1px dashed #C9A24B;border-radius:10px;padding:6px 14px;color:var(--navy)}
 .ibars{display:flex;align-items:flex-end;gap:3px;height:120px;margin:12px 0 6px}.ibar{flex:1;background:var(--navy2,#24396A);border-radius:3px 3px 0 0;min-height:2px}
 .dself{display:inline-block;background:#E8EEF8;color:#1F3B6B;border-radius:99px;padding:1px 8px;font-size:12px;font-weight:700;margin-right:2px}
+@media (min-width:640px){.dgrid .dt-mind{grid-column:1/-1}}
+@media (min-width:1000px){.dgrid .dt-mind{grid-column:1/-1}}
 </style>
 <style>
 .loading{display:flex;align-items:center;justify-content:center;gap:12px;padding:60px 20px;color:var(--soft);font-size:16px}
@@ -464,13 +466,15 @@ const IC={
  phy:'<circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/>',
  chem:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/>',
  sci:'<path d="M12 21c-4.5 0-8-3.2-8-8 5 0 8 3 8 8zM12 21c4.5 0 8-3.2 8-8-5 0-8 3-8 8z"/><path d="M12 21V9"/><circle cx="12" cy="6" r="3"/>',
- eng:'<path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M18 20h2V7M8 9h6M8 13h6"/>'};
+ eng:'<path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M18 20h2V7M8 9h6M8 13h6"/>',
+ mind:'<path d="M8 21V3M16 21V3M8 7h8M8 12h8M8 17h8"/><path d="M19 3l.8 1.6 1.7.3-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.3z"/>'};
 const DRAWERS=[
  ['math','Mathematics','SAT, CBSE, US Common Core, IB, MYP, AP Calculus, IGCSE, A Level and more','#A87A22'],
  ['phy','Physics','AP Physics 1, 2 and C, and Physics Mastery for JEE & NEET (Class 11–12)','#17707C'],
  ['chem','Chemistry','AP, IB Diploma, IGCSE and Ontario Grade 11–12','#8C3A68'],
  ['sci','Science','School science, board by board','#3F7A3A'],
- ['eng','English','Self-paced: US Common Core Grades 6–12 and AP English Language','#3A5BA0']];
+ ['eng','English','Self-paced: US Common Core Grades 6–12 and AP English Language','#3A5BA0'],
+ ['mind','Mind Lab','Reasoning & Aptitude for SSC, Banking, Railways, Teaching and CAT · self-paced','#6B3FA0']];
 const BOARDS=[
  ['sat','SAT','Digital SAT learning plan and full-length tests','#B5532E'],
  ['cbse','CBSE','Classes 6 to 12, from Foundation to Board level','#1F3B6B'],
@@ -482,12 +486,14 @@ const BOARDS=[
  ['alevel','A Level','Cambridge and Edexcel A Level','#5B6B2E'],
  ['more','College, Ontario & more','College calculus, Ontario, MAT and extra practice','#655D4C']];
 function subjOf(p){ const id=p.id||'', n=(p.name||'')+' '+(p.board||'');
+  if(/^MIND/.test(id)||p.group==='Mind Lab') return 'mind';
   if(/english/i.test(n)||/^ENG/.test(id)) return 'eng';
   if(/physics/i.test(n)||/^APPHY/.test(id)) return 'phy';
   if(/chemistry/i.test(n)||/^APCHEM/.test(id)) return 'chem';
   if(/science|biology/i.test(n)||/^SCI/.test(id)) return 'sci';
   return 'math'; }
 function bLabel(p){ const n=(p.name||'')+' '+(p.board||'');
+  if(p.group==='Mind Lab'||/^MIND/.test(p.id||'')) return 'Reasoning & Aptitude';
   if(/JEE|NEET|Verma/i.test(n)) return 'JEE & NEET'; if(/Ontario/i.test(n)) return 'Ontario';
   return {sat:'SAT',cbse:'CBSE',uscc:'US school',ib:'IB Diploma',myp:'IB MYP',ap:'AP',igcse:'IGCSE',alevel:'A Level',more:'More'}[boardOf(p)]||'More'; }
 const BORDER=['CBSE','JEE & NEET','IB MYP','IB Diploma','IGCSE','A Level','AP','US school','Ontario','SAT','More'];
@@ -502,6 +508,7 @@ function boardOf(p){ const id=p.id||'', b=p.board||'', n=(p.name||'')+' '+b;
   if(/^AP|Honors/.test(b)||/^CALC-(APPRE|APAB|APBC|PRE)$/.test(id)) return 'ap';
   return 'more'; }
 function subOf(p,k){ const n=p.name;
+  if(k==='mind') return 'Reasoning & Aptitude';
   if(k==='phy'||k==='chem'||k==='sci'||k==='eng') return bLabel(p);
   if(k==='cbse'){ const c=cbseClass(p); return c<90?'Classes 6 to 8':c<100?'Class 9':c<110?'Class 10':'Classes 11 and 12'; }
   if(k==='sat') return /Plan/i.test(n)?'Learning plan':'Full-length tests';
@@ -754,7 +761,7 @@ function planCard(k,tag,title,sub,list,cta,feat){ const fee=(SITE.fees||{})[k]; 
 function homeView(){
   const ps=(catalog||[]), sheets=ps.reduce((t,p)=>t+(+p.count||0),0);
   const boards=ps.length? BOARDS.filter(([k])=>ps.some(p=>subjOf(p)==='math'&&boardOf(p)===k)).map(x=>x[1].replace(' & Pre-calculus','').replace('College, Ontario & more','College')) .concat(ps.some(p=>/^AP/.test(p.board||'')&&subjOf(p)!=='math')?['AP Physics','AP Chemistry']:[]) : [];
-  const opts=ps.length? BOARDS.filter(([k])=>ps.some(p=>subjOf(p)==='math'&&boardOf(p)===k)).map(x=>'Maths · '+x[1]).concat(['Physics','Chemistry']).concat(ps.filter(p=>subjOf(p)==='eng').length?['English (self-paced)']:[]) : ['Mathematics','Physics','Chemistry'];
+  const opts=ps.length? BOARDS.filter(([k])=>ps.some(p=>subjOf(p)==='math'&&boardOf(p)===k)).map(x=>'Maths · '+x[1]).concat(['Physics','Chemistry']).concat(ps.filter(p=>subjOf(p)==='eng').length?['English (self-paced)']:[]).concat(ps.filter(p=>subjOf(p)==='mind').length?['Mind Lab · Reasoning (self-paced)']:[]) : ['Mathematics','Physics','Chemistry'];
   const how=[['Learn the idea','Each chapter opens with clear theory and worked examples, written for your board.'],['Practise each objective','Practice is grouped by learning objective, with worked solutions, so you build one skill at a time.'],['Test yourself','Timed tests with one attempt each show what you can really do, without second chances.'],['See your report','Scores by chapter and objective show strengths and the exact next step. Parents get reports weekly, fortnightly or monthly.']];
   return siteNav()+`<section class="lhero phero"><div class="sci" aria-hidden="true">${SCI}</div><div class="heroin" style="position:relative">
   <div style="flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:18px">
