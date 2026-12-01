@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 4: Sports and Wellness · CBSE Class 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+
+:root{--tint:light-dark(#faf6f6,#1a1013);color-scheme:light dark;--bg:light-dark(#ffffff,#170d0f);--ink:light-dark(#241417,#f0e6e7);--soft:light-dark(#6b5559,#b9a3a7);--band:light-dark(#7a1f2b,#4a1219);--bandink:#ffffff;--blue:light-dark(#7a1f2b,#f08c9a);--red:light-dark(#c74a12,#ff9a63);--ok:light-dark(#11804f,#4fd39a);--hl:light-dark(#f8e27a,#6b5a12);--line:light-dark(#e6dadc,#3a2529);--panel:light-dark(#f8f2f3,#24151a);--card:light-dark(#ffffff,#1d1114)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}
+h3{font-size:19px;font-weight:700;margin-top:26px}
+p{margin:10px 0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:var(--bandink)}
+.top .sub{opacity:.88;font-size:17px;margin-top:10px;max-width:64ch}
+.mixer{background:var(--card);color:var(--ink);border-radius:14px;padding:clamp(16px,2.4vw,26px);margin-top:26px}
+.mixhead{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.tile{background:var(--panel);border-radius:10px;padding:12px 14px}
+.tile .k{font-family:Archivo,sans-serif;font-weight:700;font-size:13px;color:var(--blue);letter-spacing:.01em}
+.tile .v{font-size:15px;margin-top:4px}
+.msg{grid-column:1/-1;background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px}
+.msg .text{font:17px/1.6 "Source Serif 4",Georgia,serif;transition:opacity .3s}
+.msg .note{font-size:15px;border-left:3px solid var(--red);padding-left:12px;color:var(--soft)}
+.msg .note b{color:var(--ink)}
+.fade{opacity:.15}
+button{font:inherit;cursor:pointer;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:44px;padding:8px 14px}
+button:hover{border-color:var(--blue)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.pri{background:var(--blue);color:var(--bg);border-color:var(--blue);font-weight:600}
+button.on{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0}
+.lbl{font-size:14px;color:var(--soft)}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.nav a{flex:none;text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:8px;font-size:15px;display:flex;align-items:center;gap:8px;min-height:44px}
+.nav a:hover{background:var(--panel)}
+.dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--soft)}
+.dot.half{background:linear-gradient(90deg,var(--ok) 50%,transparent 50%);border-color:var(--ok)}
+.dot.full{background:var(--ok);border-color:var(--ok)}
+section.lo{border-bottom:1px solid var(--line)}
+.lohead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end}
+.obj{color:var(--blue);font-weight:600;font-size:15px;margin-bottom:8px}
+.book{font-size:14px;color:var(--soft)}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:20px}
+.key{border-left:4px solid var(--blue);background:var(--panel);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.warn{border-left-color:var(--red)}
+.passage{font:17px/1.65 "Source Serif 4",Georgia,serif;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+.passage cite{display:block;font:14px Inter,sans-serif;color:var(--soft);margin-top:8px;font-style:normal}
+mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:2px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:14px}
+.scroll{overflow-x:auto}
+.ex{background:var(--panel);border-radius:12px;padding:14px 16px;margin:14px 0}
+.ex .t{font-weight:600}
+.tool{background:var(--panel);border-radius:12px;padding:16px;margin:14px 0}
+input,select,textarea{font:16px Inter,sans-serif;padding:9px 10px;border:1px solid var(--soft);border-radius:8px;background:var(--card);color:var(--ink);min-height:44px;width:100%}
+textarea{min-height:88px;resize:vertical;line-height:1.5}
+.q{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;background:var(--card)}
+.q .n{font-weight:700;color:var(--blue)}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opts button{text-align:left}
+.opts button.right,.sent.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opts button.wrong,.sent.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--card))}
+.sents{font:16px/1.6 "Source Serif 4",Georgia,serif;margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.sent{text-align:left;font:inherit;min-height:44px;padding:6px 10px;background:var(--card)}
+.sent.sel{background:var(--hl);border-color:var(--hl)}
+.sortrow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sortrow select.good{border-color:var(--ok);border-width:2px}.sortrow select.bad{border-color:var(--red);border-width:2px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.fb{margin-top:10px;font-weight:600}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--red)}
+.sol{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--panel);font-size:15px}
+.wc{font-size:14px;color:var(--soft);margin-top:4px}
+.sheet{margin-top:26px;border:2px dashed var(--line);border-radius:14px;padding:18px clamp(14px,2vw,24px)}
+.sheet ol{padding-left:1.4em;margin:10px 0 0}
+.sheet li{margin:8px 0}
+.ans{display:none;color:var(--ok);font-weight:600}
+.sheet.show .ans{display:block}
+.lvl{font-size:13px;color:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-right:6px;white-space:nowrap}
+.marks{font-size:13px;color:var(--soft);white-space:nowrap}
+.score{font-size:40px;font-family:Archivo,sans-serif;font-weight:800;color:var(--blue)}
+footer{color:var(--soft);font-size:14px}
+.crumbs{font-size:15px;opacity:.9;margin-bottom:14px}.crumbs a{color:inherit}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:18px}.pager a{color:var(--blue);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.bars{display:grid;gap:6px;margin:8px 0 14px;font:14px Inter,sans-serif}.bars div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.5em;gap:8px;align-items:center}.bars i{display:block;height:16px;background:var(--blue);border-radius:3px}.bars b{text-align:right;white-space:nowrap}
+.fmt{background:var(--card);border:1px dashed var(--soft);border-radius:8px;padding:12px 14px;font:15px/1.55 "Source Serif 4",Georgia,serif;margin:10px 0}
+.fmt .c{text-align:center;font-weight:600}.fmt .r{text-align:right}
+@media(max-width:900px){.cols,.msg{grid-template-columns:minmax(0,1fr)}.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.board{grid-template-columns:minmax(0,1fr)}.sortrow{grid-template-columns:minmax(0,1fr)}.bars div{grid-template-columns:6.5em minmax(0,1fr) 3em}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.msg .text{transition:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,320px);gap:clamp(18px,3vw,40px);align-items:center}
+.art svg{width:100%;height:auto;display:block}
+.qbox{margin-top:18px;border-left:4px solid var(--hl);padding:10px 14px;background:rgba(255,255,255,.1);border-radius:0;max-width:62ch}
+.qbox q{font:italic 18px/1.45 "Source Serif 4",Georgia,serif;display:block}.qbox q::before,.qbox q::after{content:none}
+.qbox .by{font-size:14px;opacity:.85;margin-top:4px}.qbox button{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.4);min-height:36px;padding:4px 12px;margin-top:8px;font-size:14px}
+.qwall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.qcard{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--blue);border-radius:0 0 12px 12px;padding:18px}
+.qcard q{font:italic 20px/1.4 "Source Serif 4",Georgia,serif;display:block;color:var(--ink)}.qcard q::before{content:"“";color:var(--blue);font-size:44px;line-height:0;vertical-align:-16px;margin-right:4px}.qcard q::after{content:none}
+.qcard .by{color:var(--blue);font-weight:600;font-size:14px;margin-top:10px}.qcard .use{font-size:14px;color:var(--soft);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.qcard .hide{filter:blur(5px);transition:filter .2s}.qcard.show .hide{filter:none}
+section.lo:nth-of-type(even){background:var(--tint)}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.art{max-width:300px}.qwall{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.qcard .hide{transition:none}}
+</style>
+<style>:root{--band:light-dark(#1b6e4a,#10432d);--blue:light-dark(#1b6e4a,#8fe0b8);--panel:light-dark(color-mix(in srgb,#1b6e4a 7%,#fff),color-mix(in srgb,#8fe0b8 9%,#120c0d));--tint:light-dark(color-mix(in srgb,#1b6e4a 4%,#fff),color-mix(in srgb,#8fe0b8 5%,#120c0d));--line:light-dark(color-mix(in srgb,#1b6e4a 16%,#fff),color-mix(in srgb,#8fe0b8 18%,#120c0d))}</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>/* Sopaan Hub: learning objectives of this page */ var SECTIONS=[{"id":"heart","label":"Change of Heart","sub":"Explain how Prabhat changes and why.","slides":[0,0,0]},{"id":"winner","label":"Poem: The Winner","sub":"Enjoy the poem and understand the joy of play.","slides":[0,0,0]},{"id":"yoga","label":"Yoga—A Way of Life","sub":"Understand the benefits of yoga explained in the text.","slides":[0,0,0]},{"id":"lang4","label":"Sports words and adverbs of frequency","sub":"Use sports and health vocabulary and adverbs like always, often, sometimes, never.","slides":[0,0,0]},{"id":"x_check","label":"Unit check: Read the story, answer five questions","sub":"","kind":"test","slides":[0,0,0,0,0,0]}];</script>
+</head>
+<body>
+
+<header class="top band">
+<div class="wrap">
+<div class="crumbs" id="crumbs"></div>
+<div class="hero"><div><h1 id="uTitle"></h1>
+<p class="sub" id="uSub"></p><div class="qbox" id="qbox" aria-live="polite"></div></div><div class="art" id="art"><svg viewBox="0 0 320 240" role="img" aria-label="Children playing ball in a field at sunset" xmlns="http://www.w3.org/2000/svg"><title>Children playing ball in a field at sunset</title><rect width="320" height="240" rx="14" fill="rgba(255,255,255,.16)"/>
+<circle cx="250" cy="150" r="46" fill="#f5c84b" opacity=".8"/><path d="M0 170 Q160 150 320 170 V240 H0Z" fill="#2f7a3e" opacity=".7"/><path d="M0 214 Q120 200 320 214" stroke="#7fc0e8" stroke-width="10" fill="none" opacity=".8"/>
+<g transform="translate(80 110) scale(1)"><path d="M-22 70 Q-24 22 0 18 Q24 22 22 70 Z" fill="#e2733a"/><circle cy="0" r="16" fill="#e9b48a"/><path d="M-16 -2 Q-14 -20 0 -19 Q15 -19 16 -2 Q8 -12 -16 -2Z" fill="#3a2418"/></g><g transform="translate(170 118) scale(0.9)"><path d="M-22 70 Q-24 22 0 18 Q24 22 22 70 Z" fill="#2f5d9a"/><circle cy="0" r="16" fill="#e9b48a"/><path d="M-16 -2 Q-14 -20 0 -19 Q15 -19 16 -2 Q8 -12 -16 -2Z" fill="#3a2418"/></g><path d="M100 120 l20 -16 M150 128 l-16 -18" stroke="#e9b48a" stroke-width="6" stroke-linecap="round"/>
+<circle cx="126" cy="76" r="12" fill="#fff"/><path d="M114 76 q12 6 24 0 M126 64 q-6 12 0 24" stroke="#b3202f" stroke-width="2" fill="none"/>
+<path d="M210 110 q8 -4 16 0" stroke="#22262b" stroke-width="2" fill="none"/><path d="M236 100 q6 -3 12 0" stroke="#22262b" stroke-width="2" fill="none"/></svg></div></div>
+<div class="mixer" id="mixer">
+<div class="mixhead">
+<div><div class="lbl" id="mxIntro"></div>
+<div class="seg" id="mxS" role="group" aria-label="Scenario" style="margin-top:10px"></div></div>
+<div><div class="lbl" id="mxVarLbl"></div><div class="seg" id="mxA" role="group" aria-label="Variant" style="margin-top:6px"></div></div>
+</div>
+<div class="board" id="mxBoard"></div>
+</div>
+</div>
+</header>
+
+<nav class="nav" aria-label="Learning objectives"><div class="scroll" id="nav"></div></nav>
+
+<main id="los"></main>
+
+<section class="band" id="check">
+<div class="wrap">
+<div class="lohead"><div><div class="obj" id="ccObj">Chapter check</div><h2 id="ccHead">Read, then answer six questions</h2></div><div><span class="score" id="ccScore">0/6</span></div></div>
+<div class="cols"><div>
+<div class="passage" id="ccPassage"></div>
+<p class="lbl" id="ccNote">Original passage written for this page.</p>
+</div><div id="ccQs"></div></div>
+</div>
+</section>
+
+<section class="band" id="quotes" style="background:var(--tint)"><div class="wrap">
+<div class="obj">Words to remember</div><h2>Quotes for memory</h2>
+<p class="lbl" style="max-width:70ch">Learn one quote a week. Tap a card to hide the second half, then test yourself. Each card suggests where the quote fits in your own writing.</p>
+<div class="qwall" id="qwall"></div></div></section>
+
+<footer class="band"><div class="wrap">
+<div class="pager" id="pager"></div>
+<p id="uFoot"></p>
+<div class="acts"><button id="copyAll">Copy all practice sheets as text</button><button id="resetProg">Reset my progress</button></div>
+<p id="copyMsg" class="lbl"></p>
+</div></footer>
+
+<script>
+{
+const UNIT={"cls":"6","listen":true,"n":"u4","idx":7,"crumb":"Unit 4 · Sports and Wellness","title":"Unit 4: Sports and Wellness","sub":"Change of Heart (story) · The Winner (Georgia Heard, poem) · Yoga—A Way of Life (information text). Big ideas: sporting spirit matters more than winning, play is joyful, and yoga keeps body and mind healthy. Language: words for sport and health, and adverbs of frequency.","foot":"Summaries, explanations and questions are original and written in our own words. No text from the NCERT textbook is reproduced; read the full texts in your textbook.","ccObj":"Unit check · a new sports story","ccHead":"Read the story, answer five questions","ccNote":"Original story written for this page.","mx":{"intro":"Attitude mixer: how should a player react? Compare a poor sport with a good sport.","varLabel":"Reaction","msgLabel":"What the player says","noteLabel":"Sporting spirit?","scen":[{"name":"After losing a match","tiles":[["Situation","Your team has just lost a close game"]],"vars":[{"l":"Poor sport","t":[["Attitude","Blames others"]],"m":"“That was unfair! The other team cheated, and I’m never playing again.”","n":"<mark>No.</mark> Blaming and quitting spoil the game, like Prabhat at the start of ‘Change of Heart’."},{"l":"Good sport","t":[["Attitude","Respect"]],"m":"“Well played! You were better today. Let’s have a rematch next week.”","n":"<mark>Yes.</mark> Praising the winner and wanting to play again shows true sporting spirit."},{"l":"Good winner","t":[["Attitude","Humble"]],"m":"“Thanks, that was a great game. You nearly had us in the last over!”","n":"<mark>Yes.</mark> Winners should be humble and kind too."}]}]},"lo":[{"id":"heart","short":"Change of Heart","title":"Change of Heart","obj":"Explain how Prabhat changes and why.","book":"Unit 4 · story","theory":"<p><b>Prabhat</b> always wants to win. Everyone says he does not know how to accept defeat. If he thinks he might lose a game, he will not play it.</p>\n<p>Through a game with his friend <b>Surya</b>, Prabhat begins to see that games are about enjoyment, effort and respect, not only winning. He changes, and soon his classmates say he has great <b>sporting spirit</b>.</p>\n<div class=\"key\"><b>Title:</b> a “change of heart” means changing your feelings or attitude. That is exactly what happens to Prabhat.</div>","ex":{"t":"Worked answer","b":"Q: Why is the title suitable? A: <b>At first Prabhat hates losing and avoids games he might lose. By the end, he enjoys playing and accepts defeat graciously. His heart, or attitude, has changed.</b>"},"qs":[{"type":"m","q":"What was Prabhat’s problem at the start?","opts":["He was always late","He had no friends","He could not run","He could not accept defeat"],"ans":3,"hint":"Winning.","sol":"He could not accept losing."},{"type":"m","q":"Which friend plays an important part in the story?","opts":["Rohan","Surya","Mario","Amber"],"ans":1,"hint":"S…","sol":"Surya."},{"type":"m","q":"“Sporting spirit” means:","opts":["not playing","shouting at players","playing fairly and respecting others, win or lose","winning every time"],"ans":2,"hint":"Fair play.","sol":"Fairness and respect in games."}],"sheet":[["E","What would Prabhat do if he sensed he would lose?","He would not play the game"],["E","What does “accept defeat” mean?","To lose calmly without anger or excuses"],["M","What did the classmates say about Prabhat at the end?","That he had a great sporting spirit"],["H","Have you ever had a change of heart? Write 3–4 sentences.","Answers vary"]]},{"id":"winner","short":"The Winner","title":"Poem: The Winner","obj":"Enjoy the poem and understand the joy of play.","book":"Unit 4 · poem by Georgia Heard","theory":"<p>The poem describes children playing ball outdoors in the evening, near a creek in a neighbour’s field. They play happily until darkness falls and the game must end.</p>\n<div class=\"key\"><b>Message:</b> the joy of playing together matters more than the score. The poem uses <b>imagery</b> (word pictures) of evening light, the field and the creek.</div>","ex":{"t":"Worked answer","b":"Q: Why do the children stop playing? A: <b>Night falls and it becomes too dark to see the ball. Time, not a rival team, ends the game.</b>"},"qs":[{"type":"m","q":"Who wrote ‘The Winner’?","opts":["Georgia Heard","Sudha Murty","Jill Wolf","Subba Rao"],"ans":0,"hint":"Unit 4 poet.","sol":"Georgia Heard."},{"type":"m","q":"When do the children play?","opts":["At midnight","In the evening","Early morning","During school"],"ans":1,"hint":"Until dark.","sol":"In the evening."},{"type":"m","q":"What does the poem mostly celebrate?","opts":["Winning a trophy","Doing homework","Watching TV","The joy of playing outdoors"],"ans":3,"hint":"Feeling of the poem.","sol":"Joy of play."}],"sheet":[["E","Where do the children play?","In a neighbour’s field near a creek"],["E","What is imagery?","Words that create pictures in the mind"],["M","What ends the game?","Darkness / nightfall"],["H","Describe your favourite outdoor game in four lines using sense words.","Answers vary"]]},{"id":"yoga","short":"Yoga","title":"Yoga—A Way of Life","obj":"Understand the benefits of yoga explained in the text.","book":"Unit 4 · information text","theory":"<p>The text explains that <b>yoga</b> began in ancient India and joins body, breath and mind. It is more than exercise: real yoga needs <b>body, breath and awareness</b> to work together, without distraction.</p>\n<p><b>Benefits</b> include stronger muscles, flexibility, better balance, less stress, better sleep and concentration, and a healthier heart.</p>\n<p>The World Health Organization launched the <b>WHO mYoga</b> app to help people around the world practise yoga.</p>\n<div class=\"key\">This is an <b>information text</b>: it gives facts, uses headings and explains benefits.</div>","ex":{"t":"Worked answer","b":"Q: Why does yoga need awareness? A: <b>Because yoga joins the mind with the body and breath. If the mind wanders, it becomes just stretching, not yoga.</b>"},"qs":[{"type":"m","q":"Where did yoga begin?","opts":["Ancient India","China","Egypt","Ancient Greece"],"ans":0,"hint":"The text says.","sol":"Ancient India."},{"type":"m","q":"Which is a benefit of yoga mentioned in the text?","opts":["Faster internet","More homework","Less stress","Taller buildings"],"ans":2,"hint":"Mind.","sol":"It reduces stress."},{"type":"m","q":"Which organisation launched the mYoga app?","opts":["UNICEF","ISRO","NASA","WHO"],"ans":3,"hint":"Health.","sol":"The World Health Organization."}],"sheet":[["E","What three things must work together in yoga?","Body, breath and awareness (mind)"],["E","Name two physical benefits of yoga.","Strength, flexibility, balance (any two)"],["M","What kind of text is ‘Yoga—A Way of Life’?","An information (non-fiction) text"],["H","Write a short paragraph on why children should do yoga.","Answers vary"]]},{"id":"lang4","short":"Words & frequency","title":"Sports words and adverbs of frequency","obj":"Use sports and health vocabulary and adverbs like always, often, sometimes, never.","book":"Unit 4 · language","theory":"<p><b>Adverbs of frequency</b> tell how often: <b>always</b> (100%) → <b>usually</b> → <b>often</b> → <b>sometimes</b> → <b>rarely</b> → <b>never</b> (0%).</p>\n<p>They go <b>before the main verb</b> but <b>after “is/am/are”</b>: <i>Prabhat <b>always</b> wanted to win. He <b>is never</b> late.</i></p>\n<p><b>Sports words:</b> referee, opponent, teammate, tournament, trophy, fair play, stamina.</p>","ex":{"t":"Worked example","b":"Order these by how often: sometimes, always, never → <b>always, sometimes, never</b>. Place it: “I (often) practise yoga.” → <b>I often practise yoga.</b>"},"qs":[{"type":"m","q":"Which adverb means “at no time”?","opts":["always","never","often","usually"],"ans":1,"hint":"0%.","sol":"never."},{"type":"m","q":"Choose the correct sentence.","opts":["Always she goes park.","She goes always to the park.","She always goes to the park.","She goes to always the park."],"ans":2,"hint":"Before the main verb.","sol":"She always goes to the park."},{"type":"sort","q":"Match each sports word to its meaning.","cats":["opponent","referee","teammate","stamina"],"items":[["the person you play against",0],["the person who makes sure rules are followed",1],["a person on your side",2],["energy to keep going",3]],"hint":"Think of a match.","sol":"See the definitions."}],"sheet":[["E","Arrange: often, never, always","always, often, never"],["E","What does “trophy” mean?","A cup or prize given to a winner"],["M","Write a sentence using “sometimes”.","Answers vary"],["H","Write four sentences about your healthy habits using four different adverbs of frequency.","Answers vary"]]}],"ccp":"<p class=\"lbl\" style=\"margin:0 0 8px\">A new story (original, about 140 words).</p>\n<p>Anika was the best badminton player in Class 6. When she lost the school final to a new girl, Zoya, she threw her racket on the floor and walked off without shaking hands.</p>\n<p>That evening, her coach called her. “Zoya trained every morning at six,” he said. “Did you know that?” Anika did not. She felt ashamed.</p>\n<p>The next day, Anika found Zoya at the court. “I’m sorry about yesterday,” she said. “You played brilliantly. Will you practise with me?”</p>\n<p>Zoya smiled. “Only if you teach me your backhand smash.”</p>\n<p>From then on, the two girls practised together every morning. By the end of the year, they were doubles partners, and the best of friends.</p>","cc":[{"type":"m","q":"How did Anika behave after losing?","opts":["She threw her racket and walked off","She shook hands happily","She cheered for Zoya","She cried quietly"],"ans":0,"sol":"She threw her racket and left without shaking hands."},{"type":"m","q":"Why did Zoya win?","opts":["Anika was ill","She trained every morning","She was lucky","The referee helped"],"ans":1,"sol":"She practised every morning at six."},{"type":"m","q":"Which character in Unit 4 is most like Anika at the start?","opts":["Amber","Surya","Daadi","Prabhat"],"ans":3,"sol":"Both could not accept defeat."},{"type":"m","q":"What shows that Anika had a change of heart?","opts":["She apologised and asked to practise with Zoya","She bought a new racket","She blamed the coach","She left the team"],"ans":0,"sol":"Apology and friendship show her new attitude."},{"type":"m","q":"In “practised together every morning”, which phrase shows how often?","opts":["the two girls","practised","every morning","together"],"ans":2,"sol":"every morning tells how often."}],"quotes":[["It is not whether you win or lose, but how you play the game.","Saying, after Grantland Rice","Use in answers on sporting spirit."],["Health is wealth.","English proverb","Use in paragraphs on yoga, sport and healthy habits."],["The best way out is always through.","Robert Frost, “A Servant to Servants” (1914)","Use in answers on facing fears."]]};
+const LINKS={"hub":"index.html","hubName":"CBSE Class 6 English · all pages","units":[["Reading Skills","ENGC6-RS.html"],["Writing Skills","ENGC6-WS.html"],["Grammar","ENGC6-GR.html"],["Unit 1 · Fables and Folk Tales","ENGC6-U1.html"],["Unit 2 · Friendship","ENGC6-U2.html"],["Unit 3 · Nurturing Nature","ENGC6-U3.html"],["Unit 4 · Sports and Wellness","ENGC6-U4.html"],["Unit 5 · Culture and Tradition","ENGC6-U5.html"]]};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const words=s=>(s.trim().match(/\S+/g)||[]).length;
+const U=UNIT,CLS=U.cls||'9',CL=({'11':'XI','12':'XII'})[CLS]||CLS,KEY='cbse'+CLS+'-'+U.n;
+document.getElementById('uTitle').innerHTML=U.title;
+document.getElementById('uSub').innerHTML=U.sub;
+document.getElementById('uFoot').innerHTML=U.foot;
+document.getElementById('mxIntro').textContent=U.mx.intro;
+document.getElementById('mxVarLbl').textContent=U.mx.varLabel;
+
+/* ---------- links between pages ---------- */
+const crumbs=document.getElementById('crumbs'),pager=document.getElementById('pager');
+const IDX=U.idx,CRUMB=U.crumb;
+if(LINKS.hub){crumbs.innerHTML=`<a href="${LINKS.hub}">${LINKS.hubName}</a> <span aria-hidden="true">/</span> ${CRUMB}`;
+  const prev=LINKS.units[IDX-2],next=LINKS.units[IDX];
+  pager.innerHTML=(prev?`<a href="${prev[1]}">← ${prev[0]}</a>`:'<span></span>')+`<a href="${LINKS.hub}">All Class ${CL} pages</a>`+(next?`<a href="${next[1]}">${next[0]} →</a>`:'<span></span>')}
+else{crumbs.textContent='CBSE Class '+CL+' English · '+CRUMB;pager.style.display='none'}
+
+/* ---------- read aloud (younger classes) ---------- */
+const speak=(txt,btn)=>{try{const s=window.speechSynthesis;if(s.speaking){s.cancel();document.querySelectorAll('.say').forEach(b=>b.textContent='Listen');return}
+  const u=new SpeechSynthesisUtterance(txt);u.lang='en-IN';u.rate=.9;u.onend=()=>{if(btn)btn.textContent='Listen'};s.speak(u);if(btn)btn.textContent='Stop'}catch(e){if(btn)btn.textContent='Not available here'}};
+const addListen=()=>{if(!U.listen)return;document.querySelectorAll('.passage').forEach(p=>{if(p.querySelector('.say'))return;const b=document.createElement('button');b.className='say';b.type='button';b.textContent='Listen';b.style.cssText='min-height:36px;padding:4px 12px;font:14px Inter,sans-serif;float:right;margin:0 0 6px 8px';b.onclick=()=>{const c=p.cloneNode(true);c.querySelectorAll('button,.lbl').forEach(x=>x.remove());speak(c.textContent.replace(/\s+/g,' '),b)};p.prepend(b)})};
+
+/* ---------- quotes ---------- */
+const QU=U.quotes||[];let qi=0;const qbox=document.getElementById('qbox');
+const showQ=()=>{if(!QU.length){qbox.style.display='none';return}const q=QU[qi];qbox.innerHTML=`<q>${q[0]}</q><div class="by">${q[1]}</div>${QU.length>1?'<button id="qnext">Another quote</button>':''}`};
+qbox.onclick=e=>{if(e.target.id==='qnext'){qi=(qi+1)%QU.length;showQ()}};showQ();
+const half=s=>{const w=s.split(' ');const k=Math.ceil(w.length/2);return w.slice(0,k).join(' ')+' <span class="hide">'+w.slice(k).join(' ')+'</span>'};
+document.getElementById('qwall').innerHTML=QU.map((q,i)=>`<div class="qcard show" data-qc="${i}" role="button" tabindex="0" aria-label="Quote card: tap to hide or show the second half"><q>${half(q[0])}</q><div class="by">${q[1]}</div><div class="use"><b>Use it:</b> ${q[2]}</div></div>`).join('');
+document.getElementById('qwall').addEventListener('click',e=>{const c=e.target.closest('.qcard');if(c)c.classList.toggle('show')});
+document.getElementById('qwall').addEventListener('keydown',e=>{const c=e.target.closest('.qcard');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();c.classList.toggle('show')}});
+
+/* ---------- mixer ---------- */
+let mxS=0,mxA=0;
+const mxSEl=document.getElementById('mxS'),mxAEl=document.getElementById('mxA'),mxB=document.getElementById('mxBoard');
+const renderMx=anim=>{const s=U.mx.scen[mxS],a=s.vars[mxA];
+  mxSEl.innerHTML=U.mx.scen.map((m,i)=>`<button data-s="${i}" class="${i===mxS?'on':''}">${m.name}</button>`).join('');
+  mxAEl.innerHTML=s.vars.map((x,i)=>`<button data-a="${i}" class="${i===mxA?'on':''}">${x.l}</button>`).join('');
+  mxB.innerHTML=s.tiles.concat(a.t||[]).map(t=>`<div class="tile"><div class="k">${t[0]}</div><div class="v">${t[1]}</div></div>`).join('')+
+  `<div class="msg"><div><div class="lbl">${U.mx.msgLabel||'Sentence'}</div><div class="text${anim?' fade':''}" id="mxText">${a.m}</div></div><div class="note"><b>${U.mx.noteLabel||'What changed'}:</b> ${a.n}</div></div>`;
+  if(anim)requestAnimationFrame(()=>requestAnimationFrame(()=>{const t=document.getElementById('mxText');if(t)t.classList.remove('fade')}))};
+mxSEl.onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;mxS=+b.dataset.s;mxA=0;renderMx(true)};
+mxAEl.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;mxA=+b.dataset.a;renderMx(true)};
+renderMx(false);
+
+/* ---------- render ---------- */
+const LO=U.lo,CC=U.cc;
+const prog=store.get(KEY+'-prog',{});
+const QS={};
+const qHTML=(q,id,n)=>{let body='';
+  if(q.type==='m')body=`<div class="opts">${q.opts.map((o,i)=>`<button data-o="${i}">${String.fromCharCode(97+i)}) ${o}</button>`).join('')}</div>`;
+  else if(q.type==='pick')body=`<div class="sents">${q.sents.map((s,i)=>`<button class="sent" data-p="${i}" aria-pressed="false">${s}</button>`).join('')}</div><div class="acts"><button class="pri" data-act="check">Check</button></div>`;
+  else if(q.type==='sort')body=`<div style="margin-top:8px">${q.items.map((it,i)=>`<div class="sortrow"><span>${it[0]}</span><select data-i="${i}" aria-label="Category for item ${i+1}"><option value="">Choose…</option>${q.cats.map((c,j)=>`<option value="${j}">${c}</option>`).join('')}</select></div>`).join('')}</div><div class="acts"><button class="pri" data-act="check">Check</button></div>`;
+  else if(q.type==='w')body=`<textarea data-w aria-label="Your answer" style="margin-top:10px"></textarea><div class="wc" data-wc>0 words</div><div style="margin-top:8px">${q.checks.map((c,i)=>`<label style="display:flex;gap:8px;align-items:flex-start;font-size:15px;margin:6px 0"><input type="checkbox" data-c="${i}" style="width:20px;min-height:20px;margin-top:3px">${c}</label>`).join('')}</div><div class="acts"><button class="pri" data-act="done">Mark as done</button></div>`;
+  return `<div class="q" data-q="${id}"><div><span class="n">${n}.</span> ${q.q}${q.mk?` <span class="marks">(${q.mk})</span>`:''}</div>${body}<div class="acts">${q.hint?'<button data-act="hint">Hint</button>':''}<button data-act="sol">${q.type==='w'?'Show model answer':'Show solution'}</button></div><div class="fb" aria-live="polite"></div><div class="extra"></div></div>`};
+document.getElementById('los').innerHTML=LO.map((lo,li)=>{
+  const qs=lo.qs.map((q,qi)=>{const id=lo.id+qi;QS[id]=q;return qHTML(q,id,qi+1)}).join('');
+  return `<section class="lo band" id="${lo.id}"><div class="wrap">
+  <div class="lohead"><div><div class="obj">Objective ${li+1} · ${lo.obj}</div><h2>${lo.title}</h2></div><div class="book">${lo.book}</div></div>
+  <div class="cols"><div>${lo.theory}<div class="ex"><div class="t">${lo.ex.t}</div><div>${lo.ex.b}</div></div></div>
+  <div>${lo.right||''}<h3 ${lo.right?'':'style="margin-top:0"'}>Try it</h3>${qs}</div></div>
+  <div class="sheet" id="sheet-${lo.id}"><div class="lohead"><h3 style="margin:0">Practice sheet · ${lo.short}</h3><button data-sheet="${lo.id}">Show answers</button></div>
+  <p class="lbl">E easy, M medium, H hard. Write your answers in your notebook first.</p>
+  <ol>${lo.sheet.map(s=>`<li><span class="lvl">${s[0]}</span>${s[1]}<span class="ans">Answer: ${s[2]}</span></li>`).join('')}</ol></div>
+  </div></section>`}).join('');
+document.getElementById('ccPassage').innerHTML=U.ccp;
+if(U.ccObj)document.getElementById('ccObj').textContent=U.ccObj;
+if(U.ccHead)document.getElementById('ccHead').textContent=U.ccHead;
+if(U.ccNote)document.getElementById('ccNote').textContent=U.ccNote;
+document.getElementById('ccQs').innerHTML=CC.map((q,i)=>{QS['cc'+i]=q;return qHTML(q,'cc'+i,i+1)}).join('');
+
+addListen();
+/* ---------- nav + progress ---------- */
+const nav=document.getElementById('nav');
+const renderNav=()=>{nav.innerHTML=LO.map(lo=>{const done=lo.qs.filter((q,i)=>prog[lo.id+i]).length;const c=done===lo.qs.length?'full':done?'half':'';return `<a href="#${lo.id}"><span class="dot ${c}" aria-hidden="true"></span>${lo.short} <span class="lbl">${done}/${lo.qs.length}</span></a>`}).join('')+`<a href="#check">${U.ccNav||'Chapter check'}</a>`+(QU.length?'<a href="#quotes">Quotes</a>':'');
+  document.getElementById('ccScore').textContent=CC.filter((q,i)=>prog['cc'+i]).length+'/'+CC.length};
+renderNav();
+const mark=(id,ok)=>{if(ok&&!prog[id]){prog[id]=1;store.set(KEY+'-prog',prog);renderNav()}};
+const setFb=(fb,ok,msg)=>{fb.className='fb '+(ok?'ok':'no');fb.textContent=msg};
+
+document.addEventListener('click',e=>{
+  const sb=e.target.closest('[data-sheet]');if(sb){const s=document.getElementById('sheet-'+sb.dataset.sheet);s.classList.toggle('show');sb.textContent=s.classList.contains('show')?'Hide answers':'Show answers';return}
+  const box=e.target.closest('.q');if(!box)return;const id=box.dataset.q,q=QS[id],fb=box.querySelector('.fb'),ex=box.querySelector('.extra');
+  const ob=e.target.closest('[data-o]');
+  if(ob){const i=+ob.dataset.o,ok=i===q.ans;box.querySelectorAll('[data-o]').forEach(b=>b.classList.remove('right','wrong'));ob.classList.add(ok?'right':'wrong');setFb(fb,ok,ok?'Correct.':'Not quite. Try again or use the hint.');mark(id,ok);if(ok&&q.sol)ex.innerHTML=`<div class="sol">${q.sol}</div>`;return}
+  const pb=e.target.closest('[data-p]');
+  if(pb){pb.classList.remove('right','wrong');pb.classList.toggle('sel');pb.setAttribute('aria-pressed',pb.classList.contains('sel'));return}
+  const act=e.target.closest('[data-act]');if(!act)return;const a=act.dataset.act;
+  if(a==='hint')ex.innerHTML=`<div class="sol"><b>Hint:</b> ${q.hint}</div>`;
+  if(a==='sol'){ex.innerHTML=`<div class="sol"><b>${q.type==='w'?'Model answer':'Solution'}:</b> ${q.type==='w'?q.model:q.sol}</div>`;
+    if(q.type==='m')box.querySelector(`[data-o="${q.ans}"]`).classList.add('right');
+    if(q.type==='pick')box.querySelectorAll('[data-p]').forEach(b=>{b.classList.remove('sel','wrong','right');if(q.ans.includes(+b.dataset.p))b.classList.add('right')});
+    if(q.type==='sort')box.querySelectorAll('select').forEach(s=>{s.value=q.items[+s.dataset.i][1];s.className='good'})}
+  if(a==='check'){
+    if(q.type==='pick'){const sel=[...box.querySelectorAll('[data-p]')].filter(b=>b.classList.contains('sel')).map(b=>+b.dataset.p);
+      if(!sel.length){setFb(fb,false,'Tap a sentence to highlight it first.');return}
+      box.querySelectorAll('[data-p]').forEach(b=>{const i=+b.dataset.p;if(b.classList.contains('sel')){b.classList.remove('sel');b.classList.add(q.ans.includes(i)?'right':'wrong')}});
+      const ok=sel.length===q.ans.length&&sel.every(i=>q.ans.includes(i));
+      setFb(fb,ok,ok?'Correct.':(q.ans.length>1?`Not yet. There are ${q.ans.length} sentences to find. Tap again to retry.`:'Not yet. Tap a different sentence to retry.'));mark(id,ok);if(ok)ex.innerHTML=`<div class="sol">${q.sol}</div>`}
+    if(q.type==='sort'){const ss=[...box.querySelectorAll('select')];if(ss.some(s=>s.value==='')){setFb(fb,false,'Choose a category for every item.');return}
+      let right=0;ss.forEach(s=>{const good=+s.value===q.items[+s.dataset.i][1];s.className=good?'good':'bad';if(good)right++});
+      const ok=right===ss.length;setFb(fb,ok,ok?'All correct.':`${right} of ${ss.length} correct. Red boxes need another look.`);mark(id,ok);if(ok)ex.innerHTML=`<div class="sol">${q.sol}</div>`}}
+  if(a==='done'){const t=box.querySelector('[data-w]').value,cs=[...box.querySelectorAll('[data-c]')];
+    if(words(t)<(q.min||20)){setFb(fb,false,`Write at least ${q.min||20} words first.`);return}
+    if(cs.some(c=>!c.checked)){setFb(fb,false,'Tick every checklist item you have met. Revise until you can tick them all.');return}
+    setFb(fb,true,'Done. Compare with the model answer.');mark(id,true);ex.innerHTML=`<div class="sol"><b>Model answer:</b> ${q.model}</div>`}
+});
+document.addEventListener('input',e=>{if(e.target.matches('[data-w]')){const box=e.target.closest('.q');box.querySelector('[data-wc]').textContent=words(e.target.value)+' words';store.set(KEY+'-w-'+box.dataset.q,e.target.value)}});
+document.querySelectorAll('[data-w]').forEach(t=>{const id=t.closest('.q').dataset.q;t.value=store.get(KEY+'-w-'+id,'');t.closest('.q').querySelector('[data-wc]').textContent=words(t.value)+' words'});
+
+/* ---------- footer actions ---------- */
+document.getElementById('copyAll').onclick=async()=>{const strip=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent};
+  const txt=`CBSE Class ${CL} English · ${CRUMB} · practice sheets\n\n`+LO.map((lo,i)=>`Objective ${i+1}: ${strip(lo.title)}\n`+lo.sheet.map((s,j)=>`${j+1}. [${s[0]}] ${strip(s[1])}`).join('\n')+'\nAnswers: '+lo.sheet.map((s,j)=>`${j+1}) ${strip(s[2])}`).join('; ')).join('\n\n');
+  const msg=document.getElementById('copyMsg');try{await navigator.clipboard.writeText(txt);msg.textContent='Copied. Paste into any document to print.'}catch(err){msg.textContent='Copy was blocked by the browser. Select the sheets on the page and copy them instead.'}};
+document.getElementById('resetProg').onclick=()=>{for(const k in prog)delete prog[k];store.set(KEY+'-prog',prog);renderNav();
+  document.querySelectorAll('.q .fb').forEach(f=>f.textContent='');document.querySelectorAll('.q .extra').forEach(f=>f.innerHTML='');
+  document.querySelectorAll('.opts button,.q .sent').forEach(b=>b.classList.remove('right','wrong','sel'));
+  document.querySelectorAll('.q select').forEach(s=>{s.value='';s.className=''});document.querySelectorAll('.q input[type=checkbox]').forEach(c=>c.checked=false)};
+}
+</script>
+</body>
+</html>

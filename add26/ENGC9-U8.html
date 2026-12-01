@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 8: Follow That Dream · Believe in Yourself · CBSE Class 9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+
+:root{--tint:light-dark(#faf6f6,#1a1013);color-scheme:light dark;--bg:light-dark(#ffffff,#170d0f);--ink:light-dark(#241417,#f0e6e7);--soft:light-dark(#6b5559,#b9a3a7);--band:light-dark(#7a1f2b,#4a1219);--bandink:#ffffff;--blue:light-dark(#7a1f2b,#f08c9a);--red:light-dark(#c74a12,#ff9a63);--ok:light-dark(#11804f,#4fd39a);--hl:light-dark(#f8e27a,#6b5a12);--line:light-dark(#e6dadc,#3a2529);--panel:light-dark(#f8f2f3,#24151a);--card:light-dark(#ffffff,#1d1114)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}
+h3{font-size:19px;font-weight:700;margin-top:26px}
+p{margin:10px 0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:var(--bandink)}
+.top .sub{opacity:.88;font-size:17px;margin-top:10px;max-width:64ch}
+.mixer{background:var(--card);color:var(--ink);border-radius:14px;padding:clamp(16px,2.4vw,26px);margin-top:26px}
+.mixhead{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.tile{background:var(--panel);border-radius:10px;padding:12px 14px}
+.tile .k{font-family:Archivo,sans-serif;font-weight:700;font-size:13px;color:var(--blue);letter-spacing:.01em}
+.tile .v{font-size:15px;margin-top:4px}
+.msg{grid-column:1/-1;background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px}
+.msg .text{font:17px/1.6 "Source Serif 4",Georgia,serif;transition:opacity .3s}
+.msg .note{font-size:15px;border-left:3px solid var(--red);padding-left:12px;color:var(--soft)}
+.msg .note b{color:var(--ink)}
+.fade{opacity:.15}
+button{font:inherit;cursor:pointer;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:44px;padding:8px 14px}
+button:hover{border-color:var(--blue)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.pri{background:var(--blue);color:var(--bg);border-color:var(--blue);font-weight:600}
+button.on{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0}
+.lbl{font-size:14px;color:var(--soft)}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.nav a{flex:none;text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:8px;font-size:15px;display:flex;align-items:center;gap:8px;min-height:44px}
+.nav a:hover{background:var(--panel)}
+.dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--soft)}
+.dot.half{background:linear-gradient(90deg,var(--ok) 50%,transparent 50%);border-color:var(--ok)}
+.dot.full{background:var(--ok);border-color:var(--ok)}
+section.lo{border-bottom:1px solid var(--line)}
+.lohead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end}
+.obj{color:var(--blue);font-weight:600;font-size:15px;margin-bottom:8px}
+.book{font-size:14px;color:var(--soft)}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:20px}
+.key{border-left:4px solid var(--blue);background:var(--panel);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.warn{border-left-color:var(--red)}
+.passage{font:17px/1.65 "Source Serif 4",Georgia,serif;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+.passage cite{display:block;font:14px Inter,sans-serif;color:var(--soft);margin-top:8px;font-style:normal}
+mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:2px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:14px}
+.scroll{overflow-x:auto}
+.ex{background:var(--panel);border-radius:12px;padding:14px 16px;margin:14px 0}
+.ex .t{font-weight:600}
+.tool{background:var(--panel);border-radius:12px;padding:16px;margin:14px 0}
+input,select,textarea{font:16px Inter,sans-serif;padding:9px 10px;border:1px solid var(--soft);border-radius:8px;background:var(--card);color:var(--ink);min-height:44px;width:100%}
+textarea{min-height:88px;resize:vertical;line-height:1.5}
+.q{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;background:var(--card)}
+.q .n{font-weight:700;color:var(--blue)}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opts button{text-align:left}
+.opts button.right,.sent.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opts button.wrong,.sent.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--card))}
+.sents{font:16px/1.6 "Source Serif 4",Georgia,serif;margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.sent{text-align:left;font:inherit;min-height:44px;padding:6px 10px;background:var(--card)}
+.sent.sel{background:var(--hl);border-color:var(--hl)}
+.sortrow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sortrow select.good{border-color:var(--ok);border-width:2px}.sortrow select.bad{border-color:var(--red);border-width:2px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.fb{margin-top:10px;font-weight:600}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--red)}
+.sol{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--panel);font-size:15px}
+.wc{font-size:14px;color:var(--soft);margin-top:4px}
+.sheet{margin-top:26px;border:2px dashed var(--line);border-radius:14px;padding:18px clamp(14px,2vw,24px)}
+.sheet ol{padding-left:1.4em;margin:10px 0 0}
+.sheet li{margin:8px 0}
+.ans{display:none;color:var(--ok);font-weight:600}
+.sheet.show .ans{display:block}
+.lvl{font-size:13px;color:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-right:6px;white-space:nowrap}
+.marks{font-size:13px;color:var(--soft);white-space:nowrap}
+.score{font-size:40px;font-family:Archivo,sans-serif;font-weight:800;color:var(--blue)}
+footer{color:var(--soft);font-size:14px}
+.crumbs{font-size:15px;opacity:.9;margin-bottom:14px}.crumbs a{color:inherit}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:18px}.pager a{color:var(--blue);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.bars{display:grid;gap:6px;margin:8px 0 14px;font:14px Inter,sans-serif}.bars div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.5em;gap:8px;align-items:center}.bars i{display:block;height:16px;background:var(--blue);border-radius:3px}.bars b{text-align:right;white-space:nowrap}
+.fmt{background:var(--card);border:1px dashed var(--soft);border-radius:8px;padding:12px 14px;font:15px/1.55 "Source Serif 4",Georgia,serif;margin:10px 0}
+.fmt .c{text-align:center;font-weight:600}.fmt .r{text-align:right}
+@media(max-width:900px){.cols,.msg{grid-template-columns:minmax(0,1fr)}.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.board{grid-template-columns:minmax(0,1fr)}.sortrow{grid-template-columns:minmax(0,1fr)}.bars div{grid-template-columns:6.5em minmax(0,1fr) 3em}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.msg .text{transition:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,320px);gap:clamp(18px,3vw,40px);align-items:center}
+.art svg{width:100%;height:auto;display:block}
+.qbox{margin-top:18px;border-left:4px solid var(--hl);padding:10px 14px;background:rgba(255,255,255,.1);border-radius:0;max-width:62ch}
+.qbox q{font:italic 18px/1.45 "Source Serif 4",Georgia,serif;display:block}.qbox q::before,.qbox q::after{content:none}
+.qbox .by{font-size:14px;opacity:.85;margin-top:4px}.qbox button{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.4);min-height:36px;padding:4px 12px;margin-top:8px;font-size:14px}
+.qwall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.qcard{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--blue);border-radius:0 0 12px 12px;padding:18px}
+.qcard q{font:italic 20px/1.4 "Source Serif 4",Georgia,serif;display:block;color:var(--ink)}.qcard q::before{content:"“";color:var(--blue);font-size:44px;line-height:0;vertical-align:-16px;margin-right:4px}.qcard q::after{content:none}
+.qcard .by{color:var(--blue);font-weight:600;font-size:14px;margin-top:10px}.qcard .use{font-size:14px;color:var(--soft);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.qcard .hide{filter:blur(5px);transition:filter .2s}.qcard.show .hide{filter:none}
+section.lo:nth-of-type(even){background:var(--tint)}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.art{max-width:300px}.qwall{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.qcard .hide{transition:none}}
+</style>
+<style>:root{--band:light-dark(#3b4a9e,#252f66);--blue:light-dark(#3b4a9e,#aab6f5);--panel:light-dark(color-mix(in srgb,#3b4a9e 7%,#fff),color-mix(in srgb,#aab6f5 9%,#120c0d));--tint:light-dark(color-mix(in srgb,#3b4a9e 4%,#fff),color-mix(in srgb,#aab6f5 5%,#120c0d));--line:light-dark(color-mix(in srgb,#3b4a9e 16%,#fff),color-mix(in srgb,#aab6f5 18%,#120c0d))}</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>/* Sopaan Hub: learning objectives of this page */ var SECTIONS=[{"id":"u8letter","label":"Understanding ‘Follow That Dream’","sub":"Recall the writer, recipient and main points of the letter, in order.","slides":[0,0,0]},{"id":"u8theme","label":"Themes and critical reflection","sub":"Explain the themes of the letter and connect them to the biographies and other textbook texts.","slides":[0,0,0]},{"id":"u8poem","label":"Poem: ‘Believe in Yourself’ (Robert Langley)","sub":"Explain the message and identify the devices of the poem on self-belief.","slides":[0,0,0]},{"id":"u8lang","label":"First conditional with imperatives; could; Latin expressions","sub":"Form first conditionals with imperative results, use “could” for its functions, and use common Latin expressions and words from the letter.","slides":[0,0,0]},{"id":"u8write","label":"Writing: formal email and speech","sub":"Write a formal email with correct header fields, and a short motivational speech.","slides":[0,0,0]},{"id":"x_check","label":"Chapter check: A dream deferred, not denied: read and answer six questions","sub":"","kind":"test","slides":[0,0,0,0,0,0]}];</script>
+</head>
+<body>
+
+<header class="top band">
+<div class="wrap">
+<div class="crumbs" id="crumbs"></div>
+<div class="hero"><div><h1 id="uTitle"></h1>
+<p class="sub" id="uSub"></p><div class="qbox" id="qbox" aria-live="polite"></div></div><div class="art" id="art"><svg viewBox="0 0 320 240" role="img" aria-label="A path winding up to a mountain peak with a flag at sunrise" xmlns="http://www.w3.org/2000/svg"><title>A path winding up to a mountain peak with a flag at sunrise</title><rect width="320" height="240" rx="14" fill="rgba(255,255,255,.16)"/>
+<circle cx="230" cy="96" r="40" fill="#f5c84b"/>
+<path d="M0 210 L90 96 L140 150 L210 54 L320 210Z" fill="#fff6e5" opacity=".9"/><path d="M210 54 L236 92 L222 88 L210 100 L196 86 L186 90Z" fill="#ffffff"/>
+<path d="M0 240 V200 Q160 170 320 205 V240Z" fill="rgba(0,0,0,.28)"/>
+<path d="M110 238 Q150 210 130 186 Q110 160 170 140 Q220 124 206 92 Q200 72 210 58" stroke="#f5c84b" stroke-width="5" fill="none" stroke-dasharray="2 9" stroke-linecap="round"/>
+<rect x="208" y="26" width="4" height="34" fill="#3a2418"/><path d="M212 28 h28 l-8 8 l8 8 h-28z" fill="#b3202f"/>
+<g transform="translate(122 196) scale(0.6)"><path d="M-22 70 Q-24 22 0 18 Q24 22 22 70 Z" fill="#2f5d9a"/><circle cy="0" r="16" fill="#e9b48a"/><path d="M-16 -2 Q-14 -20 0 -19 Q15 -19 16 -2 Q8 -12 -16 -2Z" fill="#3a2418"/></g></svg></div></div>
+<div class="mixer" id="mixer">
+<div class="mixhead">
+<div><div class="lbl" id="mxIntro"></div>
+<div class="seg" id="mxS" role="group" aria-label="Scenario" style="margin-top:10px"></div></div>
+<div><div class="lbl" id="mxVarLbl"></div><div class="seg" id="mxA" role="group" aria-label="Variant" style="margin-top:6px"></div></div>
+</div>
+<div class="board" id="mxBoard"></div>
+</div>
+</div>
+</header>
+
+<nav class="nav" aria-label="Learning objectives"><div class="scroll" id="nav"></div></nav>
+
+<main id="los"></main>
+
+<section class="band" id="check">
+<div class="wrap">
+<div class="lohead"><div><div class="obj" id="ccObj">Chapter check</div><h2 id="ccHead">Read, then answer six questions</h2></div><div><span class="score" id="ccScore">0/6</span></div></div>
+<div class="cols"><div>
+<div class="passage" id="ccPassage"></div>
+<p class="lbl" id="ccNote">Original passage written for this page.</p>
+</div><div id="ccQs"></div></div>
+</div>
+</section>
+
+<section class="band" id="quotes" style="background:var(--tint)"><div class="wrap">
+<div class="obj">Words to remember</div><h2>Quotes for memory</h2>
+<p class="lbl" style="max-width:70ch">Learn one quote a week. Tap a card to hide the second half, then test yourself. Each card suggests where the quote fits in your own writing.</p>
+<div class="qwall" id="qwall"></div></div></section>
+
+<footer class="band"><div class="wrap">
+<div class="pager" id="pager"></div>
+<p id="uFoot"></p>
+<div class="acts"><button id="copyAll">Copy all practice sheets as text</button><button id="resetProg">Reset my progress</button></div>
+<p id="copyMsg" class="lbl"></p>
+</div></footer>
+
+<script>
+{
+const UNIT={"n":"u8","idx":12,"crumb":"Unit 8 · Follow That Dream","title":"Unit 8: Follow That Dream · Believe in Yourself","sub":"Unit 8. Irene Chua’s letter to her daughter Ming about pursuing a dream, and Robert Langley’s poem on self-belief. Also in the unit: Dorothy Hewitt’s ‘Always Believe in Yourself’ and short biographies of Dr B. R. Ambedkar, Lal Bahadur Shastri and Dr A. P. J. Abdul Kalam. Language focus: first conditional with imperatives, uses of “could”, Latin expressions. Writing: formal email and speech.","foot":"Summaries, explanations, practice sentences and questions are original and written in our own words. No text from the NCERT textbook (2026–27) is reproduced; read the full letter and poems in your textbook. Published study guides differ on the exact title of the Robert Langley poem printed under ‘Believe in Yourself’; check your textbook.","ccObj":"Chapter check · linked unseen passage","ccHead":"A dream deferred, not denied: read and answer six questions","ccNote":"Original passage about a fictional student, written for this page.","mx":{"intro":"Conditional mixer: advice in the style of the letter, using the first conditional with will, can or an imperative. Then see the five uses of “could”.","varLabel":"Version","msgLabel":"Sentence","noteLabel":"Rule","scen":[{"name":"First conditional","tiles":[["Grammar","If + present, … (Unit 8)"]],"vars":[{"l":"will","t":[["Result","will + base verb"]],"m":"If you <mark>work</mark> at your dream for years, you <mark>will</mark> see it grow.","n":"Standard Type 1: a likely future result."},{"l":"Imperative","t":[["Result","Command / advice"]],"m":"If you <mark>love</mark> what you do, <mark>keep going</mark>.","n":"The result clause can be an imperative: advice or a command, not <i>will</i>."},{"l":"Negative","t":[["Result","Imperative, negative"]],"m":"If the road <mark>gets</mark> steep, <mark>don’t give up</mark>.","n":"Negative imperative: don’t + base verb."},{"l":"unless","t":[["Link","unless = if not"]],"m":"<mark>Unless</mark> you <mark>count</mark> the cost, you <mark>may not</mark> be ready.","n":"<i>unless</i> already contains “not”; keep the verb positive."}]},{"name":"Uses of could","tiles":[["Grammar","could (Unit 8)"]],"vars":[{"l":"Past ability","t":[["Use","Ability in the past"]],"m":"As a child, Kalam <mark>could</mark> sell newspapers before school.","n":"could = was able to."},{"l":"Possibility","t":[["Use","Present / future possibility"]],"m":"Your dream <mark>could</mark> change as you grow.","n":"could = it is possible."},{"l":"Unreal","t":[["Use","Imagined situation"]],"m":"If I had wings, I <mark>could</mark> fly to school.","n":"Used in unreal (second) conditionals."},{"l":"Past possibility","t":[["Use","could have + V3"]],"m":"She <mark>could have become</mark> a doctor, but she chose music.","n":"Speculating about the past."},{"l":"Polite request","t":[["Use","Request"]],"m":"<mark>Could</mark> you read my letter before I send it?","n":"More polite than <i>can</i>."}]}]},"lo":[{"id":"u8letter","short":"The letter","title":"Understanding ‘Follow That Dream’","obj":"Recall the writer, recipient and main points of the letter, in order.","book":"Unit 8 · letter · Irene Chua","theory":"<p><b>Writer and recipient:</b> Irene Chua writes to her daughter Ming. The letter, dated 19 June 1995, comes from the collection <i>My Daughter, My Friend</i>. It opens by encouraging Ming to follow her dream; the unit takes its title from this idea.</p>\n<div class=\"scroll\"><table class=\"stack\"><thead><tr><th>Point</th><th>Main idea (summary)</th></tr></thead><tbody>\n<tr><td>1</td><td>Greatness needs effort and sacrifice, often about ten years of focused pursuit.</td></tr>\n<tr><td>2</td><td>The path runs from passion, to conviction, to counting the cost, to committing to the dream.</td></tr>\n<tr><td>3</td><td>The road is uphill, but doing what you love keeps you going.</td></tr>\n<tr><td>4</td><td>Successful people credit the support network that stood by them.</td></tr>\n<tr><td>5</td><td>Many people give up their dreams for security, or circumstances change their path.</td></tr>\n<tr><td>6</td><td>Dreams can change, and later dreams are as real and valid as the first.</td></tr></tbody></table></div>\n<p><b>Tone:</b> warm, wise, encouraging but realistic. It is an informal letter between mother and daughter, yet thoughtful and reflective.</p>\n<div class=\"key\">The unit adds short biographies of <b>Dr B. R. Ambedkar</b>, <b>Lal Bahadur Shastri</b> and <b>Dr A. P. J. Abdul Kalam</b>, whose lives show the effort and sacrifice the letter describes.</div>","ex":{"t":"Worked example: sequence","b":"Q: What stages does the writer describe on the way to a dream? A: <b>First passion, then conviction that the dream is worth it, then counting the cost in time and sacrifice, and finally committing to it.</b>"},"qs":[{"type":"m","q":"To whom is the letter written?","opts":["A newspaper","Her son","Her daughter Ming","Her student"],"ans":2,"hint":"Mother to daughter.","sol":"Ming, her daughter.","mk":"1"},{"type":"sort","q":"Put the stages of pursuing a dream in order.","cats":["1st","2nd","3rd","4th"],"items":[["Counting the cost",2],["Passion",0],["Commitment",3],["Conviction",1]],"hint":"Feeling → belief → cost → action.","sol":"Passion → conviction → counting the cost → commitment.","mk":"2"},{"type":"m","q":"What does the writer say about changing dreams?","opts":["Changing a dream means failure","Only children have dreams","Never change your dream","Later dreams can be as real and valid as the first"],"ans":3,"hint":"The last point.","sol":"New dreams are just as real.","mk":"1"}],"sheet":[["E","Who wrote ‘Follow That Dream’?","Irene Chua"],["E","From which collection does the letter come?","My Daughter, My Friend"],["M","About how long does the writer say focused pursuit of greatness often takes?","About ten years"],["M","Why do many people give up their dreams, according to the letter?","For security, or because circumstances change"],["H","Explain the tone of the letter with two examples (40–50 words).","Warm and encouraging (follow the dream; love keeps you going) yet realistic (uphill road, sacrifice, counting the cost)"]]},{"id":"u8theme","short":"Themes & reflection","title":"Themes and critical reflection","obj":"Explain the themes of the letter and connect them to the biographies and other textbook texts.","book":"Unit 8 · critical reflection","theory":"<h3>Themes</h3>\n<ul><li><b>Perseverance:</b> dreams require years of effort.</li>\n<li><b>Realism with hope:</b> sacrifice is real, but passion sustains you.</li>\n<li><b>Support networks:</b> no one succeeds alone.</li>\n<li><b>Flexibility:</b> dreams may change without losing value.</li></ul>\n<h3>Biographies in the unit</h3>\n<div class=\"scroll\"><table class=\"stack\"><thead><tr><th>Person</th><th>Link to the letter</th></tr></thead><tbody>\n<tr><td>Dr B. R. Ambedkar</td><td>Overcame discrimination through years of study to become a scholar and chief architect of the Constitution</td></tr>\n<tr><td>Lal Bahadur Shastri</td><td>Rose from modest beginnings through simplicity, hard work and integrity to become Prime Minister</td></tr>\n<tr><td>Dr A. P. J. Abdul Kalam</td><td>Grew up in modest circumstances in Rameswaram and became a leading scientist and President of India</td></tr></tbody></table></div>\n<div class=\"key\">Across the textbook: Sentila (U2) and Shruti (U6) both follow a passion against family doubts; Dr Deepa Malik (U5) shows the support network the letter describes.</div>","ex":{"t":"Model short answer","b":"Q: Why does the writer mention support networks? A: “She wants Ming to know that success is never a solo effort. Family, friends and mentors give strength on the long uphill road. Recognising them keeps a person humble and reminds them to support others in turn.” (46 words)"},"qs":[{"type":"m","q":"Which textbook character best shows the letter’s point about a support network?","opts":["Behrman","Dr Deepa Malik, who stresses building a support system","Mr Gessler","The lost child"],"ans":1,"hint":"Unit 5.","sol":"Dr Malik explicitly advises building a support system.","mk":"1"},{"type":"m","q":"Which theme is shown when the writer admits the road is uphill?","opts":["Laziness","Luck","Realism: dreams demand sacrifice","Fame"],"ans":2,"hint":"Honest about difficulty.","sol":"She is realistic about the effort needed.","mk":"1"},{"type":"w","q":"In 40–50 words: Do you agree that a changed dream is as valid as the first? Give a reason.","mk":"3","min":30,"checks":["Clear opinion","Reference to the letter","Example or reason","Own words"],"model":"Yes. As we grow, we discover new talents and the world changes around us. The letter says later dreams are just as real, and this frees young people from fear of failure. A girl who wanted to be a singer may find her real joy in teaching music."}],"sheet":[["E","Name the three people whose biographies appear in the unit.","Dr B. R. Ambedkar, Lal Bahadur Shastri, Dr A. P. J. Abdul Kalam"],["E","Give one theme of the letter.","Perseverance, realism, support, flexibility"],["M","How does Kalam’s life illustrate the letter?","Years of effort from modest beginnings to great achievement"],["M","Link Sentila (U2) to the letter.","She shows passion and perseverance, following her dream despite failure"],["H","Write a 120-word answer: What does ‘Follow That Dream’ teach about success?","Answers vary"]]},{"id":"u8poem","short":"Believe in Yourself","title":"Poem: ‘Believe in Yourself’ (Robert Langley)","obj":"Explain the message and identify the devices of the poem on self-belief.","book":"Unit 8 · poem","theory":"<p>The poem has four stanzas that develop one idea: <b>the challenge is personal; fear and comfort hold us back; growth requires change; self-belief helps us take the difficult first step.</b></p>\n<div class=\"scroll\"><table class=\"stack\"><thead><tr><th>Device</th><th>Effect</th></tr></thead><tbody>\n<tr><td>Direct address (“you”)</td><td>Speaks straight to the reader, like a coach</td></tr>\n<tr><td>Rhetorical questions</td><td>Make the reader reflect on their own fears</td></tr>\n<tr><td>Metaphor and symbolism</td><td>Steps, paths and comfort zones stand for life choices</td></tr>\n<tr><td>Antithesis</td><td>Contrasts fear and courage, comfort and growth</td></tr>\n<tr><td>Imagery</td><td>Makes the struggle and the reward vivid</td></tr>\n<tr><td>Rhyme scheme</td><td>ABCB (second and fourth lines rhyme)</td></tr></tbody></table></div>\n<p><b>Tone:</b> motivational, encouraging.</p>\n<p><b>Read and enjoy:</b> Dorothy Hewitt’s ‘Always Believe in Yourself’ closes the unit with the same message.</p>","ex":{"t":"Worked example: antithesis","b":"Q: Why does the poet contrast comfort with growth? A: <b>The antithesis shows that we cannot have both: staying comfortable means staying the same, while growth requires leaving our comfort zone. The contrast pushes the reader to choose growth.</b>"},"qs":[{"type":"m","q":"A poem that keeps speaking to “you” uses:","opts":["Direct address","A refrain","Onomatopoeia","Hyperbole"],"ans":0,"hint":"Speaking to the reader.","sol":"Direct address.","mk":"1"},{"type":"m","q":"The rhyme scheme of the poem is:","opts":["Free verse","ABCB","ABAB","AABB"],"ans":1,"hint":"Second and fourth lines.","sol":"ABCB.","mk":"1"},{"type":"m","q":"What holds people back, according to the poem?","opts":["Other people’s success","Too much self-belief","Lack of money only","Fear and the comfort of the familiar"],"ans":3,"hint":"Stanza 2.","sol":"Fear and comfort zones.","mk":"1"}],"sheet":[["E","Name two devices in the poem.","Direct address, rhetorical questions, metaphor, antithesis, imagery"],["E","What is the tone of the poem?","Motivational, encouraging"],["M","What is antithesis?","Placing opposite ideas side by side for contrast"],["M","How does the poem connect with the letter?","Both urge the reader to pursue dreams with courage and self-belief"],["H","Write a four-line ABCB stanza on facing exams with courage.","Answers vary"]]},{"id":"u8lang","short":"Grammar & vocabulary","title":"First conditional with imperatives; could; Latin expressions","obj":"Form first conditionals with imperative results, use “could” for its functions, and use common Latin expressions and words from the letter.","book":"Unit 8 · grammar and vocabulary","theory":"<h3>First conditional with an imperative</h3>\n<p><b>If + simple present, imperative.</b> “If you feel tired, rest.” “If you have a dream, follow it.” The imperative replaces <i>will</i> when giving advice or instructions.</p>\n<h3>Uses of could</h3>\n<p>Past ability · possibility · unreal situation · past possibility (could have + V3) · polite request.</p>\n<h3>Latin expressions</h3>\n<div class=\"scroll\"><table class=\"stack\"><thead><tr><th>Expression</th><th>Meaning</th></tr></thead><tbody>\n<tr><td>et cetera (etc.)</td><td>and so on</td></tr>\n<tr><td>exempli gratia (e.g.)</td><td>for example</td></tr>\n<tr><td>ad hoc</td><td>for a particular purpose only</td></tr>\n<tr><td>in medias res</td><td>in the middle of things (a story that starts mid-action)</td></tr>\n<tr><td>per se</td><td>by itself, in itself</td></tr>\n<tr><td>quid pro quo</td><td>something given in return for something</td></tr></tbody></table></div>\n<h3>Words from the letter</h3>\n<p>insight (deep understanding), singularly (remarkably), imperative (essential), plunge (dive in boldly), buoyed up (kept hopeful), wistfully (with sad longing), dreamscape (a landscape of dreams).</p>","ex":{"t":"Worked example","b":"Turn advice into a conditional: “Practise daily to improve.” → “If you want to improve, <b>practise</b> daily.” Latin: “The committee was formed <b>ad hoc</b> to plan the farewell.” (for that purpose only)."},"qs":[{"type":"m","q":"Choose the correct sentence.","opts":["If you love music, follow it.","If you love music, you followed it.","If you loved music, follow it.","If you will love music, follow it."],"ans":0,"hint":"If + present, imperative.","sol":"If you love music, follow it.","mk":"1"},{"type":"sort","q":"Match the Latin expression to its meaning.","cats":["in medias res","quid pro quo","per se","ad hoc"],"items":[["in the middle of the action",0],["something in return for something",1],["in itself",2],["for one particular purpose",3]],"hint":"Vocabulary table.","sol":"in medias res = mid-action; quid pro quo = exchange; per se = in itself; ad hoc = for one purpose.","mk":"2"},{"type":"m","q":"In “She could have won if she had trained”, could expresses:","opts":["Present ability","Permission","Past possibility","Polite request"],"ans":2,"hint":"could have + V3.","sol":"Speculation about the past.","mk":"1"}],"sheet":[["E","What does “e.g.” stand for and mean?","exempli gratia: for example"],["E","What does “buoyed up” mean?","Kept hopeful / cheerful"],["M","Write a first conditional with an imperative about exams.","e.g. If you feel nervous, take a deep breath"],["M","Give the use of could: “Could you open the window?”","Polite request"],["H","Write five sentences, each showing a different use of could.","Answers vary"]]},{"id":"u8write","short":"Email & speech","title":"Writing: formal email and speech","obj":"Write a formal email with correct header fields, and a short motivational speech.","book":"Unit 8 · writing tasks","theory":"<h3>Formal email (the unit’s task)</h3>\n<p>Header: <b>From, To, Cc, Bcc, Subject</b>; then salutation, message in short paragraphs, formal sign-off. (See Writing Skills for the full method.)</p>\n<h3>Speech</h3>\n<div class=\"fmt\"><div>Greeting: “Good morning, respected Principal, teachers and dear friends.”</div><div>Introduce yourself and the topic</div><div>Body: 2–3 points with examples, rhetorical questions, direct address</div><div>Conclusion: a memorable line or call to action</div><div>“Thank you.”</div></div>\n<div class=\"key\">A speech is meant to be <b>heard</b>: use short sentences, repetition, questions and “we/you” to hold the audience.</div>\n<h3>Other tasks in the unit</h3>\n<p>A vision board, a role play, and a role play using well-known sayings.</p>","ex":{"t":"Model speech opening (motivational)","b":"“Good morning, respected Principal, teachers and dear friends. I am Neha from Class 9-A. How many of you have a dream you have never told anyone? Keep your hand down, but keep that dream in your mind. Today I want to talk about why that dream deserves your courage, your patience and ten years of your effort.”"},"qs":[{"type":"m","q":"Which field hides a recipient from other recipients in an email?","opts":["Subject","To","Cc","Bcc"],"ans":3,"hint":"Blind copy.","sol":"Bcc = blind carbon copy.","mk":"1"},{"type":"m","q":"Which feature suits a speech but not a formal email?","opts":["Subject line","Rhetorical questions and direct address to an audience","Signature with designation","Cc field"],"ans":1,"hint":"Spoken to listeners.","sol":"Speeches engage listeners with questions and direct address.","mk":"1"},{"type":"w","q":"Write a formal email (100–120 words) to your school’s career counsellor asking for a session on choosing subjects after Class 10.","mk":"5","min":70,"checks":["To, Subject (and Cc if needed)","Purpose in the first paragraph","Details: who, when, why","Formal closing with name and class"],"model":"To: counsellor@vidyamandir.edu.in<br>Subject: Request for a session on choosing subjects after Class 10<br><br>Dear Ms Rao,<br><br>I am writing on behalf of the students of Class 9-B to request a career guidance session on choosing subjects after Class 10.<br><br>Many of us are confused about streams and combinations, and how our choices affect future careers. A session in which you explain options such as science, commerce, humanities and vocational subjects, and answer our questions, would help us plan early. We would be grateful if it could be held in January, during a free period on any Friday.<br><br>Thank you for considering our request.<br><br>Regards,<br>Aman Verma<br>Class Representative, 9-B"}],"sheet":[["E","What does Bcc stand for?","Blind carbon copy"],["E","How should a speech begin?","With a greeting to the audience"],["M","Give two techniques that make a speech engaging.","Rhetorical questions, direct address, repetition, short sentences"],["M","Write a subject line for an email inviting a guest speaker.","Invitation to speak at our Career Day on 15 January"],["H","Write a 150-word speech on “Follow your dream, but count the cost”.","Answers vary"]]}],"ccp":"<p class=\"lbl\" style=\"margin:0 0 8px\">Unseen passage (original, about 220 words). Imran is a fictional student.</p>\n<p><b>1</b> At fourteen, Imran wanted only one thing: to play cricket for India. He practised in the lane behind his house until it was too dark to see the ball, and he slept with his bat beside his bed.</p>\n<p><b>2</b> At sixteen, a knee injury ended his dream of playing professionally. For months he would not watch a match. His mother, who had once wanted to be a singer and became a nurse instead, sat with him one evening. “A dream is not a single door,” she told him. “It is a house with many rooms.”</p>\n<p><b>3</b> Slowly, Imran began helping at the local academy, first carrying kits, then coaching the under-tens. He discovered that he loved explaining why a stroke worked, watching a nervous child find confidence. He studied sports science, then physiotherapy.</p>\n<p><b>4</b> Today he works with a state cricket team, helping injured players return to the field. When a young bowler recently asked him whether he regretted never playing for India, Imran smiled. “I still play for India,” he said. “I just do it from the dressing room.”</p>","cc":[{"type":"m","q":"What ended Imran’s dream of playing professionally?","opts":["His parents’ refusal","Poor marks","A knee injury","Lack of money"],"ans":2,"sol":"Paragraph 2."},{"type":"m","q":"What does his mother mean by “a house with many rooms”?","opts":["A dream can be fulfilled in many different ways","He should stay indoors","She wants a bigger home","They should move house"],"ans":0,"sol":"A metaphor: there are many ways to live a dream."},{"type":"m","q":"Which idea from ‘Follow That Dream’ does Imran’s story best illustrate?","opts":["Success comes quickly","Later dreams can be as real and valid as the first","Dreams never change","Support networks are useless"],"ans":1,"sol":"His new path in sports medicine is as meaningful as his first dream."},{"type":"m","q":"How was Imran’s mother part of his support network?","opts":["She found him a job","She coached him in cricket","She paid his fees","She shared her own experience and encouraged him"],"ans":3,"sol":"She drew on her own changed dream to help him."},{"type":"m","q":"Report: The bowler asked, “Do you regret never playing for India?”","opts":["The bowler asked whether he regretted never playing for India.","The bowler asked do you regret never playing for India.","The bowler asked if did he regret never playing for India.","The bowler asked that he regretted never playing."],"ans":0,"sol":"whether + statement order + back-shift."},{"type":"m","q":"Complete the first conditional with an imperative: “If one door closes, ___.”","opts":["looking for another","you would look for another","look for another","you looked for another"],"ans":2,"sol":"If + present, imperative."}],"quotes":[["Hitch your wagon to a star.","Ralph Waldo Emerson, Society and Solitude (1870)","A memorable line for a speech on dreams."],["Arise, awake, and stop not till the goal is reached.","Swami Vivekananda (after the Katha Upanishad)","A strong close for a speech on goals."],["Two roads diverged in a wood, and I— I took the one less traveled by","Robert Frost, “The Road Not Taken” (1916)","Use in answers on choosing your own path."]]};
+const LINKS={"hub":"index.html","hubName":"CBSE Class 9 English · all pages","units":[["Reading Skills","ENGC9-RS.html"],["Writing Skills","ENGC9-WS.html"],["Grammar","ENGC9-GR.html"],["Literature Skills","ENGC9-LS.html"],["Unit 1 · How I Taught My Grandmother to Read","ENGC9-U1.html"],["Unit 2 · The Pot Maker","ENGC9-U2.html"],["Unit 3 · Winds of Change","ENGC9-U3.html"],["Unit 4 · Vitamin-M","ENGC9-U4.html"],["Unit 5 · The World of Limitless Possibilities","ENGC9-U5.html"],["Unit 6 · Twin Melodies","ENGC9-U6.html"],["Unit 7 · Carrier of Words","ENGC9-U7.html"],["Unit 8 · Follow That Dream","ENGC9-U8.html"]]};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const words=s=>(s.trim().match(/\S+/g)||[]).length;
+const U=UNIT,CLS=U.cls||'9',CL=({'11':'XI','12':'XII'})[CLS]||CLS,KEY='cbse'+CLS+'-'+U.n;
+document.getElementById('uTitle').innerHTML=U.title;
+document.getElementById('uSub').innerHTML=U.sub;
+document.getElementById('uFoot').innerHTML=U.foot;
+document.getElementById('mxIntro').textContent=U.mx.intro;
+document.getElementById('mxVarLbl').textContent=U.mx.varLabel;
+
+/* ---------- links between pages ---------- */
+const crumbs=document.getElementById('crumbs'),pager=document.getElementById('pager');
+const IDX=U.idx,CRUMB=U.crumb;
+if(LINKS.hub){crumbs.innerHTML=`<a href="${LINKS.hub}">${LINKS.hubName}</a> <span aria-hidden="true">/</span> ${CRUMB}`;
+  const prev=LINKS.units[IDX-2],next=LINKS.units[IDX];
+  pager.innerHTML=(prev?`<a href="${prev[1]}">← ${prev[0]}</a>`:'<span></span>')+`<a href="${LINKS.hub}">All Class ${CL} pages</a>`+(next?`<a href="${next[1]}">${next[0]} →</a>`:'<span></span>')}
+else{crumbs.textContent='CBSE Class '+CL+' English · '+CRUMB;pager.style.display='none'}
+
+/* ---------- quotes ---------- */
+const QU=U.quotes||[];let qi=0;const qbox=document.getElementById('qbox');
+const showQ=()=>{if(!QU.length){qbox.style.display='none';return}const q=QU[qi];qbox.innerHTML=`<q>${q[0]}</q><div class="by">${q[1]}</div>${QU.length>1?'<button id="qnext">Another quote</button>':''}`};
+qbox.onclick=e=>{if(e.target.id==='qnext'){qi=(qi+1)%QU.length;showQ()}};showQ();
+const half=s=>{const w=s.split(' ');const k=Math.ceil(w.length/2);return w.slice(0,k).join(' ')+' <span class="hide">'+w.slice(k).join(' ')+'</span>'};
+document.getElementById('qwall').innerHTML=QU.map((q,i)=>`<div class="qcard show" data-qc="${i}" role="button" tabindex="0" aria-label="Quote card: tap to hide or show the second half"><q>${half(q[0])}</q><div class="by">${q[1]}</div><div class="use"><b>Use it:</b> ${q[2]}</div></div>`).join('');
+document.getElementById('qwall').addEventListener('click',e=>{const c=e.target.closest('.qcard');if(c)c.classList.toggle('show')});
+document.getElementById('qwall').addEventListener('keydown',e=>{const c=e.target.closest('.qcard');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();c.classList.toggle('show')}});
+
+/* ---------- mixer ---------- */
+let mxS=0,mxA=0;
+const mxSEl=document.getElementById('mxS'),mxAEl=document.getElementById('mxA'),mxB=document.getElementById('mxBoard');
+const renderMx=anim=>{const s=U.mx.scen[mxS],a=s.vars[mxA];
+  mxSEl.innerHTML=U.mx.scen.map((m,i)=>`<button data-s="${i}" class="${i===mxS?'on':''}">${m.name}</button>`).join('');
+  mxAEl.innerHTML=s.vars.map((x,i)=>`<button data-a="${i}" class="${i===mxA?'on':''}">${x.l}</button>`).join('');
+  mxB.innerHTML=s.tiles.concat(a.t||[]).map(t=>`<div class="tile"><div class="k">${t[0]}</div><div class="v">${t[1]}</div></div>`).join('')+
+  `<div class="msg"><div><div class="lbl">${U.mx.msgLabel||'Sentence'}</div><div class="text${anim?' fade':''}" id="mxText">${a.m}</div></div><div class="note"><b>${U.mx.noteLabel||'What changed'}:</b> ${a.n}</div></div>`;
+  if(anim)requestAnimationFrame(()=>requestAnimationFrame(()=>{const t=document.getElementById('mxText');if(t)t.classList.remove('fade')}))};
+mxSEl.onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;mxS=+b.dataset.s;mxA=0;renderMx(true)};
+mxAEl.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;mxA=+b.dataset.a;renderMx(true)};
+renderMx(false);
+
+/* ---------- render ---------- */
+const LO=U.lo,CC=U.cc;
+const prog=store.get(KEY+'-prog',{});
+const QS={};
+const qHTML=(q,id,n)=>{let body='';
+  if(q.type==='m')body=`<div class="opts">${q.opts.map((o,i)=>`<button data-o="${i}">${String.fromCharCode(97+i)}) ${o}</button>`).join('')}</div>`;
+  else if(q.type==='pick')body=`<div class="sents">${q.sents.map((s,i)=>`<button class="sent" data-p="${i}" aria-pressed="false">${s}</button>`).join('')}</div><div class="acts"><button class="pri" data-act="check">Check</button></div>`;
+  else if(q.type==='sort')body=`<div style="margin-top:8px">${q.items.map((it,i)=>`<div class="sortrow"><span>${it[0]}</span><select data-i="${i}" aria-label="Category for item ${i+1}"><option value="">Choose…</option>${q.cats.map((c,j)=>`<option value="${j}">${c}</option>`).join('')}</select></div>`).join('')}</div><div class="acts"><button class="pri" data-act="check">Check</button></div>`;
+  else if(q.type==='w')body=`<textarea data-w aria-label="Your answer" style="margin-top:10px"></textarea><div class="wc" data-wc>0 words</div><div style="margin-top:8px">${q.checks.map((c,i)=>`<label style="display:flex;gap:8px;align-items:flex-start;font-size:15px;margin:6px 0"><input type="checkbox" data-c="${i}" style="width:20px;min-height:20px;margin-top:3px">${c}</label>`).join('')}</div><div class="acts"><button class="pri" data-act="done">Mark as done</button></div>`;
+  return `<div class="q" data-q="${id}"><div><span class="n">${n}.</span> ${q.q}${q.mk?` <span class="marks">(${q.mk})</span>`:''}</div>${body}<div class="acts">${q.hint?'<button data-act="hint">Hint</button>':''}<button data-act="sol">${q.type==='w'?'Show model answer':'Show solution'}</button></div><div class="fb" aria-live="polite"></div><div class="extra"></div></div>`};
+document.getElementById('los').innerHTML=LO.map((lo,li)=>{
+  const qs=lo.qs.map((q,qi)=>{const id=lo.id+qi;QS[id]=q;return qHTML(q,id,qi+1)}).join('');
+  return `<section class="lo band" id="${lo.id}"><div class="wrap">
+  <div class="lohead"><div><div class="obj">Objective ${li+1} · ${lo.obj}</div><h2>${lo.title}</h2></div><div class="book">${lo.book}</div></div>
+  <div class="cols"><div>${lo.theory}<div class="ex"><div class="t">${lo.ex.t}</div><div>${lo.ex.b}</div></div></div>
+  <div>${lo.right||''}<h3 ${lo.right?'':'style="margin-top:0"'}>Try it</h3>${qs}</div></div>
+  <div class="sheet" id="sheet-${lo.id}"><div class="lohead"><h3 style="margin:0">Practice sheet · ${lo.short}</h3><button data-sheet="${lo.id}">Show answers</button></div>
+  <p class="lbl">E easy, M medium, H hard. Write your answers in your notebook first.</p>
+  <ol>${lo.sheet.map(s=>`<li><span class="lvl">${s[0]}</span>${s[1]}<span class="ans">Answer: ${s[2]}</span></li>`).join('')}</ol></div>
+  </div></section>`}).join('');
+document.getElementById('ccPassage').innerHTML=U.ccp;
+if(U.ccObj)document.getElementById('ccObj').textContent=U.ccObj;
+if(U.ccHead)document.getElementById('ccHead').textContent=U.ccHead;
+if(U.ccNote)document.getElementById('ccNote').textContent=U.ccNote;
+document.getElementById('ccQs').innerHTML=CC.map((q,i)=>{QS['cc'+i]=q;return qHTML(q,'cc'+i,i+1)}).join('');
+
+/* ---------- nav + progress ---------- */
+const nav=document.getElementById('nav');
+const renderNav=()=>{nav.innerHTML=LO.map(lo=>{const done=lo.qs.filter((q,i)=>prog[lo.id+i]).length;const c=done===lo.qs.length?'full':done?'half':'';return `<a href="#${lo.id}"><span class="dot ${c}" aria-hidden="true"></span>${lo.short} <span class="lbl">${done}/${lo.qs.length}</span></a>`}).join('')+`<a href="#check">${U.ccNav||'Chapter check'}</a>`+(QU.length?'<a href="#quotes">Quotes</a>':'');
+  document.getElementById('ccScore').textContent=CC.filter((q,i)=>prog['cc'+i]).length+'/'+CC.length};
+renderNav();
+const mark=(id,ok)=>{if(ok&&!prog[id]){prog[id]=1;store.set(KEY+'-prog',prog);renderNav()}};
+const setFb=(fb,ok,msg)=>{fb.className='fb '+(ok?'ok':'no');fb.textContent=msg};
+
+document.addEventListener('click',e=>{
+  const sb=e.target.closest('[data-sheet]');if(sb){const s=document.getElementById('sheet-'+sb.dataset.sheet);s.classList.toggle('show');sb.textContent=s.classList.contains('show')?'Hide answers':'Show answers';return}
+  const box=e.target.closest('.q');if(!box)return;const id=box.dataset.q,q=QS[id],fb=box.querySelector('.fb'),ex=box.querySelector('.extra');
+  const ob=e.target.closest('[data-o]');
+  if(ob){const i=+ob.dataset.o,ok=i===q.ans;box.querySelectorAll('[data-o]').forEach(b=>b.classList.remove('right','wrong'));ob.classList.add(ok?'right':'wrong');setFb(fb,ok,ok?'Correct.':'Not quite. Try again or use the hint.');mark(id,ok);if(ok&&q.sol)ex.innerHTML=`<div class="sol">${q.sol}</div>`;return}
+  const pb=e.target.closest('[data-p]');
+  if(pb){pb.classList.remove('right','wrong');pb.classList.toggle('sel');pb.setAttribute('aria-pressed',pb.classList.contains('sel'));return}
+  const act=e.target.closest('[data-act]');if(!act)return;const a=act.dataset.act;
+  if(a==='hint')ex.innerHTML=`<div class="sol"><b>Hint:</b> ${q.hint}</div>`;
+  if(a==='sol'){ex.innerHTML=`<div class="sol"><b>${q.type==='w'?'Model answer':'Solution'}:</b> ${q.type==='w'?q.model:q.sol}</div>`;
+    if(q.type==='m')box.querySelector(`[data-o="${q.ans}"]`).classList.add('right');
+    if(q.type==='pick')box.querySelectorAll('[data-p]').forEach(b=>{b.classList.remove('sel','wrong','right');if(q.ans.includes(+b.dataset.p))b.classList.add('right')});
+    if(q.type==='sort')box.querySelectorAll('select').forEach(s=>{s.value=q.items[+s.dataset.i][1];s.className='good'})}
+  if(a==='check'){
+    if(q.type==='pick'){const sel=[...box.querySelectorAll('[data-p]')].filter(b=>b.classList.contains('sel')).map(b=>+b.dataset.p);
+      if(!sel.length){setFb(fb,false,'Tap a sentence to highlight it first.');return}
+      box.querySelectorAll('[data-p]').forEach(b=>{const i=+b.dataset.p;if(b.classList.contains('sel')){b.classList.remove('sel');b.classList.add(q.ans.includes(i)?'right':'wrong')}});
+      const ok=sel.length===q.ans.length&&sel.every(i=>q.ans.includes(i));
+      setFb(fb,ok,ok?'Correct.':(q.ans.length>1?`Not yet. There are ${q.ans.length} sentences to find. Tap again to retry.`:'Not yet. Tap a different sentence to retry.'));mark(id,ok);if(ok)ex.innerHTML=`<div class="sol">${q.sol}</div>`}
+    if(q.type==='sort'){const ss=[...box.querySelectorAll('select')];if(ss.some(s=>s.value==='')){setFb(fb,false,'Choose a category for every item.');return}
+      let right=0;ss.forEach(s=>{const good=+s.value===q.items[+s.dataset.i][1];s.className=good?'good':'bad';if(good)right++});
+      const ok=right===ss.length;setFb(fb,ok,ok?'All correct.':`${right} of ${ss.length} correct. Red boxes need another look.`);mark(id,ok);if(ok)ex.innerHTML=`<div class="sol">${q.sol}</div>`}}
+  if(a==='done'){const t=box.querySelector('[data-w]').value,cs=[...box.querySelectorAll('[data-c]')];
+    if(words(t)<(q.min||20)){setFb(fb,false,`Write at least ${q.min||20} words first.`);return}
+    if(cs.some(c=>!c.checked)){setFb(fb,false,'Tick every checklist item you have met. Revise until you can tick them all.');return}
+    setFb(fb,true,'Done. Compare with the model answer.');mark(id,true);ex.innerHTML=`<div class="sol"><b>Model answer:</b> ${q.model}</div>`}
+});
+document.addEventListener('input',e=>{if(e.target.matches('[data-w]')){const box=e.target.closest('.q');box.querySelector('[data-wc]').textContent=words(e.target.value)+' words';store.set(KEY+'-w-'+box.dataset.q,e.target.value)}});
+document.querySelectorAll('[data-w]').forEach(t=>{const id=t.closest('.q').dataset.q;t.value=store.get(KEY+'-w-'+id,'');t.closest('.q').querySelector('[data-wc]').textContent=words(t.value)+' words'});
+
+/* ---------- footer actions ---------- */
+document.getElementById('copyAll').onclick=async()=>{const strip=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent};
+  const txt=`CBSE Class ${CL} English · ${CRUMB} · practice sheets\n\n`+LO.map((lo,i)=>`Objective ${i+1}: ${strip(lo.title)}\n`+lo.sheet.map((s,j)=>`${j+1}. [${s[0]}] ${strip(s[1])}`).join('\n')+'\nAnswers: '+lo.sheet.map((s,j)=>`${j+1}) ${strip(s[2])}`).join('; ')).join('\n\n');
+  const msg=document.getElementById('copyMsg');try{await navigator.clipboard.writeText(txt);msg.textContent='Copied. Paste into any document to print.'}catch(err){msg.textContent='Copy was blocked by the browser. Select the sheets on the page and copy them instead.'}};
+document.getElementById('resetProg').onclick=()=>{for(const k in prog)delete prog[k];store.set(KEY+'-prog',prog);renderNav();
+  document.querySelectorAll('.q .fb').forEach(f=>f.textContent='');document.querySelectorAll('.q .extra').forEach(f=>f.innerHTML='');
+  document.querySelectorAll('.opts button,.q .sent').forEach(b=>b.classList.remove('right','wrong','sel'));
+  document.querySelectorAll('.q select').forEach(s=>{s.value='';s.className=''});document.querySelectorAll('.q input[type=checkbox]').forEach(c=>c.checked=false)};
+}
+</script>
+</body>
+</html>

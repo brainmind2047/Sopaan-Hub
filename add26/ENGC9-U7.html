@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 7: Carrier of Words · Words · CBSE Class 9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+
+:root{--tint:light-dark(#faf6f6,#1a1013);color-scheme:light dark;--bg:light-dark(#ffffff,#170d0f);--ink:light-dark(#241417,#f0e6e7);--soft:light-dark(#6b5559,#b9a3a7);--band:light-dark(#7a1f2b,#4a1219);--bandink:#ffffff;--blue:light-dark(#7a1f2b,#f08c9a);--red:light-dark(#c74a12,#ff9a63);--ok:light-dark(#11804f,#4fd39a);--hl:light-dark(#f8e27a,#6b5a12);--line:light-dark(#e6dadc,#3a2529);--panel:light-dark(#f8f2f3,#24151a);--card:light-dark(#ffffff,#1d1114)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}
+h3{font-size:19px;font-weight:700;margin-top:26px}
+p{margin:10px 0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:var(--bandink)}
+.top .sub{opacity:.88;font-size:17px;margin-top:10px;max-width:64ch}
+.mixer{background:var(--card);color:var(--ink);border-radius:14px;padding:clamp(16px,2.4vw,26px);margin-top:26px}
+.mixhead{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.tile{background:var(--panel);border-radius:10px;padding:12px 14px}
+.tile .k{font-family:Archivo,sans-serif;font-weight:700;font-size:13px;color:var(--blue);letter-spacing:.01em}
+.tile .v{font-size:15px;margin-top:4px}
+.msg{grid-column:1/-1;background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px}
+.msg .text{font:17px/1.6 "Source Serif 4",Georgia,serif;transition:opacity .3s}
+.msg .note{font-size:15px;border-left:3px solid var(--red);padding-left:12px;color:var(--soft)}
+.msg .note b{color:var(--ink)}
+.fade{opacity:.15}
+button{font:inherit;cursor:pointer;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:44px;padding:8px 14px}
+button:hover{border-color:var(--blue)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.pri{background:var(--blue);color:var(--bg);border-color:var(--blue);font-weight:600}
+button.on{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0}
+.lbl{font-size:14px;color:var(--soft)}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.nav a{flex:none;text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:8px;font-size:15px;display:flex;align-items:center;gap:8px;min-height:44px}
+.nav a:hover{background:var(--panel)}
+.dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--soft)}
+.dot.half{background:linear-gradient(90deg,var(--ok) 50%,transparent 50%);border-color:var(--ok)}
+.dot.full{background:var(--ok);border-color:var(--ok)}
+section.lo{border-bottom:1px solid var(--line)}
+.lohead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end}
+.obj{color:var(--blue);font-weight:600;font-size:15px;margin-bottom:8px}
+.book{font-size:14px;color:var(--soft)}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:20px}
+.key{border-left:4px solid var(--blue);background:var(--panel);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.warn{border-left-color:var(--red)}
+.passage{font:17px/1.65 "Source Serif 4",Georgia,serif;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+.passage cite{display:block;font:14px Inter,sans-serif;color:var(--soft);margin-top:8px;font-style:normal}
+mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:2px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:14px}
+.scroll{overflow-x:auto}
+.ex{background:var(--panel);border-radius:12px;padding:14px 16px;margin:14px 0}
+.ex .t{font-weight:600}
+.tool{background:var(--panel);border-radius:12px;padding:16px;margin:14px 0}
+input,select,textarea{font:16px Inter,sans-serif;padding:9px 10px;border:1px solid var(--soft);border-radius:8px;background:var(--card);color:var(--ink);min-height:44px;width:100%}
+textarea{min-height:88px;resize:vertical;line-height:1.5}
+.q{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;background:var(--card)}
+.q .n{font-weight:700;color:var(--blue)}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opts button{text-align:left}
+.opts button.right,.sent.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opts button.wrong,.sent.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--card))}
+.sents{font:16px/1.6 "Source Serif 4",Georgia,serif;margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.sent{text-align:left;font:inherit;min-height:44px;padding:6px 10px;background:var(--card)}
+.sent.sel{background:var(--hl);border-color:var(--hl)}
+.sortrow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sortrow select.good{border-color:var(--ok);border-width:2px}.sortrow select.bad{border-color:var(--red);border-width:2px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.fb{margin-top:10px;font-weight:600}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--red)}
+.sol{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--panel);font-size:15px}
+.wc{font-size:14px;color:var(--soft);margin-top:4px}
+.sheet{margin-top:26px;border:2px dashed var(--line);border-radius:14px;padding:18px clamp(14px,2vw,24px)}
+.sheet ol{padding-left:1.4em;margin:10px 0 0}
+.sheet li{margin:8px 0}
+.ans{display:none;color:var(--ok);font-weight:600}
+.sheet.show .ans{display:block}
+.lvl{font-size:13px;color:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-right:6px;white-space:nowrap}
+.marks{font-size:13px;color:var(--soft);white-space:nowrap}
+.score{font-size:40px;font-family:Archivo,sans-serif;font-weight:800;color:var(--blue)}
+footer{color:var(--soft);font-size:14px}
+.crumbs{font-size:15px;opacity:.9;margin-bottom:14px}.crumbs a{color:inherit}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:18px}.pager a{color:var(--blue);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.bars{display:grid;gap:6px;margin:8px 0 14px;font:14px Inter,sans-serif}.bars div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.5em;gap:8px;align-items:center}.bars i{display:block;height:16px;background:var(--blue);border-radius:3px}.bars b{text-align:right;white-space:nowrap}
+.fmt{background:var(--card);border:1px dashed var(--soft);border-radius:8px;padding:12px 14px;font:15px/1.55 "Source Serif 4",Georgia,serif;margin:10px 0}
+.fmt .c{text-align:center;font-weight:600}.fmt .r{text-align:right}
+@media(max-width:900px){.cols,.msg{grid-template-columns:minmax(0,1fr)}.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.board{grid-template-columns:minmax(0,1fr)}.sortrow{grid-template-columns:minmax(0,1fr)}.bars div{grid-template-columns:6.5em minmax(0,1fr) 3em}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.msg .text{transition:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,320px);gap:clamp(18px,3vw,40px);align-items:center}
+.art svg{width:100%;height:auto;display:block}
+.qbox{margin-top:18px;border-left:4px solid var(--hl);padding:10px 14px;background:rgba(255,255,255,.1);border-radius:0;max-width:62ch}
+.qbox q{font:italic 18px/1.45 "Source Serif 4",Georgia,serif;display:block}.qbox q::before,.qbox q::after{content:none}
+.qbox .by{font-size:14px;opacity:.85;margin-top:4px}.qbox button{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.4);min-height:36px;padding:4px 12px;margin-top:8px;font-size:14px}
+.qwall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.qcard{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--blue);border-radius:0 0 12px 12px;padding:18px}
+.qcard q{font:italic 20px/1.4 "Source Serif 4",Georgia,serif;display:block;color:var(--ink)}.qcard q::before{content:"“";color:var(--blue);font-size:44px;line-height:0;vertical-align:-16px;margin-right:4px}.qcard q::after{content:none}
+.qcard .by{color:var(--blue);font-weight:600;font-size:14px;margin-top:10px}.qcard .use{font-size:14px;color:var(--soft);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.qcard .hide{filter:blur(5px);transition:filter .2s}.qcard.show .hide{filter:none}
+section.lo:nth-of-type(even){background:var(--tint)}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.art{max-width:300px}.qwall{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.qcard .hide{transition:none}}
+</style>
+<style>:root{--band:light-dark(#93520f,#5a3209);--blue:light-dark(#93520f,#f2c27d);--panel:light-dark(color-mix(in srgb,#93520f 7%,#fff),color-mix(in srgb,#f2c27d 9%,#120c0d));--tint:light-dark(color-mix(in srgb,#93520f 4%,#fff),color-mix(in srgb,#f2c27d 5%,#120c0d));--line:light-dark(color-mix(in srgb,#93520f 16%,#fff),color-mix(in srgb,#f2c27d 18%,#120c0d))}</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>/* Sopaan Hub: learning objectives of this page */ var SECTIONS=[{"id":"u7text","label":"Understanding ‘Carrier of Words’","sub":"Recall the key facts about Khetaram’s work, the region and the Gramin Dak Sewak system.","slides":[0,0,0]},{"id":"u7theme","label":"Khetaram’s character and the themes of the article","sub":"Analyse Khetaram’s qualities and explain the themes of service, trust and change.","slides":[0,0,0]},{"id":"u7poem","label":"Poem: ‘Words’ by Charles Swain","sub":"Explain the argument of ‘Words’ and identify its simile, metaphor, hyperbole, repetition and rhyme scheme.","slides":[0,0,0]},{"id":"u7lang","label":"Present perfect, passive voice and figurative phrases","sub":"Use the present perfect and the passive voice in different tenses; interpret figurative phrases and vocabulary from the article.","slides":[0,0,0]},{"id":"u7write","label":"Writing: condolence message; speaking and listening tasks","sub":"Write a sincere, brief condolence message, and prepare for the unit’s debate and listening tasks.","slides":[0,0,0]},{"id":"x_check","label":"Chapter check: Letters across the mountains: read and answer six questions","sub":"","kind":"test","slides":[0,0,0,0,0,0]}];</script>
+</head>
+<body>
+
+<header class="top band">
+<div class="wrap">
+<div class="crumbs" id="crumbs"></div>
+<div class="hero"><div><h1 id="uTitle"></h1>
+<p class="sub" id="uSub"></p><div class="qbox" id="qbox" aria-live="polite"></div></div><div class="art" id="art"><svg viewBox="0 0 320 240" role="img" aria-label="A postman with a mailbag walking across desert dunes" xmlns="http://www.w3.org/2000/svg"><title>A postman with a mailbag walking across desert dunes</title><rect width="320" height="240" rx="14" fill="rgba(255,255,255,.16)"/>
+<circle cx="250" cy="64" r="30" fill="#f5c84b"/><g stroke="#f5c84b" stroke-width="4" stroke-linecap="round"><path d="M290 64 L300 64"/><path d="M278.2842712474619 92.2842712474619 L285.3553390593274 99.35533905932738"/><path d="M250 104 L250 114"/><path d="M221.7157287525381 92.2842712474619 L214.64466094067262 99.35533905932738"/><path d="M210 64 L200 64"/><path d="M221.7157287525381 35.7157287525381 L214.64466094067262 28.64466094067263"/><path d="M250 24 L250 14"/><path d="M278.2842712474619 35.71572875253809 L285.3553390593274 28.644660940672615"/></g>
+<path d="M0 170 Q80 130 160 166 T320 150 V240 H0Z" fill="#e6b26a"/><path d="M0 200 Q100 170 200 198 T320 190 V240 H0Z" fill="#d49a4e"/>
+<g transform="translate(120 124) scale(1.15)"><path d="M-22 70 Q-24 22 0 18 Q24 22 22 70 Z" fill="#a9692a"/><circle cy="0" r="16" fill="#e9b48a"/><path d="M-16 -2 Q-14 -20 0 -19 Q15 -19 16 -2 Q8 -12 -16 -2Z" fill="#3a2418"/></g><path d="M104 106 h32 v-6 q-16 -10 -32 0z" fill="#6b4a2a"/>
+<path d="M100 132 L148 180" stroke="#5b3a1a" stroke-width="4"/><rect x="136" y="166" width="40" height="32" rx="6" fill="#7a4a24"/><rect x="146" y="158" width="16" height="12" fill="#fff6e5" transform="rotate(-10 154 164)"/>
+<path d="M120 206 l-6 10 M134 206 l8 10" stroke="#3a2418" stroke-width="5" stroke-linecap="round"/></svg></div></div>
+<div class="mixer" id="mixer">
+<div class="mixhead">
+<div><div class="lbl" id="mxIntro"></div>
+<div class="seg" id="mxS" role="group" aria-label="Scenario" style="margin-top:10px"></div></div>
+<div><div class="lbl" id="mxVarLbl"></div><div class="seg" id="mxA" role="group" aria-label="Variant" style="margin-top:6px"></div></div>
+</div>
+<div class="board" id="mxBoard"></div>
+</div>
+</div>
+</header>
+
+<nav class="nav" aria-label="Learning objectives"><div class="scroll" id="nav"></div></nav>
+
+<main id="los"></main>
+
+<section class="band" id="check">
+<div class="wrap">
+<div class="lohead"><div><div class="obj" id="ccObj">Chapter check</div><h2 id="ccHead">Read, then answer six questions</h2></div><div><span class="score" id="ccScore">0/6</span></div></div>
+<div class="cols"><div>
+<div class="passage" id="ccPassage"></div>
+<p class="lbl" id="ccNote">Original passage written for this page.</p>
+</div><div id="ccQs"></div></div>
+</div>
+</section>
+
+<section class="band" id="quotes" style="background:var(--tint)"><div class="wrap">
+<div class="obj">Words to remember</div><h2>Quotes for memory</h2>
+<p class="lbl" style="max-width:70ch">Learn one quote a week. Tap a card to hide the second half, then test yourself. Each card suggests where the quote fits in your own writing.</p>
+<div class="qwall" id="qwall"></div></div></section>
+
+<footer class="band"><div class="wrap">
+<div class="pager" id="pager"></div>
+<p id="uFoot"></p>
+<div class="acts"><button id="copyAll">Copy all practice sheets as text</button><button id="resetProg">Reset my progress</button></div>
+<p id="copyMsg" class="lbl"></p>
+</div></footer>
+
+<script>
+{
+const UNIT={"n":"u7","idx":11,"crumb":"Unit 7 · Carrier of Words","title":"Unit 7: Carrier of Words · Words","sub":"Unit 7. A documentary article about Khetaram, the only postman of a branch post office in the Thar desert near the India–Pakistan border, and Charles Swain’s poem ‘Words’. Also in the unit: E. F. Hayward’s ‘Weigh Your Words’. Language focus: present perfect, passive voice, figurative phrases. Writing: condolence message.","foot":"Summaries, explanations, practice sentences and questions are original and written in our own words. No text from the NCERT textbook (2026–27) is reproduced; read the full article and poems in your textbook. Facts and figures follow the textbook’s account as reported in published study guides. Charles Swain (1801–1874) wrote ‘Words’ in the nineteenth century.","ccObj":"Chapter check · linked unseen passage","ccHead":"Letters across the mountains: read and answer six questions","ccNote":"Original passage about a fictional postwoman, written for this page.","mx":{"intro":"Voice mixer: describe a postman’s work in the active and passive voice, keeping the tense. Then see how the present perfect links his past to the present.","varLabel":"Version","msgLabel":"Sentence","noteLabel":"Rule","scen":[{"name":"Active → passive","tiles":[["Grammar","be + past participle (Unit 7)"]],"vars":[{"l":"Active (present)","t":[["Voice","Active"],["Tense","Simple present"]],"m":"Khetaram <mark>delivers</mark> the mail every day.","n":"The doer (Khetaram) is the subject."},{"l":"Passive (present)","t":[["Voice","Passive"],["Tense","Simple present"]],"m":"The mail <mark>is delivered</mark> by Khetaram every day.","n":"Object becomes subject; is + past participle; doer after <i>by</i>."},{"l":"Active (past)","t":[["Voice","Active"],["Tense","Simple past"]],"m":"The department <mark>gave</mark> the title Gramin Dak Sewak in 2001.","n":"Simple past active."},{"l":"Passive (past)","t":[["Voice","Passive"],["Tense","Simple past"]],"m":"The title Gramin Dak Sewak <mark>was given</mark> in 2001.","n":"was + past participle. The doer is dropped because it is obvious or unimportant."},{"l":"Passive (perfect)","t":[["Voice","Passive"],["Tense","Present perfect"]],"m":"Thousands of letters <mark>have been carried</mark> across the desert.","n":"has/have been + past participle."}]},{"name":"Present perfect","tiles":[["Grammar","has / have + past participle"]],"vars":[{"l":"for","t":[["Use","Duration up to now"]],"m":"Khetaram <mark>has served</mark> as a postman for fifteen years.","n":"<i>for</i> + period: he is still a postman."},{"l":"Result","t":[["Use","Past action, present result"]],"m":"Phone lines <mark>have reached</mark> villages within fifty kilometres.","n":"The result is felt now."},{"l":"has / have","t":[["Use","Agreement"]],"m":"He <mark>has</mark> walked far; the villagers <mark>have</mark> waited long.","n":"<i>has</i> with he/she/it and singular nouns; <i>have</i> with I/you/we/they and plurals."}]}]},"lo":[{"id":"u7text","short":"The article","title":"Understanding ‘Carrier of Words’","obj":"Recall the key facts about Khetaram’s work, the region and the Gramin Dak Sewak system.","book":"Unit 7 · documentary article","theory":"<div class=\"scroll\"><table class=\"stack\"><thead><tr><th>Topic</th><th>Key points (summary)</th></tr></thead><tbody>\n<tr><td>Who</td><td>Khetaram, the sole postman of Somarad Branch Post Office in the Thar desert, a short distance from the India–Pakistan border. He has served for about fifteen years.</td></tr>\n<tr><td>Where</td><td>Far beyond the last railhead at Barmer, beyond the last phone line and the end of the road. Mail from Jodhpur reaches the border within a day.</td></tr>\n<tr><td>Work</td><td>Rules limit his mailbag to 28 kg. In summer a single delivery can mean walking about 20 km in heat above 50 °C.</td></tr>\n<tr><td>GDS</td><td>The title Gramin Dak Sewak (rural postal servant) was officially given in 2001. GDS workers now form more than half of India’s postal workforce.</td></tr>\n<tr><td>Trust</td><td>Villagers trust him with money orders; BSF soldiers give him lifts; people offer jaggery when he brings good news.</td></tr>\n<tr><td>Bad news</td><td>A letter with a torn corner signals a death. Khetaram reads it outside the house and tears it up, so that bad news does not enter the home.</td></tr>\n<tr><td>The future</td><td>Phone lines are approaching. He hopes to become a Gramin Sanchar Sewak (rural communication worker) and says he is ready for the change.</td></tr></tbody></table></div>\n<div class=\"key\">A <b>documentary article</b> presents a real person and place with facts, figures and descriptive detail, like a documentary film in words.</div>","ex":{"t":"Worked example: cause and effect","b":"<b>Cause:</b> the village is beyond roads and phone lines. <b>Effect:</b> the postman is the only link to the outside world, so his work is vital and he is deeply trusted."},"qs":[{"type":"m","q":"What is the maximum weight of Khetaram’s mailbag under the rules?","opts":["20 kg","10 kg","50 kg","28 kg"],"ans":3,"hint":"A figure from the article.","sol":"28 kg.","mk":"1"},{"type":"m","q":"What does a letter with a torn corner signal?","opts":["A death","A wedding","An exam result","A money order"],"ans":0,"hint":"Bad news.","sol":"A death.","mk":"1"},{"type":"m","q":"What does Khetaram hope to become?","opts":["A teacher","A BSF soldier","A Gramin Sanchar Sewak","A bus driver"],"ans":2,"hint":"Phone lines are coming.","sol":"A rural communication worker.","mk":"1"}],"sheet":[["E","What is the name of Khetaram’s post office?","Somarad Branch Post Office"],["E","What does Gramin Dak Sewak mean?","Rural postal servant"],["M","In which year was the GDS title officially given?","2001"],["M","Name two ways villagers and others show trust in Khetaram.","Money orders, BSF lifts, jaggery for good news"],["H","Why does Khetaram tear up bad-news letters outside the house? (40 words)","To keep sorrow from entering the home; shows sensitivity and respect for local custom"]]},{"id":"u7theme","short":"Character & themes","title":"Khetaram’s character and the themes of the article","obj":"Analyse Khetaram’s qualities and explain the themes of service, trust and change.","book":"Unit 7 · critical reflection","theory":"<div class=\"scroll\"><table class=\"stack\"><thead><tr><th>Trait</th><th>Evidence</th></tr></thead><tbody>\n<tr><td>Dedicated</td><td>Walks long distances in extreme heat for fifteen years</td></tr>\n<tr><td>Trustworthy</td><td>Handles money orders; trusted by villagers and soldiers</td></tr>\n<tr><td>Sensitive</td><td>Reads death letters outside and tears them up</td></tr>\n<tr><td>Hopeful and adaptable</td><td>Ready to become a rural communication worker when phones arrive</td></tr></tbody></table></div>\n<h3>Themes</h3>\n<ul><li><b>Dignity of service:</b> humble work can be heroic.</li>\n<li><b>Trust:</b> a community’s bond with the person who carries its words.</li>\n<li><b>Words carry emotion:</b> letters bring joy and grief.</li>\n<li><b>Change:</b> technology will transform his role, and he welcomes it.</li></ul>\n<div class=\"key\">Link: like Sentila (U2) and the pankha makers (U3), Khetaram shows the dignity of work, and like the poem in this unit, the power of words.</div>","ex":{"t":"Model short answer: justify the GDS role","b":"“In remote areas without roads or phones, the Gramin Dak Sewak is the only link to the outside world. He brings money, news and documents, and is trusted with people’s savings and secrets. Without him, these villages would be cut off.” (44 words)"},"qs":[{"type":"m","q":"Which trait is shown when Khetaram tears up a death letter outside the house?","opts":["Carelessness","Anger","Laziness","Sensitivity and compassion"],"ans":3,"hint":"He protects the family.","sol":"He spares the family from bad news entering the home.","mk":"1"},{"type":"m","q":"How does Khetaram feel about the coming of phone lines?","opts":["Afraid and angry","Ready and hopeful","Uninterested","He wants to stop them"],"ans":1,"hint":"His final words.","sol":"He is ready to change roles.","mk":"1"},{"type":"w","q":"In 40–50 words: Why is the title ‘Carrier of Words’ apt?","mk":"3","min":30,"checks":["Explains literal meaning","Explains deeper meaning","Evidence from the article","Own words"],"model":"Literally, Khetaram carries letters across the desert. But he also carries people’s words: their joy, money, hopes and grief. He is trusted with messages that change lives, and he treats them with care, even shielding families from bad news. He is truly a carrier of words."}],"sheet":[["E","Give two traits of Khetaram.","Dedicated, trustworthy, sensitive, hopeful"],["E","Name one theme of the article.","Service, trust, power of words, change"],["M","How does the article show the hardships of the job?","Heat over 50 °C, 20 km walks, a 28 kg bag, remote location"],["M","Link Khetaram to another textbook character.","e.g. Sentila: both show dedication to their work"],["H","Write a 120-word character sketch of Khetaram.","Answers vary"]]},{"id":"u7poem","short":"Words","title":"Poem: ‘Words’ by Charles Swain","obj":"Explain the argument of ‘Words’ and identify its simile, metaphor, hyperbole, repetition and rhyme scheme.","book":"Unit 7 · poem","theory":"<p>The poem has six four-line stanzas. It argues that <b>many empty words cannot satisfy the heart, but a few sincere words are precious</b>.</p>\n<div class=\"scroll\"><table class=\"stack\"><thead><tr><th>Device</th><th>In the poem (described)</th><th>Effect</th></tr></thead><tbody>\n<tr><td>Simile</td><td>Empty words are compared to summer birds that fly away</td><td>Shows how quickly hollow words vanish</td></tr>\n<tr><td>Metaphor</td><td>The heart is a pilgrim on earth</td><td>Life as a journey in search of sincerity</td></tr>\n<tr><td>Hyperbole</td><td>The world might hold a feast and the heart still go hungry</td><td>Stresses that quantity cannot replace sincerity</td></tr>\n<tr><td>Repetition</td><td>The word “words” recurs</td><td>Keeps the focus on the theme</td></tr>\n<tr><td>Rhyme scheme</td><td>ABAB</td><td>Gives a song-like regularity</td></tr></tbody></table></div>\n<p>Later stanzas move through admiration, frustration and disillusionment before ending on the value of a few true words.</p>\n<p><b>Read and enjoy:</b> E. F. Hayward’s ‘Weigh Your Words’ advises thinking before speaking, because careless words can hurt and cannot be taken back.</p>","ex":{"t":"Worked example: link to the article","b":"Q: How does the poem connect to ‘Carrier of Words’? A: <b>Both show that words have real emotional weight. Khetaram carries letters that bring joy or grief, and the poem says that sincere words, even a few, mean more to the heart than many empty ones.</b>"},"qs":[{"type":"m","q":"What is the rhyme scheme of ‘Words’?","opts":["ABCB","AABB","ABAB","Free verse"],"ans":2,"hint":"Alternate rhymes.","sol":"ABAB.","mk":"1"},{"type":"m","q":"Comparing empty words to summer birds that leave is a:","opts":["Simile","Metaphor","Onomatopoeia","Personification"],"ans":0,"hint":"like/as.","sol":"A simile.","mk":"1"},{"type":"m","q":"The central idea of the poem is that:","opts":["Speaking a lot is always good","A few sincere words are worth more than many empty ones","Pilgrims should be silent","Birds are better than words"],"ans":1,"hint":"Quality over quantity.","sol":"Sincerity matters more than quantity.","mk":"1"}],"sheet":[["E","Who wrote ‘Words’?","Charles Swain"],["E","How many stanzas are in the poem?","Six"],["M","Explain the metaphor of the heart as a pilgrim.","The heart travels through life seeking sincere love and words"],["M","What does ‘Weigh Your Words’ advise?","Think before speaking; careless words hurt and cannot be erased"],["H","Write a quatrain (ABAB) about kind words.","Answers vary"]]},{"id":"u7lang","short":"Grammar & vocabulary","title":"Present perfect, passive voice and figurative phrases","obj":"Use the present perfect and the passive voice in different tenses; interpret figurative phrases and vocabulary from the article.","book":"Unit 7 · grammar and vocabulary","theory":"<h3>Passive voice: be + past participle</h3>\n<div class=\"scroll\"><table class=\"stack\"><thead><tr><th>Tense</th><th>Active</th><th>Passive</th></tr></thead><tbody>\n<tr><td>Simple present</td><td>He delivers letters.</td><td>Letters are delivered.</td></tr>\n<tr><td>Simple past</td><td>He delivered letters.</td><td>Letters were delivered.</td></tr>\n<tr><td>Present perfect</td><td>He has delivered letters.</td><td>Letters have been delivered.</td></tr>\n<tr><td>Future</td><td>He will deliver letters.</td><td>Letters will be delivered.</td></tr>\n<tr><td>Modal</td><td>He must deliver letters.</td><td>Letters must be delivered.</td></tr></tbody></table></div>\n<div class=\"key\">Use the passive when the action matters more than the doer, or when the doer is unknown. The <i>by</i>-phrase can be dropped.</div>\n<h3>Vocabulary from the article</h3>\n<p>sole (only), stipulate (state as a rule), remitted (sent money), dreads (fears greatly), missive (a letter).</p>\n<h3>Figurative phrases</h3>\n<p>A road that “crumbles into sand” (the road simply ends in the desert); “bearing words across this desolate geography” (carrying messages through empty land).</p>","ex":{"t":"Worked example","b":"Active: “The BSF jawans often give Khetaram a lift.” → Passive: “Khetaram <b>is often given</b> a lift by the BSF jawans.” (simple present: is + given)."},"qs":[{"type":"m","q":"Change to passive: “The villagers trust Khetaram.”","opts":["Khetaram was trusted the villagers.","The villagers are trusted by Khetaram.","Khetaram trusts the villagers.","Khetaram is trusted by the villagers."],"ans":3,"hint":"is + past participle.","sol":"Khetaram is trusted by the villagers.","mk":"1"},{"type":"m","q":"Choose the correct passive: “They have sorted the mail.”","opts":["The mail has been sorted.","The mail was sorting.","The mail have sorted.","The mail is sort."],"ans":0,"hint":"Present perfect passive.","sol":"has been + past participle.","mk":"1"},{"type":"sort","q":"Match the word to its meaning.","cats":["sole","missive","dreads","stipulate"],"items":[["only",0],["a letter",1],["fears greatly",2],["state as a rule",3]],"hint":"Article vocabulary.","sol":"sole = only; missive = letter; dreads = fears; stipulate = lay down as a rule.","mk":"2"}],"sheet":[["E","Give the passive form of “write” in the simple past (letters).","Letters were written"],["E","What does “sole” mean?","Only"],["M","Change to passive: “The postman will deliver the parcel tomorrow.”","The parcel will be delivered (by the postman) tomorrow"],["M","Why is the by-phrase often dropped?","The doer is unknown, obvious or unimportant"],["H","Rewrite three facts about Khetaram in the passive voice.","Answers vary"]]},{"id":"u7write","short":"Condolence message","title":"Writing: condolence message; speaking and listening tasks","obj":"Write a sincere, brief condolence message, and prepare for the unit’s debate and listening tasks.","book":"Unit 7 · writing and speaking","theory":"<p>A <b>condolence message</b> expresses sympathy to someone who has lost a loved one. It is short, sincere and respectful.</p>\n<div class=\"scroll\"><table class=\"stack\"><thead><tr><th>Part</th><th>Example phrases</th></tr></thead><tbody>\n<tr><td>Express sorrow</td><td>I was deeply saddened to hear of…</td></tr>\n<tr><td>Remember the person</td><td>She was always kind to everyone in our class…</td></tr>\n<tr><td>Offer support</td><td>Please let me know if there is anything I can do.</td></tr>\n<tr><td>Close warmly</td><td>With heartfelt sympathy / In deepest sympathy</td></tr></tbody></table></div>\n<div class=\"key warn\">Avoid clichés that minimise grief (“Everything happens for a reason”) and do not talk about yourself at length.</div>\n<h3>Speaking and listening</h3>\n<ul><li>Group debate on the value of the postcard, inland letter, envelope or money order form.</li>\n<li>Listening: a passage about a letter-writing carnival.</li>\n<li>Learning beyond the text: philately (stamp collecting) and old telegram forms.</li></ul>","ex":{"t":"Model condolence message (60 words)","b":"Dear Ananya, I was deeply saddened to hear about the passing of your grandfather. I will always remember how he cheered for our team at every school match, waving his cap. He was a warm and generous man. Please take care of yourself, and let me know if I can help in any way. With heartfelt sympathy, Riya"},"qs":[{"type":"m","q":"Which sentence is most suitable in a condolence message?","opts":["Everything happens for a reason.","I also lost my pen yesterday.","I was deeply saddened to hear of your loss.","Don’t be sad, move on quickly."],"ans":2,"hint":"Sincere and respectful.","sol":"It expresses sympathy without minimising grief.","mk":"1"},{"type":"m","q":"What is philately?","opts":["Sending telegrams","Letter writing","Sorting mail","Stamp collecting"],"ans":3,"hint":"Learning beyond the text.","sol":"The collection and study of stamps.","mk":"1"},{"type":"w","q":"Write a condolence message (50–60 words) to a classmate whose pet dog has died.","mk":"3","min":35,"checks":["Expresses sorrow","Remembers the pet with a detail","Offers support","Warm closing"],"model":"Dear Kabir, I am so sorry to hear that Bruno has passed away. I will always remember how he waited at your gate every afternoon, tail wagging, when we came back from school. He was part of your family. If you want to talk or go for a walk, I am here. With sympathy, Aditya"}],"sheet":[["E","What is a condolence message?","A message of sympathy to someone who has lost a loved one"],["E","Give a suitable closing for a condolence message.","With heartfelt sympathy / In deepest sympathy"],["M","Name two things to avoid in a condolence message.","Clichés that minimise grief; talking about yourself"],["M","Name two postal items discussed in the debate.","Postcard, inland letter, envelope, money order form (any two)"],["H","Write a 120-word speech for the debate on whether handwritten letters still matter.","Answers vary"]]}],"ccp":"<p class=\"lbl\" style=\"margin:0 0 8px\">Unseen passage (original, about 220 words). Dolma is a fictional postwoman.</p>\n<p><b>1</b> Every morning at six, Dolma Angmo shoulders her mailbag and begins the climb from the post office in her Ladakhi village to the hamlets above it. The path is steep and, in winter, often buried under snow. Some days she walks eighteen kilometres and meets no one but yaks.</p>\n<p><b>2</b> She has done this work for twelve years. In that time, letters have become fewer, but her bag has not grown lighter. Pension orders, medicines and exam admit cards have taken their place.</p>\n<p><b>3</b> The villagers know the sound of her footsteps. An old monk waits at his gate each Thursday for a letter from his brother in Dharamshala. A schoolgirl once ran two kilometres down the slope to ask whether her college admission letter had arrived. When it had, she hugged Dolma so hard that both of them fell into the snow, laughing.</p>\n<p><b>4</b> Last year, a mobile tower was built on the ridge. Dolma is not worried. “People still need someone to bring what cannot be sent by phone,” she says. “And sometimes they just need someone to knock on the door.”</p>","cc":[{"type":"m","q":"What has replaced many of the letters in Dolma’s bag?","opts":["Nothing; her bag is empty","Pension orders, medicines and admit cards","Parcels of food","Newspapers"],"ans":1,"sol":"Paragraph 2."},{"type":"m","q":"Which sentence is in the passive voice?","opts":["Dolma shoulders her mailbag.","The villagers know the sound.","A mobile tower was built on the ridge.","She hugged Dolma."],"ans":2,"sol":"was built = passive."},{"type":"m","q":"How is Dolma similar to Khetaram?","opts":["Both serve remote communities on foot and are deeply trusted","Both live in cities","Both are soldiers","Both dislike their jobs"],"ans":0,"sol":"Long walks, remote areas, trust."},{"type":"m","q":"What is Dolma’s attitude to the mobile tower?","opts":["Angry","Calm and confident that her role still matters","She wants to remove it","Afraid of losing her job"],"ans":1,"sol":"Paragraph 4."},{"type":"m","q":"“She has done this work for twelve years” uses which tense?","opts":["Simple past","Past perfect","Future","Present perfect"],"ans":3,"sol":"has done = present perfect."},{"type":"m","q":"What does the schoolgirl’s reaction show?","opts":["Letters can carry life-changing news and joy","Snow is dangerous","College is far away","She disliked Dolma"],"ans":0,"sol":"Her joy shows the emotional power of what a postwoman carries."}],"quotes":[["Sir, more than kisses, letters mingle souls.","John Donne, “To Sir Henry Wotton”","A lovely line on the power of letters."],["Words are, of course, the most powerful drug used by mankind.","Rudyard Kipling, speech (1923)","Use in answers on the power of words."],["They also serve who only stand and wait.","John Milton, Sonnet 19","Use in answers on quiet service and patience."]]};
+const LINKS={"hub":"index.html","hubName":"CBSE Class 9 English · all pages","units":[["Reading Skills","ENGC9-RS.html"],["Writing Skills","ENGC9-WS.html"],["Grammar","ENGC9-GR.html"],["Literature Skills","ENGC9-LS.html"],["Unit 1 · How I Taught My Grandmother to Read","ENGC9-U1.html"],["Unit 2 · The Pot Maker","ENGC9-U2.html"],["Unit 3 · Winds of Change","ENGC9-U3.html"],["Unit 4 · Vitamin-M","ENGC9-U4.html"],["Unit 5 · The World of Limitless Possibilities","ENGC9-U5.html"],["Unit 6 · Twin Melodies","ENGC9-U6.html"],["Unit 7 · Carrier of Words","ENGC9-U7.html"],["Unit 8 · Follow That Dream","ENGC9-U8.html"]]};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const words=s=>(s.trim().match(/\S+/g)||[]).length;
+const U=UNIT,CLS=U.cls||'9',CL=({'11':'XI','12':'XII'})[CLS]||CLS,KEY='cbse'+CLS+'-'+U.n;
+document.getElementById('uTitle').innerHTML=U.title;
+document.getElementById('uSub').innerHTML=U.sub;
+document.getElementById('uFoot').innerHTML=U.foot;
+document.getElementById('mxIntro').textContent=U.mx.intro;
+document.getElementById('mxVarLbl').textContent=U.mx.varLabel;
+
+/* ---------- links between pages ---------- */
+const crumbs=document.getElementById('crumbs'),pager=document.getElementById('pager');
+const IDX=U.idx,CRUMB=U.crumb;
+if(LINKS.hub){crumbs.innerHTML=`<a href="${LINKS.hub}">${LINKS.hubName}</a> <span aria-hidden="true">/</span> ${CRUMB}`;
+  const prev=LINKS.units[IDX-2],next=LINKS.units[IDX];
+  pager.innerHTML=(prev?`<a href="${prev[1]}">← ${prev[0]}</a>`:'<span></span>')+`<a href="${LINKS.hub}">All Class ${CL} pages</a>`+(next?`<a href="${next[1]}">${next[0]} →</a>`:'<span></span>')}
+else{crumbs.textContent='CBSE Class '+CL+' English · '+CRUMB;pager.style.display='none'}
+
+/* ---------- quotes ---------- */
+const QU=U.quotes||[];let qi=0;const qbox=document.getElementById('qbox');
+const showQ=()=>{if(!QU.length){qbox.style.display='none';return}const q=QU[qi];qbox.innerHTML=`<q>${q[0]}</q><div class="by">${q[1]}</div>${QU.length>1?'<button id="qnext">Another quote</button>':''}`};
+qbox.onclick=e=>{if(e.target.id==='qnext'){qi=(qi+1)%QU.length;showQ()}};showQ();
+const half=s=>{const w=s.split(' ');const k=Math.ceil(w.length/2);return w.slice(0,k).join(' ')+' <span class="hide">'+w.slice(k).join(' ')+'</span>'};
+document.getElementById('qwall').innerHTML=QU.map((q,i)=>`<div class="qcard show" data-qc="${i}" role="button" tabindex="0" aria-label="Quote card: tap to hide or show the second half"><q>${half(q[0])}</q><div class="by">${q[1]}</div><div class="use"><b>Use it:</b> ${q[2]}</div></div>`).join('');
+document.getElementById('qwall').addEventListener('click',e=>{const c=e.target.closest('.qcard');if(c)c.classList.toggle('show')});
+document.getElementById('qwall').addEventListener('keydown',e=>{const c=e.target.closest('.qcard');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();c.classList.toggle('show')}});
+
+/* ---------- mixer ---------- */
+let mxS=0,mxA=0;
+const mxSEl=document.getElementById('mxS'),mxAEl=document.getElementById('mxA'),mxB=document.getElementById('mxBoard');
+const renderMx=anim=>{const s=U.mx.scen[mxS],a=s.vars[mxA];
+  mxSEl.innerHTML=U.mx.scen.map((m,i)=>`<button data-s="${i}" class="${i===mxS?'on':''}">${m.name}</button>`).join('');
+  mxAEl.innerHTML=s.vars.map((x,i)=>`<button data-a="${i}" class="${i===mxA?'on':''}">${x.l}</button>`).join('');
+  mxB.innerHTML=s.tiles.concat(a.t||[]).map(t=>`<div class="tile"><div class="k">${t[0]}</div><div class="v">${t[1]}</div></div>`).join('')+
+  `<div class="msg"><div><div class="lbl">${U.mx.msgLabel||'Sentence'}</div><div class="text${anim?' fade':''}" id="mxText">${a.m}</div></div><div class="note"><b>${U.mx.noteLabel||'What changed'}:</b> ${a.n}</div></div>`;
+  if(anim)requestAnimationFrame(()=>requestAnimationFrame(()=>{const t=document.getElementById('mxText');if(t)t.classList.remove('fade')}))};
+mxSEl.onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;mxS=+b.dataset.s;mxA=0;renderMx(true)};
+mxAEl.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;mxA=+b.dataset.a;renderMx(true)};
+renderMx(false);
+
+/* ---------- render ---------- */
+const LO=U.lo,CC=U.cc;
+const prog=store.get(KEY+'-prog',{});
+const QS={};
+const qHTML=(q,id,n)=>{let body='';
+  if(q.type==='m')body=`<div class="opts">${q.opts.map((o,i)=>`<button data-o="${i}">${String.fromCharCode(97+i)}) ${o}</button>`).join('')}</div>`;
+  else if(q.type==='pick')body=`<div class="sents">${q.sents.map((s,i)=>`<button class="sent" data-p="${i}" aria-pressed="false">${s}</button>`).join('')}</div><div class="acts"><button class="pri" data-act="check">Check</button></div>`;
+  else if(q.type==='sort')body=`<div style="margin-top:8px">${q.items.map((it,i)=>`<div class="sortrow"><span>${it[0]}</span><select data-i="${i}" aria-label="Category for item ${i+1}"><option value="">Choose…</option>${q.cats.map((c,j)=>`<option value="${j}">${c}</option>`).join('')}</select></div>`).join('')}</div><div class="acts"><button class="pri" data-act="check">Check</button></div>`;
+  else if(q.type==='w')body=`<textarea data-w aria-label="Your answer" style="margin-top:10px"></textarea><div class="wc" data-wc>0 words</div><div style="margin-top:8px">${q.checks.map((c,i)=>`<label style="display:flex;gap:8px;align-items:flex-start;font-size:15px;margin:6px 0"><input type="checkbox" data-c="${i}" style="width:20px;min-height:20px;margin-top:3px">${c}</label>`).join('')}</div><div class="acts"><button class="pri" data-act="done">Mark as done</button></div>`;
+  return `<div class="q" data-q="${id}"><div><span class="n">${n}.</span> ${q.q}${q.mk?` <span class="marks">(${q.mk})</span>`:''}</div>${body}<div class="acts">${q.hint?'<button data-act="hint">Hint</button>':''}<button data-act="sol">${q.type==='w'?'Show model answer':'Show solution'}</button></div><div class="fb" aria-live="polite"></div><div class="extra"></div></div>`};
+document.getElementById('los').innerHTML=LO.map((lo,li)=>{
+  const qs=lo.qs.map((q,qi)=>{const id=lo.id+qi;QS[id]=q;return qHTML(q,id,qi+1)}).join('');
+  return `<section class="lo band" id="${lo.id}"><div class="wrap">
+  <div class="lohead"><div><div class="obj">Objective ${li+1} · ${lo.obj}</div><h2>${lo.title}</h2></div><div class="book">${lo.book}</div></div>
+  <div class="cols"><div>${lo.theory}<div class="ex"><div class="t">${lo.ex.t}</div><div>${lo.ex.b}</div></div></div>
+  <div>${lo.right||''}<h3 ${lo.right?'':'style="margin-top:0"'}>Try it</h3>${qs}</div></div>
+  <div class="sheet" id="sheet-${lo.id}"><div class="lohead"><h3 style="margin:0">Practice sheet · ${lo.short}</h3><button data-sheet="${lo.id}">Show answers</button></div>
+  <p class="lbl">E easy, M medium, H hard. Write your answers in your notebook first.</p>
+  <ol>${lo.sheet.map(s=>`<li><span class="lvl">${s[0]}</span>${s[1]}<span class="ans">Answer: ${s[2]}</span></li>`).join('')}</ol></div>
+  </div></section>`}).join('');
+document.getElementById('ccPassage').innerHTML=U.ccp;
+if(U.ccObj)document.getElementById('ccObj').textContent=U.ccObj;
+if(U.ccHead)document.getElementById('ccHead').textContent=U.ccHead;
+if(U.ccNote)document.getElementById('ccNote').textContent=U.ccNote;
+document.getElementById('ccQs').innerHTML=CC.map((q,i)=>{QS['cc'+i]=q;return qHTML(q,'cc'+i,i+1)}).join('');
+
+/* ---------- nav + progress ---------- */
+const nav=document.getElementById('nav');
+const renderNav=()=>{nav.innerHTML=LO.map(lo=>{const done=lo.qs.filter((q,i)=>prog[lo.id+i]).length;const c=done===lo.qs.length?'full':done?'half':'';return `<a href="#${lo.id}"><span class="dot ${c}" aria-hidden="true"></span>${lo.short} <span class="lbl">${done}/${lo.qs.length}</span></a>`}).join('')+`<a href="#check">${U.ccNav||'Chapter check'}</a>`+(QU.length?'<a href="#quotes">Quotes</a>':'');
+  document.getElementById('ccScore').textContent=CC.filter((q,i)=>prog['cc'+i]).length+'/'+CC.length};
+renderNav();
+const mark=(id,ok)=>{if(ok&&!prog[id]){prog[id]=1;store.set(KEY+'-prog',prog);renderNav()}};
+const setFb=(fb,ok,msg)=>{fb.className='fb '+(ok?'ok':'no');fb.textContent=msg};
+
+document.addEventListener('click',e=>{
+  const sb=e.target.closest('[data-sheet]');if(sb){const s=document.getElementById('sheet-'+sb.dataset.sheet);s.classList.toggle('show');sb.textContent=s.classList.contains('show')?'Hide answers':'Show answers';return}
+  const box=e.target.closest('.q');if(!box)return;const id=box.dataset.q,q=QS[id],fb=box.querySelector('.fb'),ex=box.querySelector('.extra');
+  const ob=e.target.closest('[data-o]');
+  if(ob){const i=+ob.dataset.o,ok=i===q.ans;box.querySelectorAll('[data-o]').forEach(b=>b.classList.remove('right','wrong'));ob.classList.add(ok?'right':'wrong');setFb(fb,ok,ok?'Correct.':'Not quite. Try again or use the hint.');mark(id,ok);if(ok&&q.sol)ex.innerHTML=`<div class="sol">${q.sol}</div>`;return}
+  const pb=e.target.closest('[data-p]');
+  if(pb){pb.classList.remove('right','wrong');pb.classList.toggle('sel');pb.setAttribute('aria-pressed',pb.classList.contains('sel'));return}
+  const act=e.target.closest('[data-act]');if(!act)return;const a=act.dataset.act;
+  if(a==='hint')ex.innerHTML=`<div class="sol"><b>Hint:</b> ${q.hint}</div>`;
+  if(a==='sol'){ex.innerHTML=`<div class="sol"><b>${q.type==='w'?'Model answer':'Solution'}:</b> ${q.type==='w'?q.model:q.sol}</div>`;
+    if(q.type==='m')box.querySelector(`[data-o="${q.ans}"]`).classList.add('right');
+    if(q.type==='pick')box.querySelectorAll('[data-p]').forEach(b=>{b.classList.remove('sel','wrong','right');if(q.ans.includes(+b.dataset.p))b.classList.add('right')});
+    if(q.type==='sort')box.querySelectorAll('select').forEach(s=>{s.value=q.items[+s.dataset.i][1];s.className='good'})}
+  if(a==='check'){
+    if(q.type==='pick'){const sel=[...box.querySelectorAll('[data-p]')].filter(b=>b.classList.contains('sel')).map(b=>+b.dataset.p);
+      if(!sel.length){setFb(fb,false,'Tap a sentence to highlight it first.');return}
+      box.querySelectorAll('[data-p]').forEach(b=>{const i=+b.dataset.p;if(b.classList.contains('sel')){b.classList.remove('sel');b.classList.add(q.ans.includes(i)?'right':'wrong')}});
+      const ok=sel.length===q.ans.length&&sel.every(i=>q.ans.includes(i));
+      setFb(fb,ok,ok?'Correct.':(q.ans.length>1?`Not yet. There are ${q.ans.length} sentences to find. Tap again to retry.`:'Not yet. Tap a different sentence to retry.'));mark(id,ok);if(ok)ex.innerHTML=`<div class="sol">${q.sol}</div>`}
+    if(q.type==='sort'){const ss=[...box.querySelectorAll('select')];if(ss.some(s=>s.value==='')){setFb(fb,false,'Choose a category for every item.');return}
+      let right=0;ss.forEach(s=>{const good=+s.value===q.items[+s.dataset.i][1];s.className=good?'good':'bad';if(good)right++});
+      const ok=right===ss.length;setFb(fb,ok,ok?'All correct.':`${right} of ${ss.length} correct. Red boxes need another look.`);mark(id,ok);if(ok)ex.innerHTML=`<div class="sol">${q.sol}</div>`}}
+  if(a==='done'){const t=box.querySelector('[data-w]').value,cs=[...box.querySelectorAll('[data-c]')];
+    if(words(t)<(q.min||20)){setFb(fb,false,`Write at least ${q.min||20} words first.`);return}
+    if(cs.some(c=>!c.checked)){setFb(fb,false,'Tick every checklist item you have met. Revise until you can tick them all.');return}
+    setFb(fb,true,'Done. Compare with the model answer.');mark(id,true);ex.innerHTML=`<div class="sol"><b>Model answer:</b> ${q.model}</div>`}
+});
+document.addEventListener('input',e=>{if(e.target.matches('[data-w]')){const box=e.target.closest('.q');box.querySelector('[data-wc]').textContent=words(e.target.value)+' words';store.set(KEY+'-w-'+box.dataset.q,e.target.value)}});
+document.querySelectorAll('[data-w]').forEach(t=>{const id=t.closest('.q').dataset.q;t.value=store.get(KEY+'-w-'+id,'');t.closest('.q').querySelector('[data-wc]').textContent=words(t.value)+' words'});
+
+/* ---------- footer actions ---------- */
+document.getElementById('copyAll').onclick=async()=>{const strip=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent};
+  const txt=`CBSE Class ${CL} English · ${CRUMB} · practice sheets\n\n`+LO.map((lo,i)=>`Objective ${i+1}: ${strip(lo.title)}\n`+lo.sheet.map((s,j)=>`${j+1}. [${s[0]}] ${strip(s[1])}`).join('\n')+'\nAnswers: '+lo.sheet.map((s,j)=>`${j+1}) ${strip(s[2])}`).join('; ')).join('\n\n');
+  const msg=document.getElementById('copyMsg');try{await navigator.clipboard.writeText(txt);msg.textContent='Copied. Paste into any document to print.'}catch(err){msg.textContent='Copy was blocked by the browser. Select the sheets on the page and copy them instead.'}};
+document.getElementById('resetProg').onclick=()=>{for(const k in prog)delete prog[k];store.set(KEY+'-prog',prog);renderNav();
+  document.querySelectorAll('.q .fb').forEach(f=>f.textContent='');document.querySelectorAll('.q .extra').forEach(f=>f.innerHTML='');
+  document.querySelectorAll('.opts button,.q .sent').forEach(b=>b.classList.remove('right','wrong','sel'));
+  document.querySelectorAll('.q select').forEach(s=>{s.value='';s.className=''});document.querySelectorAll('.q input[type=checkbox]').forEach(c=>c.checked=false)};
+}
+</script>
+</body>
+</html>

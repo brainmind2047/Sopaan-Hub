@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Literature Skills · CBSE Class 11</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+
+:root{--tint:light-dark(#faf6f6,#1a1013);color-scheme:light dark;--bg:light-dark(#ffffff,#170d0f);--ink:light-dark(#241417,#f0e6e7);--soft:light-dark(#6b5559,#b9a3a7);--band:light-dark(#7a1f2b,#4a1219);--bandink:#ffffff;--blue:light-dark(#7a1f2b,#f08c9a);--red:light-dark(#c74a12,#ff9a63);--ok:light-dark(#11804f,#4fd39a);--hl:light-dark(#f8e27a,#6b5a12);--line:light-dark(#e6dadc,#3a2529);--panel:light-dark(#f8f2f3,#24151a);--card:light-dark(#ffffff,#1d1114)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}
+h3{font-size:19px;font-weight:700;margin-top:26px}
+p{margin:10px 0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:var(--bandink)}
+.top .sub{opacity:.88;font-size:17px;margin-top:10px;max-width:64ch}
+.mixer{background:var(--card);color:var(--ink);border-radius:14px;padding:clamp(16px,2.4vw,26px);margin-top:26px}
+.mixhead{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.tile{background:var(--panel);border-radius:10px;padding:12px 14px}
+.tile .k{font-family:Archivo,sans-serif;font-weight:700;font-size:13px;color:var(--blue);letter-spacing:.01em}
+.tile .v{font-size:15px;margin-top:4px}
+.msg{grid-column:1/-1;background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px}
+.msg .text{font:17px/1.6 "Source Serif 4",Georgia,serif;transition:opacity .3s}
+.msg .note{font-size:15px;border-left:3px solid var(--red);padding-left:12px;color:var(--soft)}
+.msg .note b{color:var(--ink)}
+.fade{opacity:.15}
+button{font:inherit;cursor:pointer;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:44px;padding:8px 14px}
+button:hover{border-color:var(--blue)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.pri{background:var(--blue);color:var(--bg);border-color:var(--blue);font-weight:600}
+button.on{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0}
+.lbl{font-size:14px;color:var(--soft)}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.nav a{flex:none;text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:8px;font-size:15px;display:flex;align-items:center;gap:8px;min-height:44px}
+.nav a:hover{background:var(--panel)}
+.dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--soft)}
+.dot.half{background:linear-gradient(90deg,var(--ok) 50%,transparent 50%);border-color:var(--ok)}
+.dot.full{background:var(--ok);border-color:var(--ok)}
+section.lo{border-bottom:1px solid var(--line)}
+.lohead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end}
+.obj{color:var(--blue);font-weight:600;font-size:15px;margin-bottom:8px}
+.book{font-size:14px;color:var(--soft)}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:20px}
+.key{border-left:4px solid var(--blue);background:var(--panel);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.warn{border-left-color:var(--red)}
+.passage{font:17px/1.65 "Source Serif 4",Georgia,serif;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+.passage cite{display:block;font:14px Inter,sans-serif;color:var(--soft);margin-top:8px;font-style:normal}
+mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:2px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:14px}
+.scroll{overflow-x:auto}
+.ex{background:var(--panel);border-radius:12px;padding:14px 16px;margin:14px 0}
+.ex .t{font-weight:600}
+.tool{background:var(--panel);border-radius:12px;padding:16px;margin:14px 0}
+input,select,textarea{font:16px Inter,sans-serif;padding:9px 10px;border:1px solid var(--soft);border-radius:8px;background:var(--card);color:var(--ink);min-height:44px;width:100%}
+textarea{min-height:88px;resize:vertical;line-height:1.5}
+.q{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;background:var(--card)}
+.q .n{font-weight:700;color:var(--blue)}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opts button{text-align:left}
+.opts button.right,.sent.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opts button.wrong,.sent.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--card))}
+.sents{font:16px/1.6 "Source Serif 4",Georgia,serif;margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.sent{text-align:left;font:inherit;min-height:44px;padding:6px 10px;background:var(--card)}
+.sent.sel{background:var(--hl);border-color:var(--hl)}
+.sortrow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sortrow select.good{border-color:var(--ok);border-width:2px}.sortrow select.bad{border-color:var(--red);border-width:2px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.fb{margin-top:10px;font-weight:600}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--red)}
+.sol{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--panel);font-size:15px}
+.wc{font-size:14px;color:var(--soft);margin-top:4px}
+.sheet{margin-top:26px;border:2px dashed var(--line);border-radius:14px;padding:18px clamp(14px,2vw,24px)}
+.sheet ol{padding-left:1.4em;margin:10px 0 0}
+.sheet li{margin:8px 0}
+.ans{display:none;color:var(--ok);font-weight:600}
+.sheet.show .ans{display:block}
+.lvl{font-size:13px;color:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-right:6px;white-space:nowrap}
+.marks{font-size:13px;color:var(--soft);white-space:nowrap}
+.score{font-size:40px;font-family:Archivo,sans-serif;font-weight:800;color:var(--blue)}
+footer{color:var(--soft);font-size:14px}
+.crumbs{font-size:15px;opacity:.9;margin-bottom:14px}.crumbs a{color:inherit}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:18px}.pager a{color:var(--blue);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.bars{display:grid;gap:6px;margin:8px 0 14px;font:14px Inter,sans-serif}.bars div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.5em;gap:8px;align-items:center}.bars i{display:block;height:16px;background:var(--blue);border-radius:3px}.bars b{text-align:right;white-space:nowrap}
+.fmt{background:var(--card);border:1px dashed var(--soft);border-radius:8px;padding:12px 14px;font:15px/1.55 "Source Serif 4",Georgia,serif;margin:10px 0}
+.fmt .c{text-align:center;font-weight:600}.fmt .r{text-align:right}
+@media(max-width:900px){.cols,.msg{grid-template-columns:minmax(0,1fr)}.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.board{grid-template-columns:minmax(0,1fr)}.sortrow{grid-template-columns:minmax(0,1fr)}.bars div{grid-template-columns:6.5em minmax(0,1fr) 3em}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.msg .text{transition:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,320px);gap:clamp(18px,3vw,40px);align-items:center}
+.art svg{width:100%;height:auto;display:block}
+.qbox{margin-top:18px;border-left:4px solid var(--hl);padding:10px 14px;background:rgba(255,255,255,.1);border-radius:0;max-width:62ch}
+.qbox q{font:italic 18px/1.45 "Source Serif 4",Georgia,serif;display:block}.qbox q::before,.qbox q::after{content:none}
+.qbox .by{font-size:14px;opacity:.85;margin-top:4px}.qbox button{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.4);min-height:36px;padding:4px 12px;margin-top:8px;font-size:14px}
+.qwall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.qcard{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--blue);border-radius:0 0 12px 12px;padding:18px}
+.qcard q{font:italic 20px/1.4 "Source Serif 4",Georgia,serif;display:block;color:var(--ink)}.qcard q::before{content:"“";color:var(--blue);font-size:44px;line-height:0;vertical-align:-16px;margin-right:4px}.qcard q::after{content:none}
+.qcard .by{color:var(--blue);font-weight:600;font-size:14px;margin-top:10px}.qcard .use{font-size:14px;color:var(--soft);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.qcard .hide{filter:blur(5px);transition:filter .2s}.qcard.show .hide{filter:none}
+section.lo:nth-of-type(even){background:var(--tint)}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.art{max-width:300px}.qwall{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.qcard .hide{transition:none}}
+</style>
+<style>:root{--band:light-dark(#8f1d2c,#5a1019);--blue:light-dark(#8f1d2c,#f2939f);--panel:light-dark(color-mix(in srgb,#8f1d2c 7%,#fff),color-mix(in srgb,#f2939f 9%,#120c0d));--tint:light-dark(color-mix(in srgb,#8f1d2c 4%,#fff),color-mix(in srgb,#f2939f 5%,#120c0d));--line:light-dark(color-mix(in srgb,#8f1d2c 16%,#fff),color-mix(in srgb,#f2939f 18%,#120c0d))}</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>/* Sopaan Hub: learning objectives of this page */ var SECTIONS=[{"id":"poetry","label":"Poetry extracts and devices","sub":"Answer extract questions on the prescribed poems: meaning, devices, tone and theme.","slides":[0,0,0]},{"id":"prose","label":"Prose and play extracts","sub":"Answer extract questions on prose chapters and the supplementary reader: context, inference, vocabulary, character.","slides":[0,0,0]},{"id":"short","label":"Short answers (40–50 words)","sub":"Write precise short answers with a direct point, evidence and explanation.","slides":[0,0,0]},{"id":"long","label":"Long answers (120–150 words)","sub":"Write organised long answers on character, theme and extrapolation with supporting detail.","slides":[0,0,0]},{"id":"themes","label":"Linking texts by theme","sub":"Compare prescribed chapters by theme, character and technique.","slides":[0,0,0]},{"id":"x_check","label":"Literature check: Read the poem, answer six questions","sub":"","kind":"test","slides":[0,0,0,0,0,0]}];</script>
+</head>
+<body>
+
+<header class="top band">
+<div class="wrap">
+<div class="crumbs" id="crumbs"></div>
+<div class="hero"><div><h1 id="uTitle"></h1>
+<p class="sub" id="uSub"></p><div class="qbox" id="qbox" aria-live="polite"></div></div><div class="art" id="art"><svg viewBox="0 0 320 240" role="img" aria-label="A theatre stage with comedy and tragedy masks" xmlns="http://www.w3.org/2000/svg"><title>A theatre stage with comedy and tragedy masks</title><rect x="0" y="0" width="320" height="240" fill="rgba(255,255,255,.16)" rx="14"/>
+<rect x="20" y="196" width="280" height="22" fill="#b8763e" rx="3"/><rect x="20" y="214" width="280" height="8" fill="rgba(0,0,0,.28)"/>
+<ellipse cx="160" cy="196" rx="110" ry="12" fill="#f5c84b" opacity=".35"/>
+<path d="M20 14 H300 V40 Q280 52 260 40 Q240 52 220 40 Q200 52 180 40 Q160 52 140 40 Q120 52 100 40 Q80 52 60 40 Q40 52 20 40Z" fill="#b3202f"/>
+<path d="M20 14 V196 H52 Q40 120 70 40 Q48 30 20 14Z" fill="#c42a39"/><path d="M300 14 V196 H268 Q280 120 250 40 Q272 30 300 14Z" fill="#c42a39"/>
+<path d="M30 40 Q44 120 40 196" stroke="rgba(0,0,0,.28)" stroke-width="3" fill="none"/><path d="M290 40 Q276 120 280 196" stroke="rgba(0,0,0,.28)" stroke-width="3" fill="none"/>
+<circle cx="70" cy="44" r="5" fill="#f5c84b"/><circle cx="250" cy="44" r="5" fill="#f5c84b"/><g transform="translate(120 70)"><path d="M0 0 Q30 -8 58 0 Q60 40 29 62 Q-2 40 0 0Z" fill="#fff6e5"/><circle cx="17" cy="20" r="6" fill="rgba(0,0,0,.28)"/><circle cx="41" cy="20" r="6" fill="rgba(0,0,0,.28)"/><path d="M14 38 Q29 52 44 38" stroke="rgba(0,0,0,.28)" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+<g transform="translate(150 96) rotate(14)"><path d="M0 0 Q30 -8 58 0 Q60 40 29 62 Q-2 40 0 0Z" fill="#f5c84b"/><circle cx="17" cy="22" r="6" fill="rgba(0,0,0,.28)"/><circle cx="41" cy="22" r="6" fill="rgba(0,0,0,.28)"/><path d="M14 48 Q29 36 44 48" stroke="rgba(0,0,0,.28)" stroke-width="4" fill="none" stroke-linecap="round"/></g><path d="M110 186 h100" stroke="#fff6e5" stroke-width="3" stroke-linecap="round" opacity=".6"/></svg></div></div>
+<div class="mixer" id="mixer">
+<div class="mixhead">
+<div><div class="lbl" id="mxIntro"></div>
+<div class="seg" id="mxS" role="group" aria-label="Scenario" style="margin-top:10px"></div></div>
+<div><div class="lbl" id="mxVarLbl"></div><div class="seg" id="mxA" role="group" aria-label="Variant" style="margin-top:6px"></div></div>
+</div>
+<div class="board" id="mxBoard"></div>
+</div>
+</div>
+</header>
+
+<nav class="nav" aria-label="Learning objectives"><div class="scroll" id="nav"></div></nav>
+
+<main id="los"></main>
+
+<section class="band" id="check">
+<div class="wrap">
+<div class="lohead"><div><div class="obj" id="ccObj">Chapter check</div><h2 id="ccHead">Read, then answer six questions</h2></div><div><span class="score" id="ccScore">0/6</span></div></div>
+<div class="cols"><div>
+<div class="passage" id="ccPassage"></div>
+<p class="lbl" id="ccNote">Original passage written for this page.</p>
+</div><div id="ccQs"></div></div>
+</div>
+</section>
+
+<section class="band" id="quotes" style="background:var(--tint)"><div class="wrap">
+<div class="obj">Words to remember</div><h2>Quotes for memory</h2>
+<p class="lbl" style="max-width:70ch">Learn one quote a week. Tap a card to hide the second half, then test yourself. Each card suggests where the quote fits in your own writing.</p>
+<div class="qwall" id="qwall"></div></div></section>
+
+<footer class="band"><div class="wrap">
+<div class="pager" id="pager"></div>
+<p id="uFoot"></p>
+<div class="acts"><button id="copyAll">Copy all practice sheets as text</button><button id="resetProg">Reset my progress</button></div>
+<p id="copyMsg" class="lbl"></p>
+</div></footer>
+
+<script>
+{
+const UNIT={"cls":"11","n":"literature","idx":4,"crumb":"Literature Skills","title":"Literature Skills","sub":"CBSE Class XI English Core (301), Section C: Literature, 31 marks. Extract-based questions on poetry and prose from the main reader and the supplementary reader, short answers of 40–50 words and long answers of 120–150 words. Examples are drawn from the prescribed chapters by title.","foot":"Explanations, model answers, questions and the unseen poem are original. Chapter references are short summaries in our own words; no textbook text is reproduced. Read the full texts in your NCERT readers. The mark split follows published summaries of the 2026–27 syllabus; check your school’s sample paper.","ccObj":"Literature check · unseen poem","ccHead":"Read the poem, answer six questions","ccNote":"Original poem written for this page.","ccNav":"Poem check","mx":{"intro":"Answer builder: one question from the prescribed chapters, three answers. See what lifts an answer to full marks.","varLabel":"Answer quality","msgLabel":"Answer","noteLabel":"Examiner’s comment","scen":[{"name":"Short answer","tiles":[["Question","How did the narrator’s relationship with his grandmother change after they moved to the city? (The Portrait of a Lady)"],["Length","40–50 words"]],"vars":[{"l":"Weak","t":[["Likely mark","1 / 3"]],"m":"They went to the city and things changed. She was sad. He went to school.","n":"Vague; no specific detail, no explanation of why."},{"l":"Satisfactory","t":[["Likely mark","2 / 3"]],"m":"In the city the narrator went to an English school by bus, so his grandmother could not help him with lessons any more and they became less close.","n":"Correct point, but misses her feelings and the details that show the distance."},{"l":"Excellent","t":[["Likely mark","3 / 3"]],"m":"In the city, the narrator went to an English school by bus. His grandmother could no longer help with lessons she did not understand, and she disliked what was taught, such as science without God and music. Though their friendship remained, the distance grew and she turned to her spinning wheel.","n":"Specific details, cause and effect, her feelings and the result: about 50 words."}]},{"name":"Long answer","tiles":[["Question","What does ‘The Address’ say about the value of possessions after a loss?"],["Length","120–150 words"]],"vars":[{"l":"Weak","t":[["Likely mark","2 / 6"]],"m":"A girl goes to a house. A lady has her mother’s things. She leaves. It is sad.","n":"Plot fragments; no analysis, no answer to “what does it say”."},{"l":"Satisfactory","t":[["Likely mark","4 / 6"]],"m":"After the war, the narrator visits Mrs Dorling, who took her mother’s belongings for “safe keeping”. Seeing them in a stranger’s room, she feels they have lost their meaning and decides to forget the address.","n":"Accurate and relevant, but the theme is only hinted at and the conclusion is thin."},{"l":"Excellent","t":[["Likely mark","6 / 6"]],"m":"<b>Intro:</b> The story suggests that objects carry meaning only within the life they belonged to. <b>Body:</b> After the war, the narrator finds Mrs Dorling, who had carried away her mother’s things. In that unfamiliar room, the cutlery, tablecloth and dishes feel cold and lifeless; separated from her mother and their home, they no longer hold her memories. <b>Conclusion:</b> She chooses to forget the address, accepting that the past cannot be recovered through things, and that memory, not possession, keeps the dead alive.","n":"Clear structure, accurate detail in own words, a theme explained, insightful conclusion."}]}]},"lo":[{"id":"poetry","short":"Poetry extracts","title":"Poetry extracts and devices","obj":"Answer extract questions on the prescribed poems: meaning, devices, tone and theme.","book":"Section C · poetry extract","theory":"<div class=\"scroll\"><table class=\"stack\"><thead><tr><th>Poem (poet)</th><th>Core idea</th><th>Key devices</th></tr></thead><tbody>\n<tr><td>A Photograph (Shirley Toulson)</td><td>A photo of the poet’s mother as a girl at the seaside; time, loss, and the silence of grief</td><td>Imagery, irony, contrast between the unchanging sea and changing people</td></tr>\n<tr><td>The Laburnum Top (Ted Hughes)</td><td>A goldfinch brings a still, silent laburnum tree to life, then leaves</td><td>Imagery, simile, metaphor of the tree as a home/engine</td></tr>\n<tr><td>The Voice of the Rain (Walt Whitman)</td><td>The rain describes its own cycle; likened to a song</td><td>Personification, dialogue form, the water cycle as a metaphor for art</td></tr>\n<tr><td>Childhood (Markus Natten)</td><td>The poet asks when childhood ended: reason, hypocrisy, individuality</td><td>Rhetorical questions, refrain</td></tr>\n<tr><td>Father to Son (Elizabeth Jennings)</td><td>A father’s failure to understand his grown son; the wish to reconnect</td><td>Metaphor (seed, land), irony, tone of regret</td></tr></tbody></table></div>\n<div class=\"key\"><b>Name the device → point to where it is → explain its effect.</b></div>","ex":{"t":"Worked example (described, not quoted)","b":"Q: How does the rain describe itself in ‘The Voice of the Rain’? A: <b>Through personification, the rain speaks in its own voice. It rises from land and sea, forms clouds and falls again, giving life to the earth. The poet compares this endless cycle to a song that goes out into the world and returns to its source.</b>"},"qs":[{"type":"m","q":"In ‘The Voice of the Rain’, the rain is compared to:","opts":["a mirror","a song","a clock","a river"],"ans":1,"hint":"Art.","sol":"The rain’s cycle is likened to a poem or song.","mk":"1"},{"type":"m","q":"The repeated question in ‘Childhood’ is an example of:","opts":["Onomatopoeia","Alliteration only","Rhetorical question / refrain","Simile"],"ans":2,"hint":"Asked again and again.","sol":"A rhetorical question used as a refrain.","mk":"1"},{"type":"m","q":"What does the bird do to the laburnum tree in ‘The Laburnum Top’?","opts":["Brings it to life for a while, then leaves it still again","Sings it to sleep","Destroys it","Builds a nest in winter"],"ans":0,"hint":"Before and after.","sol":"The goldfinch’s visit animates the silent tree, which falls still when it leaves.","mk":"1"}],"sheet":[["E","Who wrote ‘A Photograph’?","Shirley Toulson"],["E","Name the bird in ‘The Laburnum Top’.","A goldfinch"],["M","What is the central concern of ‘Father to Son’?","A father’s inability to understand his son and the wish to reconnect"],["M","Name the device: the rain speaks in its own voice.","Personification"],["H","Explain the contrast between the sea and the people in ‘A Photograph’ (40 words).","The sea has hardly changed while the mother grew old and died: nature endures, human life passes"]]},{"id":"prose","short":"Prose extracts","title":"Prose and play extracts","obj":"Answer extract questions on prose chapters and the supplementary reader: context, inference, vocabulary, character.","book":"Section C · prose extracts","theory":"<div class=\"scroll\"><table class=\"stack\"><thead><tr><th>Chapter (author)</th><th>Summary in one line</th></tr></thead><tbody>\n<tr><td>The Portrait of a Lady (Khushwant Singh)</td><td>The writer’s grandmother: devotion, a changing bond, and her calm death</td></tr>\n<tr><td>We’re Not Afraid to Die… (Gordon Cook and Alan East)</td><td>A family survives a storm at sea through courage and teamwork</td></tr>\n<tr><td>Discovering Tut (A. R. Williams)</td><td>A CT scan of Tutankhamun’s mummy and the mysteries of his death</td></tr>\n<tr><td>The Adventure (Jayant Narlikar)</td><td>Gangadharpant experiences an alternative history of the Battle of Panipat</td></tr>\n<tr><td>Silk Road (Nick Middleton)</td><td>A journey to Mount Kailash across Tibet</td></tr>\n<tr><td>The Summer of the Beautiful White Horse (William Saroyan)</td><td>Two Armenian boys “borrow” a farmer’s horse; honesty in a poor but proud tribe</td></tr>\n<tr><td>The Address (Marga Minco)</td><td>After the war, a daughter visits the woman who kept her mother’s belongings</td></tr>\n<tr><td>Mother’s Day (J. B. Priestley)</td><td>A comic play: a mother swaps personalities to win respect from her family</td></tr>\n<tr><td>Birth (A. J. Cronin)</td><td>A young doctor revives a stillborn baby</td></tr>\n<tr><td>The Tale of Melon City (Vikram Seth)</td><td>A satirical verse tale of a foolish king and a city that chooses a melon as ruler</td></tr></tbody></table></div>\n<div class=\"key\">For drama extracts, read the stage directions: they often reveal tone and character.</div>","ex":{"t":"Worked example: character from an extract situation","b":"Situation (Mother’s Day): after the personality swap, Mrs Pearson speaks firmly to her daughter and refuses to iron her blouse. Q: What does this show? A: <b>The new Mrs Pearson is assertive. The scene shows how the family had taken the real Mrs Pearson’s work for granted, and sets up the comic reversal.</b>"},"qs":[{"type":"m","q":"In ‘Discovering Tut’, the mummy was examined using:","opts":["a microscope","a CT scanner","DNA from his parents only","an X-ray film only"],"ans":1,"hint":"Modern technology.","sol":"A CT scan.","mk":"1"},{"type":"m","q":"In ‘Birth’, what does the young doctor achieve?","opts":["He finds a lost child","He opens a hospital","He cures a fever","He revives a baby who seemed stillborn"],"ans":3,"hint":"The title.","sol":"Andrew revives the apparently stillborn baby.","mk":"1"},{"type":"sort","q":"Match each chapter to its author.","cats":["Khushwant Singh","William Saroyan","J. B. Priestley","Jayant Narlikar"],"items":[["The Portrait of a Lady",0],["The Summer of the Beautiful White Horse",1],["Mother’s Day",2],["The Adventure",3]],"hint":"Author table.","sol":"See the chapter table.","mk":"2"}],"sheet":[["E","Who wrote ‘Silk Road’?","Nick Middleton"],["E","What kind of text is ‘Mother’s Day’?","A comic play"],["M","What is ‘The Tale of Melon City’ satirising?","Foolish rulers and the public’s indifference to who governs"],["M","Which chapter describes survival in a storm at sea?","We’re Not Afraid to Die… if We Can All Be Together"],["H","In 40 words, explain the theme of honesty in ‘The Summer of the Beautiful White Horse’.","The boys’ tribe is famous for honesty; they cannot keep the horse because stealing would shame the family; they return it"]]},{"id":"short","short":"Short answers","title":"Short answers (40–50 words)","obj":"Write precise short answers with a direct point, evidence and explanation.","book":"Section C · short answers","theory":"<div class=\"scroll\"><table class=\"stack\"><thead><tr><th>Part</th><th>Words</th></tr></thead><tbody>\n<tr><td>Direct answer</td><td>10–15</td></tr>\n<tr><td>Specific evidence from the text (own words)</td><td>15–20</td></tr>\n<tr><td>Explanation / significance</td><td>10–15</td></tr></tbody></table></div>\n<div class=\"key warn\">Do not retell the chapter. Answer exactly what is asked: <i>why</i> needs a reason, <i>how</i> a process, <i>what does it show</i> a quality or idea.</div>","ex":{"t":"Model answer: ‘We’re Not Afraid to Die…’","b":"Q: What kept the family going during the storm? A: “Courage and teamwork. The narrator kept steering and repairing the ship, his wife steered for hours, and the children stayed brave despite injuries. Little Sue even drew a card expressing love and hope, which strengthened the adults. Their unity helped them survive.” (49 words)"},"qs":[{"type":"m","q":"Which opening best answers “Why did the grandmother feed the sparrows?”","opts":["Feeding the sparrows was her favourite way to spend the afternoons, especially after her grandson grew distant.","She lived in a village.","Sparrows are birds.","The grandmother was old."],"ans":0,"hint":"Answer the why.","sol":"A direct reason linked to the story.","mk":"1"},{"type":"pick","q":"Highlight the sentence that gives evidence for “Gangadharpant was a man of science”.","sents":["He travelled by train.","He studied the theory of catastrophe to explain his experience of another world.","He was tired.","He met a professor."],"ans":[1],"hint":"Specific and relevant.","sol":"His scientific explanation is the evidence.","mk":"1"},{"type":"w","q":"In 40–50 words: Why does the narrator of ‘The Address’ decide to forget the address?","mk":"3","min":30,"checks":["Direct answer","Evidence from the story","Explains her feeling","Own words, within 50 words"],"model":"She decides to forget the address because her mother’s belongings, displayed in a stranger’s house, feel lifeless and cut off from the memories she valued. Seeing them there causes pain rather than comfort, so she chooses to let go of the past and move on."}],"sheet":[["E","What are the three parts of a short answer?","Point, evidence, explanation"],["E","What is the word limit?","40–50 words"],["M","Write the first sentence of: Why did Mrs Pearson need to change? (Mother’s Day)","Her family treated her like a servant and took her for granted"],["M","What should you avoid in short answers?","Retelling the whole chapter; long quotations"],["H","Write a 50-word answer: What does ‘Childhood’ suggest about growing up?","Answers vary; loss of innocence, reasoning, recognising hypocrisy, forming one’s own mind"]]},{"id":"long","short":"Long answers","title":"Long answers (120–150 words)","obj":"Write organised long answers on character, theme and extrapolation with supporting detail.","book":"Section C · long answers","theory":"<div class=\"scroll\"><table class=\"stack\"><thead><tr><th>Type</th><th>Plan</th></tr></thead><tbody>\n<tr><td>Character sketch</td><td>Intro → 2–3 traits each with an incident → conclusion</td></tr>\n<tr><td>Theme</td><td>State theme → how events show it → message</td></tr>\n<tr><td>Extrapolation / opinion</td><td>Your view → evidence from the text → real-world link → conclusion</td></tr>\n<tr><td>Diary / letter as a character</td><td>Correct format → first person → feelings faithful to the text</td></tr></tbody></table></div>\n<div class=\"key\">Spend two minutes planning. One paragraph per point. The conclusion should add an insight, not repeat the introduction.</div>","ex":{"t":"Model plan: the grandmother in ‘The Portrait of a Lady’","b":"Intro: a deeply religious, loving and dignified woman. · Devout: always telling her prayer beads, reciting prayers. · Loving and caring: woke the narrator, took him to school, fed village dogs and later city sparrows. · Dignified in change: accepted the growing distance quietly. · Death: welcomed the narrator home with singing, then died peacefully at prayer; even the sparrows mourned. · Conclusion: a portrait of quiet strength and love."},"qs":[{"type":"m","q":"A long answer should begin with:","opts":["The author’s biography","A list of every event","A direct answer to the question","A long quotation"],"ans":2,"hint":"Intro.","sol":"Answer the question in the introduction.","mk":"1"},{"type":"m","q":"Which is a valid extrapolation point after reading ‘Birth’?","opts":["Medicine is not important.","Doctors should give up easily.","Babies cannot be revived.","Persistence and quick thinking can save lives, even when hope seems lost."],"ans":3,"hint":"Grounded in the story.","sol":"It draws a lesson from Andrew’s refusal to give up.","mk":"1"},{"type":"w","q":"Write a long answer (120–150 words): How does ‘The Tale of Melon City’ use humour to criticise foolish rulers?","mk":"6","min":90,"checks":["Introduction answers the question","Evidence: the arch, the trial, the king’s fate, the melon","Explains the satire","Insightful conclusion"],"model":"Vikram Seth’s verse tale uses absurd humour to expose the foolishness of rulers and the indifference of citizens. A just but placid king orders an arch to be built, then bumps his head on it and demands that someone be hanged. Blame passes comically from the builders to the workmen, the masons and the architect, until the king himself is chosen because the noose fits him. The ministers then follow a strange custom and accept the next man to pass as ruler; he declares that the king should be a melon, and the people agree as long as they are left in peace. The ridiculous chain of events mocks rulers who act without thought and citizens who do not care who governs them, showing that an irresponsible public gets the government it deserves."}],"sheet":[["E","Name three types of long-answer question.","Character sketch, theme, extrapolation (also diary/letter)"],["E","What is the word limit?","120–150 words"],["M","Plan a character sketch of Mrs Pearson in three traits.","Gentle and overworked at first; assertive after the swap; ultimately loving"],["M","What theme links ‘A Photograph’ and ‘The Address’?","Memory and loss"],["H","Write a 150-word diary entry as Aram after returning the horse.","Answers vary"]]},{"id":"themes","short":"Across texts","title":"Linking texts by theme","obj":"Compare prescribed chapters by theme, character and technique.","book":"Section C · across the texts","theory":"<div class=\"scroll\"><table class=\"stack\"><thead><tr><th>Theme</th><th>Chapters</th></tr></thead><tbody>\n<tr><td>Memory, loss and time</td><td>A Photograph; The Address; The Portrait of a Lady</td></tr>\n<tr><td>Family bonds and generations</td><td>The Portrait of a Lady; Father to Son; Mother’s Day; We’re Not Afraid to Die</td></tr>\n<tr><td>Courage and persistence</td><td>We’re Not Afraid to Die; Birth; Silk Road</td></tr>\n<tr><td>Science and history</td><td>Discovering Tut; The Adventure</td></tr>\n<tr><td>Nature and its cycles</td><td>The Voice of the Rain; The Laburnum Top</td></tr>\n<tr><td>Honesty, power and society</td><td>The Summer of the Beautiful White Horse; The Tale of Melon City</td></tr>\n<tr><td>Growing up</td><td>Childhood; The Summer of the Beautiful White Horse</td></tr></tbody></table></div>\n<div class=\"key\"><b>Compare:</b> shared idea → text A → text B → one difference → conclusion.</div>","ex":{"t":"Worked example: one difference","b":"Both ‘A Photograph’ and ‘The Address’ deal with remembering a dead mother. <b>Difference:</b> in ‘A Photograph’ an object (the photo) keeps the memory alive, while in ‘The Address’ the objects lose their meaning once separated from the mother’s home."},"qs":[{"type":"sort","q":"Match each pair to its shared theme.","cats":["Memory and loss","Courage","Nature’s cycles"],"items":[["A Photograph + The Address",0],["Birth + We’re Not Afraid to Die",1],["The Voice of the Rain + The Laburnum Top",2],["The Portrait of a Lady + A Photograph",0]],"hint":"Theme table.","sol":"See the table.","mk":"2"},{"type":"m","q":"Which two chapters both show a relationship between generations that becomes distant?","opts":["Discovering Tut and The Adventure","The Portrait of a Lady and Father to Son","Silk Road and Birth","The Voice of the Rain and Childhood"],"ans":1,"hint":"Grandmother and grandson; father and son.","sol":"Both show a bond weakening with time and difference.","mk":"1"},{"type":"m","q":"What should follow the two texts in a comparison answer?","opts":["A new topic","The author’s address","One clear difference, then a conclusion","Nothing"],"ans":2,"hint":"Structure.","sol":"Shared idea, text A, text B, difference, conclusion.","mk":"1"}],"sheet":[["E","Name two chapters about memory.","A Photograph, The Address (also The Portrait of a Lady)"],["E","Name two chapters linked by science or history.","Discovering Tut, The Adventure"],["M","Give one similarity between Andrew (Birth) and the narrator of ‘We’re Not Afraid to Die’.","Both refuse to give up in a crisis"],["M","Name one difference between Mrs Pearson and the grandmother in ‘The Portrait of a Lady’.","Mrs Pearson demands respect forcefully; the grandmother accepts change quietly"],["H","Write a 120-word comparison of two chapters on family bonds.","Answers vary"]]}],"ccp":"<p class=\"lbl\" style=\"margin:0 0 8px\">Unseen poem (original), “The Old Trunk”.</p>\n<p>Beneath the stairs my grandmother’s trunk<br>\nsleeps in the dark, its brass lock rusted shut;<br>\ninside, the smell of camphor and of years,<br>\na wedding sari folded with its tears.</p>\n<p>A photograph: a girl beside a well,<br>\nlaughing at something no one now can tell.<br>\nI hold her face, so young and unaware<br>\nof all the years that wait for her out there.</p>\n<p>She smiles at me across that silent space;<br>\nI have her eyes. I have her laughing face.</p>","cc":[{"type":"m","q":"“The trunk sleeps in the dark” is an example of:","opts":["Personification","Onomatopoeia","Alliteration only","Simile"],"ans":0,"sol":"A trunk is given a human action."},{"type":"m","q":"Which sense does “the smell of camphor” appeal to?","opts":["Sight","Smell","Touch","Hearing"],"ans":1,"sol":"Olfactory imagery."},{"type":"m","q":"What is the rhyme scheme of stanza 1 (shut / years / tears)?","opts":["ABAB","AABB, with the first line unrhymed in sound","No rhyme","ABCC (lines 3 and 4 rhyme)"],"ans":3,"sol":"Only years / tears rhyme: lines 3 and 4."},{"type":"m","q":"What does “unaware of all the years that wait for her” suggest?","opts":["The girl cannot know the joys and sorrows her future life will bring","She will never grow old","The girl is ignorant","She is waiting at the well"],"ans":0,"sol":"The speaker knows the life that followed; the girl in the photo does not."},{"type":"m","q":"The final couplet expresses:","opts":["anger","fear of the trunk","a sense of continuity: the speaker carries the grandmother’s features","boredom"],"ans":2,"sol":"“I have her eyes” shows the family link across time."},{"type":"m","q":"Which prescribed poem shares this poem’s theme most closely?","opts":["The Voice of the Rain","Childhood","The Laburnum Top","A Photograph"],"ans":3,"sol":"Both reflect on an old photo of a loved one and the passing of time."}],"quotes":[["All the world’s a stage, and all the men and women merely players.","William Shakespeare, As You Like It","Open any answer on drama, roles or life’s stages."],["The play’s the thing wherein I’ll catch the conscience of the king.","William Shakespeare, Hamlet","Shows how drama can reveal truth."],["The child is father of the Man.","William Wordsworth, “My Heart Leaps Up” (1802)","Use in answers on childhood and growing up."]]};
+const LINKS={"hub":"index.html","hubName":"CBSE Class XI English · all pages","units":[]};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const words=s=>(s.trim().match(/\S+/g)||[]).length;
+const U=UNIT,CLS=U.cls||'9',CL=({'11':'XI','12':'XII'})[CLS]||CLS,KEY='cbse'+CLS+'-'+U.n;
+document.getElementById('uTitle').innerHTML=U.title;
+document.getElementById('uSub').innerHTML=U.sub;
+document.getElementById('uFoot').innerHTML=U.foot;
+document.getElementById('mxIntro').textContent=U.mx.intro;
+document.getElementById('mxVarLbl').textContent=U.mx.varLabel;
+
+/* ---------- links between pages ---------- */
+const crumbs=document.getElementById('crumbs'),pager=document.getElementById('pager');
+const IDX=U.idx,CRUMB=U.crumb;
+if(LINKS.hub){crumbs.innerHTML=`<a href="${LINKS.hub}">${LINKS.hubName}</a> <span aria-hidden="true">/</span> ${CRUMB}`;
+  const prev=LINKS.units[IDX-2],next=LINKS.units[IDX];
+  pager.innerHTML=(prev?`<a href="${prev[1]}">← ${prev[0]}</a>`:'<span></span>')+`<a href="${LINKS.hub}">All Class ${CL} pages</a>`+(next?`<a href="${next[1]}">${next[0]} →</a>`:'<span></span>')}
+else{crumbs.textContent='CBSE Class '+CL+' English · '+CRUMB;pager.style.display='none'}
+
+/* ---------- quotes ---------- */
+const QU=U.quotes||[];let qi=0;const qbox=document.getElementById('qbox');
+const showQ=()=>{if(!QU.length){qbox.style.display='none';return}const q=QU[qi];qbox.innerHTML=`<q>${q[0]}</q><div class="by">${q[1]}</div>${QU.length>1?'<button id="qnext">Another quote</button>':''}`};
+qbox.onclick=e=>{if(e.target.id==='qnext'){qi=(qi+1)%QU.length;showQ()}};showQ();
+const half=s=>{const w=s.split(' ');const k=Math.ceil(w.length/2);return w.slice(0,k).join(' ')+' <span class="hide">'+w.slice(k).join(' ')+'</span>'};
+document.getElementById('qwall').innerHTML=QU.map((q,i)=>`<div class="qcard show" data-qc="${i}" role="button" tabindex="0" aria-label="Quote card: tap to hide or show the second half"><q>${half(q[0])}</q><div class="by">${q[1]}</div><div class="use"><b>Use it:</b> ${q[2]}</div></div>`).join('');
+document.getElementById('qwall').addEventListener('click',e=>{const c=e.target.closest('.qcard');if(c)c.classList.toggle('show')});
+document.getElementById('qwall').addEventListener('keydown',e=>{const c=e.target.closest('.qcard');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();c.classList.toggle('show')}});
+
+/* ---------- mixer ---------- */
+let mxS=0,mxA=0;
+const mxSEl=document.getElementById('mxS'),mxAEl=document.getElementById('mxA'),mxB=document.getElementById('mxBoard');
+const renderMx=anim=>{const s=U.mx.scen[mxS],a=s.vars[mxA];
+  mxSEl.innerHTML=U.mx.scen.map((m,i)=>`<button data-s="${i}" class="${i===mxS?'on':''}">${m.name}</button>`).join('');
+  mxAEl.innerHTML=s.vars.map((x,i)=>`<button data-a="${i}" class="${i===mxA?'on':''}">${x.l}</button>`).join('');
+  mxB.innerHTML=s.tiles.concat(a.t||[]).map(t=>`<div class="tile"><div class="k">${t[0]}</div><div class="v">${t[1]}</div></div>`).join('')+
+  `<div class="msg"><div><div class="lbl">${U.mx.msgLabel||'Sentence'}</div><div class="text${anim?' fade':''}" id="mxText">${a.m}</div></div><div class="note"><b>${U.mx.noteLabel||'What changed'}:</b> ${a.n}</div></div>`;
+  if(anim)requestAnimationFrame(()=>requestAnimationFrame(()=>{const t=document.getElementById('mxText');if(t)t.classList.remove('fade')}))};
+mxSEl.onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;mxS=+b.dataset.s;mxA=0;renderMx(true)};
+mxAEl.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;mxA=+b.dataset.a;renderMx(true)};
+renderMx(false);
+
+/* ---------- render ---------- */
+const LO=U.lo,CC=U.cc;
+const prog=store.get(KEY+'-prog',{});
+const QS={};
+const qHTML=(q,id,n)=>{let body='';
+  if(q.type==='m')body=`<div class="opts">${q.opts.map((o,i)=>`<button data-o="${i}">${String.fromCharCode(97+i)}) ${o}</button>`).join('')}</div>`;
+  else if(q.type==='pick')body=`<div class="sents">${q.sents.map((s,i)=>`<button class="sent" data-p="${i}" aria-pressed="false">${s}</button>`).join('')}</div><div class="acts"><button class="pri" data-act="check">Check</button></div>`;
+  else if(q.type==='sort')body=`<div style="margin-top:8px">${q.items.map((it,i)=>`<div class="sortrow"><span>${it[0]}</span><select data-i="${i}" aria-label="Category for item ${i+1}"><option value="">Choose…</option>${q.cats.map((c,j)=>`<option value="${j}">${c}</option>`).join('')}</select></div>`).join('')}</div><div class="acts"><button class="pri" data-act="check">Check</button></div>`;
+  else if(q.type==='w')body=`<textarea data-w aria-label="Your answer" style="margin-top:10px"></textarea><div class="wc" data-wc>0 words</div><div style="margin-top:8px">${q.checks.map((c,i)=>`<label style="display:flex;gap:8px;align-items:flex-start;font-size:15px;margin:6px 0"><input type="checkbox" data-c="${i}" style="width:20px;min-height:20px;margin-top:3px">${c}</label>`).join('')}</div><div class="acts"><button class="pri" data-act="done">Mark as done</button></div>`;
+  return `<div class="q" data-q="${id}"><div><span class="n">${n}.</span> ${q.q}${q.mk?` <span class="marks">(${q.mk})</span>`:''}</div>${body}<div class="acts">${q.hint?'<button data-act="hint">Hint</button>':''}<button data-act="sol">${q.type==='w'?'Show model answer':'Show solution'}</button></div><div class="fb" aria-live="polite"></div><div class="extra"></div></div>`};
+document.getElementById('los').innerHTML=LO.map((lo,li)=>{
+  const qs=lo.qs.map((q,qi)=>{const id=lo.id+qi;QS[id]=q;return qHTML(q,id,qi+1)}).join('');
+  return `<section class="lo band" id="${lo.id}"><div class="wrap">
+  <div class="lohead"><div><div class="obj">Objective ${li+1} · ${lo.obj}</div><h2>${lo.title}</h2></div><div class="book">${lo.book}</div></div>
+  <div class="cols"><div>${lo.theory}<div class="ex"><div class="t">${lo.ex.t}</div><div>${lo.ex.b}</div></div></div>
+  <div>${lo.right||''}<h3 ${lo.right?'':'style="margin-top:0"'}>Try it</h3>${qs}</div></div>
+  <div class="sheet" id="sheet-${lo.id}"><div class="lohead"><h3 style="margin:0">Practice sheet · ${lo.short}</h3><button data-sheet="${lo.id}">Show answers</button></div>
+  <p class="lbl">E easy, M medium, H hard. Write your answers in your notebook first.</p>
+  <ol>${lo.sheet.map(s=>`<li><span class="lvl">${s[0]}</span>${s[1]}<span class="ans">Answer: ${s[2]}</span></li>`).join('')}</ol></div>
+  </div></section>`}).join('');
+document.getElementById('ccPassage').innerHTML=U.ccp;
+if(U.ccObj)document.getElementById('ccObj').textContent=U.ccObj;
+if(U.ccHead)document.getElementById('ccHead').textContent=U.ccHead;
+if(U.ccNote)document.getElementById('ccNote').textContent=U.ccNote;
+document.getElementById('ccQs').innerHTML=CC.map((q,i)=>{QS['cc'+i]=q;return qHTML(q,'cc'+i,i+1)}).join('');
+
+/* ---------- nav + progress ---------- */
+const nav=document.getElementById('nav');
+const renderNav=()=>{nav.innerHTML=LO.map(lo=>{const done=lo.qs.filter((q,i)=>prog[lo.id+i]).length;const c=done===lo.qs.length?'full':done?'half':'';return `<a href="#${lo.id}"><span class="dot ${c}" aria-hidden="true"></span>${lo.short} <span class="lbl">${done}/${lo.qs.length}</span></a>`}).join('')+`<a href="#check">${U.ccNav||'Chapter check'}</a>`+(QU.length?'<a href="#quotes">Quotes</a>':'');
+  document.getElementById('ccScore').textContent=CC.filter((q,i)=>prog['cc'+i]).length+'/'+CC.length};
+renderNav();
+const mark=(id,ok)=>{if(ok&&!prog[id]){prog[id]=1;store.set(KEY+'-prog',prog);renderNav()}};
+const setFb=(fb,ok,msg)=>{fb.className='fb '+(ok?'ok':'no');fb.textContent=msg};
+
+document.addEventListener('click',e=>{
+  const sb=e.target.closest('[data-sheet]');if(sb){const s=document.getElementById('sheet-'+sb.dataset.sheet);s.classList.toggle('show');sb.textContent=s.classList.contains('show')?'Hide answers':'Show answers';return}
+  const box=e.target.closest('.q');if(!box)return;const id=box.dataset.q,q=QS[id],fb=box.querySelector('.fb'),ex=box.querySelector('.extra');
+  const ob=e.target.closest('[data-o]');
+  if(ob){const i=+ob.dataset.o,ok=i===q.ans;box.querySelectorAll('[data-o]').forEach(b=>b.classList.remove('right','wrong'));ob.classList.add(ok?'right':'wrong');setFb(fb,ok,ok?'Correct.':'Not quite. Try again or use the hint.');mark(id,ok);if(ok&&q.sol)ex.innerHTML=`<div class="sol">${q.sol}</div>`;return}
+  const pb=e.target.closest('[data-p]');
+  if(pb){pb.classList.remove('right','wrong');pb.classList.toggle('sel');pb.setAttribute('aria-pressed',pb.classList.contains('sel'));return}
+  const act=e.target.closest('[data-act]');if(!act)return;const a=act.dataset.act;
+  if(a==='hint')ex.innerHTML=`<div class="sol"><b>Hint:</b> ${q.hint}</div>`;
+  if(a==='sol'){ex.innerHTML=`<div class="sol"><b>${q.type==='w'?'Model answer':'Solution'}:</b> ${q.type==='w'?q.model:q.sol}</div>`;
+    if(q.type==='m')box.querySelector(`[data-o="${q.ans}"]`).classList.add('right');
+    if(q.type==='pick')box.querySelectorAll('[data-p]').forEach(b=>{b.classList.remove('sel','wrong','right');if(q.ans.includes(+b.dataset.p))b.classList.add('right')});
+    if(q.type==='sort')box.querySelectorAll('select').forEach(s=>{s.value=q.items[+s.dataset.i][1];s.className='good'})}
+  if(a==='check'){
+    if(q.type==='pick'){const sel=[...box.querySelectorAll('[data-p]')].filter(b=>b.classList.contains('sel')).map(b=>+b.dataset.p);
+      if(!sel.length){setFb(fb,false,'Tap a sentence to highlight it first.');return}
+      box.querySelectorAll('[data-p]').forEach(b=>{const i=+b.dataset.p;if(b.classList.contains('sel')){b.classList.remove('sel');b.classList.add(q.ans.includes(i)?'right':'wrong')}});
+      const ok=sel.length===q.ans.length&&sel.every(i=>q.ans.includes(i));
+      setFb(fb,ok,ok?'Correct.':(q.ans.length>1?`Not yet. There are ${q.ans.length} sentences to find. Tap again to retry.`:'Not yet. Tap a different sentence to retry.'));mark(id,ok);if(ok)ex.innerHTML=`<div class="sol">${q.sol}</div>`}
+    if(q.type==='sort'){const ss=[...box.querySelectorAll('select')];if(ss.some(s=>s.value==='')){setFb(fb,false,'Choose a category for every item.');return}
+      let right=0;ss.forEach(s=>{const good=+s.value===q.items[+s.dataset.i][1];s.className=good?'good':'bad';if(good)right++});
+      const ok=right===ss.length;setFb(fb,ok,ok?'All correct.':`${right} of ${ss.length} correct. Red boxes need another look.`);mark(id,ok);if(ok)ex.innerHTML=`<div class="sol">${q.sol}</div>`}}
+  if(a==='done'){const t=box.querySelector('[data-w]').value,cs=[...box.querySelectorAll('[data-c]')];
+    if(words(t)<(q.min||20)){setFb(fb,false,`Write at least ${q.min||20} words first.`);return}
+    if(cs.some(c=>!c.checked)){setFb(fb,false,'Tick every checklist item you have met. Revise until you can tick them all.');return}
+    setFb(fb,true,'Done. Compare with the model answer.');mark(id,true);ex.innerHTML=`<div class="sol"><b>Model answer:</b> ${q.model}</div>`}
+});
+document.addEventListener('input',e=>{if(e.target.matches('[data-w]')){const box=e.target.closest('.q');box.querySelector('[data-wc]').textContent=words(e.target.value)+' words';store.set(KEY+'-w-'+box.dataset.q,e.target.value)}});
+document.querySelectorAll('[data-w]').forEach(t=>{const id=t.closest('.q').dataset.q;t.value=store.get(KEY+'-w-'+id,'');t.closest('.q').querySelector('[data-wc]').textContent=words(t.value)+' words'});
+
+/* ---------- footer actions ---------- */
+document.getElementById('copyAll').onclick=async()=>{const strip=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent};
+  const txt=`CBSE Class ${CL} English · ${CRUMB} · practice sheets\n\n`+LO.map((lo,i)=>`Objective ${i+1}: ${strip(lo.title)}\n`+lo.sheet.map((s,j)=>`${j+1}. [${s[0]}] ${strip(s[1])}`).join('\n')+'\nAnswers: '+lo.sheet.map((s,j)=>`${j+1}) ${strip(s[2])}`).join('; ')).join('\n\n');
+  const msg=document.getElementById('copyMsg');try{await navigator.clipboard.writeText(txt);msg.textContent='Copied. Paste into any document to print.'}catch(err){msg.textContent='Copy was blocked by the browser. Select the sheets on the page and copy them instead.'}};
+document.getElementById('resetProg').onclick=()=>{for(const k in prog)delete prog[k];store.set(KEY+'-prog',prog);renderNav();
+  document.querySelectorAll('.q .fb').forEach(f=>f.textContent='');document.querySelectorAll('.q .extra').forEach(f=>f.innerHTML='');
+  document.querySelectorAll('.opts button,.q .sent').forEach(b=>b.classList.remove('right','wrong','sel'));
+  document.querySelectorAll('.q select').forEach(s=>{s.value='';s.className=''});document.querySelectorAll('.q input[type=checkbox]').forEach(c=>c.checked=false)};
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing Skills · CBSE Class 11</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+
+:root{--tint:light-dark(#faf6f6,#1a1013);color-scheme:light dark;--bg:light-dark(#ffffff,#170d0f);--ink:light-dark(#241417,#f0e6e7);--soft:light-dark(#6b5559,#b9a3a7);--band:light-dark(#7a1f2b,#4a1219);--bandink:#ffffff;--blue:light-dark(#7a1f2b,#f08c9a);--red:light-dark(#c74a12,#ff9a63);--ok:light-dark(#11804f,#4fd39a);--hl:light-dark(#f8e27a,#6b5a12);--line:light-dark(#e6dadc,#3a2529);--panel:light-dark(#f8f2f3,#24151a);--card:light-dark(#ffffff,#1d1114)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}
+h3{font-size:19px;font-weight:700;margin-top:26px}
+p{margin:10px 0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:var(--bandink)}
+.top .sub{opacity:.88;font-size:17px;margin-top:10px;max-width:64ch}
+.mixer{background:var(--card);color:var(--ink);border-radius:14px;padding:clamp(16px,2.4vw,26px);margin-top:26px}
+.mixhead{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.tile{background:var(--panel);border-radius:10px;padding:12px 14px}
+.tile .k{font-family:Archivo,sans-serif;font-weight:700;font-size:13px;color:var(--blue);letter-spacing:.01em}
+.tile .v{font-size:15px;margin-top:4px}
+.msg{grid-column:1/-1;background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px}
+.msg .text{font:17px/1.6 "Source Serif 4",Georgia,serif;transition:opacity .3s}
+.msg .note{font-size:15px;border-left:3px solid var(--red);padding-left:12px;color:var(--soft)}
+.msg .note b{color:var(--ink)}
+.fade{opacity:.15}
+button{font:inherit;cursor:pointer;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:44px;padding:8px 14px}
+button:hover{border-color:var(--blue)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.pri{background:var(--blue);color:var(--bg);border-color:var(--blue);font-weight:600}
+button.on{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0}
+.lbl{font-size:14px;color:var(--soft)}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.nav a{flex:none;text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:8px;font-size:15px;display:flex;align-items:center;gap:8px;min-height:44px}
+.nav a:hover{background:var(--panel)}
+.dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--soft)}
+.dot.half{background:linear-gradient(90deg,var(--ok) 50%,transparent 50%);border-color:var(--ok)}
+.dot.full{background:var(--ok);border-color:var(--ok)}
+section.lo{border-bottom:1px solid var(--line)}
+.lohead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end}
+.obj{color:var(--blue);font-weight:600;font-size:15px;margin-bottom:8px}
+.book{font-size:14px;color:var(--soft)}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:20px}
+.key{border-left:4px solid var(--blue);background:var(--panel);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.warn{border-left-color:var(--red)}
+.passage{font:17px/1.65 "Source Serif 4",Georgia,serif;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+.passage cite{display:block;font:14px Inter,sans-serif;color:var(--soft);margin-top:8px;font-style:normal}
+mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:2px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:14px}
+.scroll{overflow-x:auto}
+.ex{background:var(--panel);border-radius:12px;padding:14px 16px;margin:14px 0}
+.ex .t{font-weight:600}
+.tool{background:var(--panel);border-radius:12px;padding:16px;margin:14px 0}
+input,select,textarea{font:16px Inter,sans-serif;padding:9px 10px;border:1px solid var(--soft);border-radius:8px;background:var(--card);color:var(--ink);min-height:44px;width:100%}
+textarea{min-height:88px;resize:vertical;line-height:1.5}
+.q{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;background:var(--card)}
+.q .n{font-weight:700;color:var(--blue)}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opts button{text-align:left}
+.opts button.right,.sent.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opts button.wrong,.sent.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--card))}
+.sents{font:16px/1.6 "Source Serif 4",Georgia,serif;margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.sent{text-align:left;font:inherit;min-height:44px;padding:6px 10px;background:var(--card)}
+.sent.sel{background:var(--hl);border-color:var(--hl)}
+.sortrow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sortrow select.good{border-color:var(--ok);border-width:2px}.sortrow select.bad{border-color:var(--red);border-width:2px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.fb{margin-top:10px;font-weight:600}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--red)}
+.sol{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--panel);font-size:15px}
+.wc{font-size:14px;color:var(--soft);margin-top:4px}
+.sheet{margin-top:26px;border:2px dashed var(--line);border-radius:14px;padding:18px clamp(14px,2vw,24px)}
+.sheet ol{padding-left:1.4em;margin:10px 0 0}
+.sheet li{margin:8px 0}
+.ans{display:none;color:var(--ok);font-weight:600}
+.sheet.show .ans{display:block}
+.lvl{font-size:13px;color:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-right:6px;white-space:nowrap}
+.marks{font-size:13px;color:var(--soft);white-space:nowrap}
+.score{font-size:40px;font-family:Archivo,sans-serif;font-weight:800;color:var(--blue)}
+footer{color:var(--soft);font-size:14px}
+.crumbs{font-size:15px;opacity:.9;margin-bottom:14px}.crumbs a{color:inherit}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:18px}.pager a{color:var(--blue);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.bars{display:grid;gap:6px;margin:8px 0 14px;font:14px Inter,sans-serif}.bars div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.5em;gap:8px;align-items:center}.bars i{display:block;height:16px;background:var(--blue);border-radius:3px}.bars b{text-align:right;white-space:nowrap}
+.fmt{background:var(--card);border:1px dashed var(--soft);border-radius:8px;padding:12px 14px;font:15px/1.55 "Source Serif 4",Georgia,serif;margin:10px 0}
+.fmt .c{text-align:center;font-weight:600}.fmt .r{text-align:right}
+@media(max-width:900px){.cols,.msg{grid-template-columns:minmax(0,1fr)}.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.board{grid-template-columns:minmax(0,1fr)}.sortrow{grid-template-columns:minmax(0,1fr)}.bars div{grid-template-columns:6.5em minmax(0,1fr) 3em}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.msg .text{transition:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,320px);gap:clamp(18px,3vw,40px);align-items:center}
+.art svg{width:100%;height:auto;display:block}
+.qbox{margin-top:18px;border-left:4px solid var(--hl);padding:10px 14px;background:rgba(255,255,255,.1);border-radius:0;max-width:62ch}
+.qbox q{font:italic 18px/1.45 "Source Serif 4",Georgia,serif;display:block}.qbox q::before,.qbox q::after{content:none}
+.qbox .by{font-size:14px;opacity:.85;margin-top:4px}.qbox button{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.4);min-height:36px;padding:4px 12px;margin-top:8px;font-size:14px}
+.qwall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.qcard{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--blue);border-radius:0 0 12px 12px;padding:18px}
+.qcard q{font:italic 20px/1.4 "Source Serif 4",Georgia,serif;display:block;color:var(--ink)}.qcard q::before{content:"“";color:var(--blue);font-size:44px;line-height:0;vertical-align:-16px;margin-right:4px}.qcard q::after{content:none}
+.qcard .by{color:var(--blue);font-weight:600;font-size:14px;margin-top:10px}.qcard .use{font-size:14px;color:var(--soft);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.qcard .hide{filter:blur(5px);transition:filter .2s}.qcard.show .hide{filter:none}
+section.lo:nth-of-type(even){background:var(--tint)}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.art{max-width:300px}.qwall{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.qcard .hide{transition:none}}
+</style>
+<style>:root{--band:light-dark(#1d4e89,#12325a);--blue:light-dark(#1d4e89,#8fb8ef);--panel:light-dark(color-mix(in srgb,#1d4e89 7%,#fff),color-mix(in srgb,#8fb8ef 9%,#120c0d));--tint:light-dark(color-mix(in srgb,#1d4e89 4%,#fff),color-mix(in srgb,#8fb8ef 5%,#120c0d));--line:light-dark(color-mix(in srgb,#1d4e89 16%,#fff),color-mix(in srgb,#8fb8ef 18%,#120c0d))}</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>/* Sopaan Hub: learning objectives of this page */ var SECTIONS=[{"id":"classified","label":"Classified advertisements","sub":"Write a classified advertisement of up to 50 words under the correct category, in a concise, telegraphic style.","slides":[0,0,0]},{"id":"poster","label":"Poster writing","sub":"Design a poster of up to 50 words with a heading, slogan, key information and issuing authority.","slides":[0,0,0]},{"id":"speech","label":"Speech writing","sub":"Write a speech of 120–150 words with a suitable greeting, introduction, organised body and conclusion, in a spoken style.","slides":[0,0,0]},{"id":"debate","label":"Debate writing","sub":"Write a debate speech of 120–150 words for or against a motion, with arguments, rebuttal and a firm conclusion.","slides":[0,0,0]},{"id":"plan","label":"Planning, register and how writing is marked","sub":"Plan answers quickly, choose the right register, and check work against the marking criteria.","slides":[0,0,0]},{"id":"x_check","label":"Writing check: Read the draft speech, answer six questions","sub":"","kind":"test","slides":[0,0,0,0,0,0]}];</script>
+</head>
+<body>
+
+<header class="top band">
+<div class="wrap">
+<div class="crumbs" id="crumbs"></div>
+<div class="hero"><div><h1 id="uTitle"></h1>
+<p class="sub" id="uSub"></p><div class="qbox" id="qbox" aria-live="polite"></div></div><div class="art" id="art"><svg viewBox="0 0 320 240" role="img" aria-label="A fountain pen writing a letter" xmlns="http://www.w3.org/2000/svg"><title>A fountain pen writing a letter</title><rect width="320" height="240" rx="14" fill="rgba(255,255,255,.16)"/>
+<rect x="56" y="40" width="170" height="170" rx="6" fill="#fff6e5" transform="rotate(-6 141 125)"/>
+<g transform="rotate(-6 141 125)"><path d="M80 76 H200" stroke="rgba(0,0,0,.28)" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M80 94 H200" stroke="rgba(0,0,0,.28)" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M80 112 H200" stroke="rgba(0,0,0,.28)" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M80 130 H200" stroke="rgba(0,0,0,.28)" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M80 148 H200" stroke="rgba(0,0,0,.28)" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M80 166 H150" stroke="rgba(0,0,0,.28)" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M80 186 q10 -10 20 0 t20 0" stroke="#2f5d9a" stroke-width="3" fill="none"/></g>
+<g transform="translate(236 64) rotate(35)"><rect x="-10" y="0" width="20" height="96" rx="8" fill="#22303c"/><rect x="-10" y="20" width="20" height="8" fill="#f5c84b"/><path d="M-10 96 L0 130 L10 96Z" fill="#f5c84b"/><path d="M0 104 V126" stroke="#22303c" stroke-width="2"/></g>
+<circle cx="268" cy="196" r="14" fill="#b3202f"/><path d="M262 196 h12 M268 190 v12" stroke="#fff6e5" stroke-width="2"/></svg></div></div>
+<div class="mixer" id="mixer">
+<div class="mixhead">
+<div><div class="lbl" id="mxIntro"></div>
+<div class="seg" id="mxS" role="group" aria-label="Scenario" style="margin-top:10px"></div></div>
+<div><div class="lbl" id="mxVarLbl"></div><div class="seg" id="mxA" role="group" aria-label="Variant" style="margin-top:6px"></div></div>
+</div>
+<div class="board" id="mxBoard"></div>
+</div>
+</div>
+</header>
+
+<nav class="nav" aria-label="Learning objectives"><div class="scroll" id="nav"></div></nav>
+
+<main id="los"></main>
+
+<section class="band" id="check">
+<div class="wrap">
+<div class="lohead"><div><div class="obj" id="ccObj">Chapter check</div><h2 id="ccHead">Read, then answer six questions</h2></div><div><span class="score" id="ccScore">0/6</span></div></div>
+<div class="cols"><div>
+<div class="passage" id="ccPassage"></div>
+<p class="lbl" id="ccNote">Original passage written for this page.</p>
+</div><div id="ccQs"></div></div>
+</div>
+</section>
+
+<section class="band" id="quotes" style="background:var(--tint)"><div class="wrap">
+<div class="obj">Words to remember</div><h2>Quotes for memory</h2>
+<p class="lbl" style="max-width:70ch">Learn one quote a week. Tap a card to hide the second half, then test yourself. Each card suggests where the quote fits in your own writing.</p>
+<div class="qwall" id="qwall"></div></div></section>
+
+<footer class="band"><div class="wrap">
+<div class="pager" id="pager"></div>
+<p id="uFoot"></p>
+<div class="acts"><button id="copyAll">Copy all practice sheets as text</button><button id="resetProg">Reset my progress</button></div>
+<p id="copyMsg" class="lbl"></p>
+</div></footer>
+
+<script>
+{
+const UNIT={"cls":"11","n":"writing","idx":3,"crumb":"Writing Skills","title":"Writing Skills","sub":"CBSE Class XI English Core (301), Section B: Creative Writing, 16 marks. Classified advertisement (up to 50 words, 3 marks), poster (up to 50 words, 3 marks), speech (120–150 words, 5 marks) and debate (120–150 words, 5 marks). Formats, model answers, checklists and practice sheets.","foot":"Model answers, prompts and the student draft are original, written to follow the CBSE Class XI English Core (301) syllabus for 2026–27. Word limits are guides: content and organisation carry more marks than an exact count. Contact numbers in models are invented and use the 98XXXXXXXX pattern.","ccObj":"Writing check · mark a student speech","ccHead":"Read the draft speech, answer six questions","ccNote":"Original draft written for this page. It contains deliberate errors.","ccNav":"Draft check","mx":{"intro":"Format mixer: one topic, reducing plastic waste in school, written as each Class XI task. Switch to see how format and tone change.","varLabel":"Task","msgLabel":"Opening","noteLabel":"What to notice","scen":[{"name":"Short tasks (3 marks)","tiles":[["Topic","Steel bottles and a plastic-free campus"],["Limit","Up to 50 words"]],"vars":[{"l":"Classified ad","t":[["Type","FOR SALE"]],"m":"<b>FOR SALE</b><br>Steel water bottles, 750 ml, leak-proof, school logo engraved. ₹250 each; ₹200 for orders of 10+. Proceeds to Eco Club. Contact: Eco Club Room, Green Field School, Pune. Ph: 98XXXXXXXX.","n":"Heading by category, telegraphic style (no full sentences), key facts and contact. Words are paid for, so cut every extra word."},{"l":"Poster","t":[["Type","Awareness poster"]],"m":"<b>SAY NO TO SINGLE-USE PLASTIC</b><br><i>Your bottle, your planet</i><br>Plastic takes centuries to break down · Carry steel, not plastic · Refill stations at every floor<br>Issued by: Eco Club, Green Field School","n":"Bold heading, slogan, 3–4 short points, a visual idea, and the issuing body. Layout matters: put it in a box."}]},{"name":"Long tasks (5 marks)","tiles":[["Topic","Should plastic be banned on campus?"],["Limit","120–150 words"]],"vars":[{"l":"Speech","t":[["Audience","Morning assembly"]],"m":"Good morning, respected Principal, teachers and dear friends. I, Ananya of Class XI-B, stand before you today to speak on a habit that costs us more than we think: our dependence on single-use plastic…","n":"Greeting, self-introduction and topic, body with reasons and examples, appeal, and “Thank you.” Spoken style: questions, “we”, repetition."},{"l":"Debate (for)","t":[["Stand","For the motion"]],"m":"Good morning, honourable judges, teachers and my worthy opponents. I, Ananya, rise to speak <mark>for</mark> the motion, “Single-use plastic should be banned on our campus.” Let me give you three reasons…","n":"Address the judges and opponents, state the motion and your stand clearly, give 2–3 arguments, rebut the other side, conclude firmly."},{"l":"Debate (against)","t":[["Stand","Against the motion"]],"m":"…I rise to speak <mark>against</mark> the motion. A ban sounds simple, but without affordable alternatives and proper planning it only shifts the burden to students…","n":"The same format; arguments and rebuttal come from the other side. A balanced, polite tone wins marks."}]}]},"lo":[{"id":"classified","short":"Classified ads","title":"Classified advertisements","obj":"Write a classified advertisement of up to 50 words under the correct category, in a concise, telegraphic style.","book":"Section B · 3 marks · up to 50 words","theory":"<div class=\"scroll\"><table class=\"stack\"><thead><tr><th>Category</th><th>Must include</th></tr></thead><tbody>\n<tr><td>FOR SALE / PURCHASE</td><td>Item, condition, features, price, contact</td></tr>\n<tr><td>TO LET / ACCOMMODATION WANTED</td><td>Type, size, location, facilities, rent, contact</td></tr>\n<tr><td>SITUATION VACANT / WANTED</td><td>Post, qualifications, experience, salary, how to apply</td></tr>\n<tr><td>LOST AND FOUND</td><td>Item, description, where and when, reward, contact</td></tr>\n<tr><td>EDUCATIONAL / TRAVEL / SERVICES</td><td>What is offered, dates, fees, features, contact</td></tr></tbody></table></div>\n<div class=\"key\">Put the ad in a box with the <b>category heading</b> at the top. Use phrases, not sentences: “2BHK flat, 3rd floor, lift, parking, near metro.” Abbreviations are acceptable if clear.</div>\n<div class=\"key warn\">Marks: format 1, content 1, expression 1. Missing contact details loses a content mark.</div>","ex":{"t":"Model (TO LET, 32 words)","b":"<div class=\"fmt\"><div class=\"c\"><b>TO LET</b></div><div>Fully furnished 2BHK flat, Sector 21, Dwarka. 2nd floor, lift, covered parking, 24-hr water, 5 min from metro. Suitable for small family. Rent ₹28,000/month. Contact: Mr Rao, 98XXXXXXXX.</div></div>"},"qs":[{"type":"m","q":"Which line suits a classified advertisement?","opts":["Maruti Swift, 2021, 30,000 km, single owner, excellent condition.","My car is very good and you will love it.","I would like to inform you that I am selling my car.","Dear readers, kindly buy my car."],"ans":0,"hint":"Telegraphic style.","sol":"Phrases with key facts.","mk":"1"},{"type":"m","q":"Under which heading would “English tutor required for Class X student” appear?","opts":["TO LET","SITUATION VACANT","FOR SALE","LOST AND FOUND"],"ans":1,"hint":"A job.","sol":"A job offer → SITUATION VACANT.","mk":"1"},{"type":"w","q":"Write a LOST AND FOUND advertisement (up to 50 words) for a black laptop bag left in a metro train.","mk":"3","min":20,"checks":["Category heading","Description of item","Where and when lost","Reward and contact"],"model":"LOST · Black laptop bag (Dell logo), containing laptop, charger and college notes, left in Blue Line metro, Rajiv Chowk to Noida, 14 March, about 6 p.m. Suitable reward for finder. Contact: Arjun Mehta, 98XXXXXXXX."}],"sheet":[["E","Name four categories of classified ad.","For sale, to let, situation vacant, lost and found (also educational, travel)"],["E","Why are classified ads written in short phrases?","They are paid for by the word/line"],["M","List five details for a SITUATION VACANT ad.","Post, qualifications, experience, salary, how/when to apply"],["M","Write the heading for an ad by a family looking for a house.","ACCOMMODATION WANTED"],["H","Write a FOR SALE ad (40–50 words) for a used bicycle.","Answers vary"]]},{"id":"poster","short":"Poster","title":"Poster writing","obj":"Design a poster of up to 50 words with a heading, slogan, key information and issuing authority.","book":"Section B · 3 marks · up to 50 words","theory":"<div class=\"fmt\"><div class=\"c\"><b>HEADING / THEME</b></div><div class=\"c\"><i>Slogan</i></div><div class=\"c\">[visual idea, described in words]</div><div>Key points or event details: what, when, where, who</div><div class=\"r\">Issued by: organisation</div></div>\n<div class=\"scroll\"><table class=\"stack\"><thead><tr><th>Awareness poster</th><th>Event poster</th></tr></thead><tbody>\n<tr><td>Issue, facts, what to do, slogan</td><td>Event, date, time, venue, attractions, contact</td></tr>\n<tr><td>e.g. road safety, blood donation, save water</td><td>e.g. book fair, charity run, workshop</td></tr></tbody></table></div>\n<div class=\"key\">Box the poster. Use different sizes of lettering, short lines and a slogan. Do not draw: describe the visual in brackets.</div>","ex":{"t":"Model awareness poster","b":"<div class=\"fmt\"><div class=\"c\"><b>DONATE BLOOD, SAVE LIVES</b></div><div class=\"c\"><i>“Your few minutes, someone’s lifetime”</i></div><div class=\"c\">[a drop of blood shaped like a heart]</div><div>Blood Donation Camp · Saturday, 14 June · 9 a.m.–3 p.m. · School Auditorium<br>Donors: 18–65 years, healthy, over 50 kg · Refreshments and certificates for all donors</div><div class=\"r\">Issued by: Red Cross Club, DAV Public School, Indore</div></div>"},"qs":[{"type":"m","q":"Which is the best slogan for a road-safety poster?","opts":["Roads are made of tar.","Please be careful, okay?","Driving is a skill.","Better late than never."],"ans":3,"hint":"Short, memorable, on topic.","sol":"A short, well-known saying that fits the message.","mk":"1"},{"type":"m","q":"Which detail must appear on every poster?","opts":["The issuing authority","A paragraph of history","The writer’s home address","Ten statistics"],"ans":0,"hint":"Who is responsible?","sol":"The issuing body.","mk":"1"},{"type":"sort","q":"Poster or classified advertisement feature?","cats":["Poster","Classified ad"],"items":[["A slogan and a visual idea",0],["Category heading such as TO LET",1],["Issued by an organisation",0],["Telegraphic description with price",1]],"hint":"Awareness vs selling.","sol":"Slogans, visuals and an issuing authority belong to posters; categories and prices to classifieds.","mk":"2"}],"sheet":[["E","Where is the issuing authority written on a poster?","At the bottom"],["E","Give a slogan for saving water.","e.g. Every drop counts"],["M","List four details for an event poster.","Event, date/time, venue, attractions/contact"],["M","How do you show a picture in an exam poster?","Describe it in brackets"],["H","Write a poster (up to 50 words) for an inter-school book fair.","Answers vary"]]},{"id":"speech","short":"Speech","title":"Speech writing","obj":"Write a speech of 120–150 words with a suitable greeting, introduction, organised body and conclusion, in a spoken style.","book":"Section B · 5 marks · 120–150 words","theory":"<div class=\"fmt\"><div><b>Title</b> (topic)</div><div>Greeting: “Good morning, respected Principal, teachers and dear friends.”</div><div>Introduction: “I, ___ of Class XI, stand before you to speak on…” + a hook</div><div>Body: 2–3 points with facts and examples</div><div>Conclusion: appeal / call to action / memorable line</div><div>“Thank you.”</div></div>\n<div class=\"scroll\"><table class=\"stack\"><thead><tr><th>Spoken features</th><th>Example</th></tr></thead><tbody>\n<tr><td>Rhetorical question</td><td>How many of you know where your old clothes go?</td></tr>\n<tr><td>Inclusive “we”</td><td>We can change this together.</td></tr>\n<tr><td>Repetition / triads</td><td>Buy less, choose well, make it last.</td></tr></tbody></table></div>\n<div class=\"key\">Marks: format 1, organisation 1, content 2, accuracy 1. Formal but warm; no slang.</div>","ex":{"t":"Model speech (opening and close)","b":"<b>Opening:</b> “Good morning, respected Principal, teachers and dear friends. I, Kabir Sethi of Class XI-A, stand before you to speak on ‘The Power of Reading’. When did you last finish a book that was not a textbook?” <b>Close:</b> “Let us switch off one screen tonight and open one book. A page a day can change a life. Thank you.”"},"qs":[{"type":"m","q":"Which opening suits a school assembly speech?","opts":["Dear Sir,","Hi guys!","Good morning, respected Principal, teachers and dear friends.","Hello everybody, what’s up?"],"ans":2,"hint":"Formal greeting.","sol":"Formal, respectful greeting to all present.","mk":"1"},{"type":"m","q":"Which feature makes writing sound like a speech?","opts":["Footnotes","A bibliography","A subject line","Rhetorical questions and direct address"],"ans":3,"hint":"Spoken to an audience.","sol":"Questions and “you/we” engage listeners.","mk":"1"},{"type":"w","q":"Write the introduction and one body paragraph (70–90 words) of a speech on “Mental health matters”.","mk":"5","min":55,"checks":["Formal greeting","Self-introduction and topic","Hook (question, fact)","One developed point with an example"],"model":"Good morning, respected Principal, teachers and dear friends. I, Meera Iyer of Class XI-C, stand before you to speak on why mental health matters. If a friend broke a leg, we would rush to help. But if a friend seemed sad for weeks, would we even notice? Stress from exams, comparison on social media and pressure to succeed affect many teenagers, yet most never ask for help because they fear being judged. Talking openly is the first step to changing that."}],"sheet":[["E","How should a speech end?","With a conclusion/appeal and “Thank you”"],["E","Give the word limit for a speech.","120–150 words"],["M","Name three spoken features of a speech.","Rhetorical questions, inclusive “we”, repetition/triads"],["M","How are speech marks divided?","Format 1, organisation 1, content 2, accuracy 1"],["H","Write a 150-word speech on “Sport builds character”.","Answers vary"]]},{"id":"debate","short":"Debate","title":"Debate writing","obj":"Write a debate speech of 120–150 words for or against a motion, with arguments, rebuttal and a firm conclusion.","book":"Section B · 5 marks · 120–150 words","theory":"<div class=\"fmt\"><div>“Good morning, honourable judges, respected teachers and my worthy opponents.”</div><div>“I, ___, rise to speak <b>for / against</b> the motion, ‘…’.”</div><div>Argument 1 + evidence · Argument 2 + evidence · (Argument 3)</div><div>Rebuttal: “My opponents may argue that… but…”</div><div>Conclusion: restate your stand firmly</div><div>“Thank you.”</div></div>\n<div class=\"scroll\"><table class=\"stack\"><thead><tr><th>Speech</th><th>Debate</th></tr></thead><tbody>\n<tr><td>Informs or persuades on a topic</td><td>Takes one side of a stated motion</td></tr>\n<tr><td>Addresses an audience</td><td>Addresses judges and opponents too</td></tr>\n<tr><td>No rebuttal needed</td><td>Rebuttal of the other side is expected</td></tr></tbody></table></div>\n<div class=\"key warn\">Never switch sides midway, and never insult opponents. Use strong but polite language: “I firmly believe”, “with due respect”.</div>","ex":{"t":"Model rebuttal","b":"Motion: “Homework should be abolished.” (Speaking against.) “My worthy opponents claim that homework causes stress. With due respect, the problem is not homework but <i>too much</i> homework. Well-planned assignments build discipline and let students practise at their own pace. The answer is balance, not abolition.”"},"qs":[{"type":"m","q":"A debate speech must clearly state:","opts":["a bibliography","the motion and the speaker’s stand","a subject line","the speaker’s favourite food"],"ans":1,"hint":"For or against.","sol":"The motion and your stand, at the start.","mk":"1"},{"type":"m","q":"What is a rebuttal?","opts":["A personal story","Thanking the judges","Answering and countering the other side’s argument","A summary of your own points"],"ans":2,"hint":"Counter-argument.","sol":"Rebuttal answers the opposition’s point.","mk":"1"},{"type":"sort","q":"Speech or debate?","cats":["Speech","Debate"],"items":[["“I rise to speak against the motion…”",1],["“Today I will talk about the joy of reading.”",0],["“My opponents may argue that…”",1],["Addresses the Principal, teachers and friends only",0]],"hint":"Motion and opponents.","sol":"Motions, stands and opponents mark a debate.","mk":"2"}],"sheet":[["E","Whom do you address at the start of a debate?","Judges, teachers and opponents (and audience)"],["E","What should the conclusion of a debate do?","Restate your stand firmly"],["M","Give two phrases for polite disagreement.","With due respect…; My opponents may argue that… however…"],["M","How is a debate different from a speech?","Takes one side of a motion and includes rebuttal"],["H","Write a 150-word debate for the motion “Mobile phones should be allowed in schools”.","Answers vary"]]},{"id":"plan","short":"Planning & marks","title":"Planning, register and how writing is marked","obj":"Plan answers quickly, choose the right register, and check work against the marking criteria.","book":"Section B · all tasks","theory":"<div class=\"scroll\"><table class=\"stack\"><thead><tr><th>Task</th><th>Register</th><th>Time to spend</th></tr></thead><tbody>\n<tr><td>Classified ad</td><td>Telegraphic, neutral</td><td>5 minutes</td></tr>\n<tr><td>Poster</td><td>Punchy, persuasive</td><td>5 minutes</td></tr>\n<tr><td>Speech</td><td>Formal, warm, spoken</td><td>12 minutes</td></tr>\n<tr><td>Debate</td><td>Formal, assertive, polite</td><td>12 minutes</td></tr></tbody></table></div>\n<h3>Two-minute plan for long tasks</h3>\n<p>Write the format lines first, then jot three points with one example each, then decide your closing line. Only then write.</p>\n<h3>Self-check before moving on</h3>\n<ul><li><b>Format:</b> greeting/heading/issuer present?</li><li><b>Content:</b> every required detail or 2–3 developed points?</li><li><b>Organisation:</b> paragraphs, linking words?</li><li><b>Accuracy:</b> tense, agreement, spelling?</li></ul>\n<div class=\"key\">Choose the question in each pair whose topic you can support with specific examples, not the one that merely sounds easier.</div>","ex":{"t":"Worked example: a plan for a debate (against “Exams should be abolished”)","b":"Format: judges, opponents, motion, stand. · Point 1: exams build discipline and time management (example: board preparation). · Point 2: they give a fair, common standard for college entry. · Rebuttal: stress comes from pressure, not exams themselves; reform, don’t abolish. · Close: “Let us improve exams, not erase them.”"},"qs":[{"type":"m","q":"Which register suits a debate?","opts":["Formal, assertive and polite","Casual and humorous","Poetic","Telegraphic"],"ans":0,"hint":"Arguing before judges.","sol":"Formal and assertive, but respectful.","mk":"1"},{"type":"m","q":"What should you do first when planning a 5-mark task?","opts":["Start writing the body","Write the format lines and jot three points","Count words","Draw a picture"],"ans":1,"hint":"Two-minute plan.","sol":"Format + points first.","mk":"1"},{"type":"m","q":"In the 5-mark tasks, which criterion carries 2 marks?","opts":["Accuracy","Organisation","Format","Content"],"ans":3,"hint":"What you say.","sol":"Content carries 2 marks.","mk":"1"}],"sheet":[["E","Name the four marking criteria for long writing tasks.","Format, organisation, content, accuracy"],["E","How long should you spend on a poster?","About 5 minutes"],["M","How should you choose between two options?","Pick the one you can support with specific examples"],["M","List three items for a final self-check.","Format, content, organisation, accuracy (any three)"],["H","Plan (in points) a speech on “Volunteering in our community”.","Answers vary"]]}],"ccp":"<p class=\"lbl\" style=\"margin:0 0 8px\">Student draft: speech for the morning assembly (original). Lines are numbered.</p>\n<p><b>(1)</b> Hi guys!<br><b>(2)</b> Today I will speak on the topic “Fast fashion is costing the earth”.<br><b>(3)</b> Every year, millions of tonnes of clothes are thrown away, and making a single cotton T-shirt can use thousands of litres of water.<br><b>(4)</b> Cheap clothes tempt us to buy more than we need, and most of them are worn only a few times.<br><b>(5)</b> In my opinion fashion is very bad and everyone who buys clothes is a criminal.<br><b>(6)</b> We can buy less, repair and swap clothes, and choose brands that use recycled fibres.<br><b>(7)</b> Bye.</p>","cc":[{"type":"m","q":"How should line (1) be revised?","opts":["Good morning, respected Principal, teachers and dear friends.","Dear Sir/Madam,","Attention please!!!","Keep it: it is friendly"],"ans":0,"sol":"An assembly speech needs a formal greeting."},{"type":"m","q":"What is missing from line (2)?","opts":["A slogan","A subject line","The speaker’s name and class","A date"],"ans":2,"sol":"“I, ___ of Class XI, …” introduces the speaker."},{"type":"m","q":"Lines (3) and (4) are strong because they:","opts":["use slang","ask the audience to leave","are very long","give facts and a clear cause"],"ans":3,"sol":"Facts and a clear explanation."},{"type":"m","q":"What is wrong with line (5)?","opts":["It uses the passive voice","It is an exaggerated, insulting generalisation that weakens the argument","Nothing","It is too short"],"ans":1,"sol":"Calling all buyers criminals is unfair and unconvincing."},{"type":"m","q":"Line (6) is the speech’s:","opts":["greeting","title","call to action / solutions","rebuttal"],"ans":2,"sol":"It tells listeners what to do."},{"type":"m","q":"How should line (7) be revised?","opts":["Let us buy less and wear our clothes longer. Thank you.","Over and out.","Bye bye!","See you."],"ans":0,"sol":"A memorable appeal followed by “Thank you”."}],"quotes":[["Well done is better than well said.","Benjamin Franklin, Poor Richard’s Almanack (1737)","Use to close a speech that calls for action."],["The pen is mightier than the sword.","Edward Bulwer-Lytton, Richelieu (1839)","Close a letter to the editor or a debate on free expression."],["The fault, dear Brutus, is not in our stars, but in ourselves.","William Shakespeare, Julius Caesar","Use in debates on responsibility."]]};
+const LINKS={"hub":"index.html","hubName":"CBSE Class XI English · all pages","units":[]};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const words=s=>(s.trim().match(/\S+/g)||[]).length;
+const U=UNIT,CLS=U.cls||'9',CL=({'11':'XI','12':'XII'})[CLS]||CLS,KEY='cbse'+CLS+'-'+U.n;
+document.getElementById('uTitle').innerHTML=U.title;
+document.getElementById('uSub').innerHTML=U.sub;
+document.getElementById('uFoot').innerHTML=U.foot;
+document.getElementById('mxIntro').textContent=U.mx.intro;
+document.getElementById('mxVarLbl').textContent=U.mx.varLabel;
+
+/* ---------- links between pages ---------- */
+const crumbs=document.getElementById('crumbs'),pager=document.getElementById('pager');
+const IDX=U.idx,CRUMB=U.crumb;
+if(LINKS.hub){crumbs.innerHTML=`<a href="${LINKS.hub}">${LINKS.hubName}</a> <span aria-hidden="true">/</span> ${CRUMB}`;
+  const prev=LINKS.units[IDX-2],next=LINKS.units[IDX];
+  pager.innerHTML=(prev?`<a href="${prev[1]}">← ${prev[0]}</a>`:'<span></span>')+`<a href="${LINKS.hub}">All Class ${CL} pages</a>`+(next?`<a href="${next[1]}">${next[0]} →</a>`:'<span></span>')}
+else{crumbs.textContent='CBSE Class '+CL+' English · '+CRUMB;pager.style.display='none'}
+
+/* ---------- quotes ---------- */
+const QU=U.quotes||[];let qi=0;const qbox=document.getElementById('qbox');
+const showQ=()=>{if(!QU.length){qbox.style.display='none';return}const q=QU[qi];qbox.innerHTML=`<q>${q[0]}</q><div class="by">${q[1]}</div>${QU.length>1?'<button id="qnext">Another quote</button>':''}`};
+qbox.onclick=e=>{if(e.target.id==='qnext'){qi=(qi+1)%QU.length;showQ()}};showQ();
+const half=s=>{const w=s.split(' ');const k=Math.ceil(w.length/2);return w.slice(0,k).join(' ')+' <span class="hide">'+w.slice(k).join(' ')+'</span>'};
+document.getElementById('qwall').innerHTML=QU.map((q,i)=>`<div class="qcard show" data-qc="${i}" role="button" tabindex="0" aria-label="Quote card: tap to hide or show the second half"><q>${half(q[0])}</q><div class="by">${q[1]}</div><div class="use"><b>Use it:</b> ${q[2]}</div></div>`).join('');
+document.getElementById('qwall').addEventListener('click',e=>{const c=e.target.closest('.qcard');if(c)c.classList.toggle('show')});
+document.getElementById('qwall').addEventListener('keydown',e=>{const c=e.target.closest('.qcard');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();c.classList.toggle('show')}});
+
+/* ---------- mixer ---------- */
+let mxS=0,mxA=0;
+const mxSEl=document.getElementById('mxS'),mxAEl=document.getElementById('mxA'),mxB=document.getElementById('mxBoard');
+const renderMx=anim=>{const s=U.mx.scen[mxS],a=s.vars[mxA];
+  mxSEl.innerHTML=U.mx.scen.map((m,i)=>`<button data-s="${i}" class="${i===mxS?'on':''}">${m.name}</button>`).join('');
+  mxAEl.innerHTML=s.vars.map((x,i)=>`<button data-a="${i}" class="${i===mxA?'on':''}">${x.l}</button>`).join('');
+  mxB.innerHTML=s.tiles.concat(a.t||[]).map(t=>`<div class="tile"><div class="k">${t[0]}</div><div class="v">${t[1]}</div></div>`).join('')+
+  `<div class="msg"><div><div class="lbl">${U.mx.msgLabel||'Sentence'}</div><div class="text${anim?' fade':''}" id="mxText">${a.m}</div></div><div class="note"><b>${U.mx.noteLabel||'What changed'}:</b> ${a.n}</div></div>`;
+  if(anim)requestAnimationFrame(()=>requestAnimationFrame(()=>{const t=document.getElementById('mxText');if(t)t.classList.remove('fade')}))};
+mxSEl.onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;mxS=+b.dataset.s;mxA=0;renderMx(true)};
+mxAEl.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;mxA=+b.dataset.a;renderMx(true)};
+renderMx(false);
+
+/* ---------- render ---------- */
+const LO=U.lo,CC=U.cc;
+const prog=store.get(KEY+'-prog',{});
+const QS={};
+const qHTML=(q,id,n)=>{let body='';
+  if(q.type==='m')body=`<div class="opts">${q.opts.map((o,i)=>`<button data-o="${i}">${String.fromCharCode(97+i)}) ${o}</button>`).join('')}</div>`;
+  else if(q.type==='pick')body=`<div class="sents">${q.sents.map((s,i)=>`<button class="sent" data-p="${i}" aria-pressed="false">${s}</button>`).join('')}</div><div class="acts"><button class="pri" data-act="check">Check</button></div>`;
+  else if(q.type==='sort')body=`<div style="margin-top:8px">${q.items.map((it,i)=>`<div class="sortrow"><span>${it[0]}</span><select data-i="${i}" aria-label="Category for item ${i+1}"><option value="">Choose…</option>${q.cats.map((c,j)=>`<option value="${j}">${c}</option>`).join('')}</select></div>`).join('')}</div><div class="acts"><button class="pri" data-act="check">Check</button></div>`;
+  else if(q.type==='w')body=`<textarea data-w aria-label="Your answer" style="margin-top:10px"></textarea><div class="wc" data-wc>0 words</div><div style="margin-top:8px">${q.checks.map((c,i)=>`<label style="display:flex;gap:8px;align-items:flex-start;font-size:15px;margin:6px 0"><input type="checkbox" data-c="${i}" style="width:20px;min-height:20px;margin-top:3px">${c}</label>`).join('')}</div><div class="acts"><button class="pri" data-act="done">Mark as done</button></div>`;
+  return `<div class="q" data-q="${id}"><div><span class="n">${n}.</span> ${q.q}${q.mk?` <span class="marks">(${q.mk})</span>`:''}</div>${body}<div class="acts">${q.hint?'<button data-act="hint">Hint</button>':''}<button data-act="sol">${q.type==='w'?'Show model answer':'Show solution'}</button></div><div class="fb" aria-live="polite"></div><div class="extra"></div></div>`};
+document.getElementById('los').innerHTML=LO.map((lo,li)=>{
+  const qs=lo.qs.map((q,qi)=>{const id=lo.id+qi;QS[id]=q;return qHTML(q,id,qi+1)}).join('');
+  return `<section class="lo band" id="${lo.id}"><div class="wrap">
+  <div class="lohead"><div><div class="obj">Objective ${li+1} · ${lo.obj}</div><h2>${lo.title}</h2></div><div class="book">${lo.book}</div></div>
+  <div class="cols"><div>${lo.theory}<div class="ex"><div class="t">${lo.ex.t}</div><div>${lo.ex.b}</div></div></div>
+  <div>${lo.right||''}<h3 ${lo.right?'':'style="margin-top:0"'}>Try it</h3>${qs}</div></div>
+  <div class="sheet" id="sheet-${lo.id}"><div class="lohead"><h3 style="margin:0">Practice sheet · ${lo.short}</h3><button data-sheet="${lo.id}">Show answers</button></div>
+  <p class="lbl">E easy, M medium, H hard. Write your answers in your notebook first.</p>
+  <ol>${lo.sheet.map(s=>`<li><span class="lvl">${s[0]}</span>${s[1]}<span class="ans">Answer: ${s[2]}</span></li>`).join('')}</ol></div>
+  </div></section>`}).join('');
+document.getElementById('ccPassage').innerHTML=U.ccp;
+if(U.ccObj)document.getElementById('ccObj').textContent=U.ccObj;
+if(U.ccHead)document.getElementById('ccHead').textContent=U.ccHead;
+if(U.ccNote)document.getElementById('ccNote').textContent=U.ccNote;
+document.getElementById('ccQs').innerHTML=CC.map((q,i)=>{QS['cc'+i]=q;return qHTML(q,'cc'+i,i+1)}).join('');
+
+/* ---------- nav + progress ---------- */
+const nav=document.getElementById('nav');
+const renderNav=()=>{nav.innerHTML=LO.map(lo=>{const done=lo.qs.filter((q,i)=>prog[lo.id+i]).length;const c=done===lo.qs.length?'full':done?'half':'';return `<a href="#${lo.id}"><span class="dot ${c}" aria-hidden="true"></span>${lo.short} <span class="lbl">${done}/${lo.qs.length}</span></a>`}).join('')+`<a href="#check">${U.ccNav||'Chapter check'}</a>`+(QU.length?'<a href="#quotes">Quotes</a>':'');
+  document.getElementById('ccScore').textContent=CC.filter((q,i)=>prog['cc'+i]).length+'/'+CC.length};
+renderNav();
+const mark=(id,ok)=>{if(ok&&!prog[id]){prog[id]=1;store.set(KEY+'-prog',prog);renderNav()}};
+const setFb=(fb,ok,msg)=>{fb.className='fb '+(ok?'ok':'no');fb.textContent=msg};
+
+document.addEventListener('click',e=>{
+  const sb=e.target.closest('[data-sheet]');if(sb){const s=document.getElementById('sheet-'+sb.dataset.sheet);s.classList.toggle('show');sb.textContent=s.classList.contains('show')?'Hide answers':'Show answers';return}
+  const box=e.target.closest('.q');if(!box)return;const id=box.dataset.q,q=QS[id],fb=box.querySelector('.fb'),ex=box.querySelector('.extra');
+  const ob=e.target.closest('[data-o]');
+  if(ob){const i=+ob.dataset.o,ok=i===q.ans;box.querySelectorAll('[data-o]').forEach(b=>b.classList.remove('right','wrong'));ob.classList.add(ok?'right':'wrong');setFb(fb,ok,ok?'Correct.':'Not quite. Try again or use the hint.');mark(id,ok);if(ok&&q.sol)ex.innerHTML=`<div class="sol">${q.sol}</div>`;return}
+  const pb=e.target.closest('[data-p]');
+  if(pb){pb.classList.remove('right','wrong');pb.classList.toggle('sel');pb.setAttribute('aria-pressed',pb.classList.contains('sel'));return}
+  const act=e.target.closest('[data-act]');if(!act)return;const a=act.dataset.act;
+  if(a==='hint')ex.innerHTML=`<div class="sol"><b>Hint:</b> ${q.hint}</div>`;
+  if(a==='sol'){ex.innerHTML=`<div class="sol"><b>${q.type==='w'?'Model answer':'Solution'}:</b> ${q.type==='w'?q.model:q.sol}</div>`;
+    if(q.type==='m')box.querySelector(`[data-o="${q.ans}"]`).classList.add('right');
+    if(q.type==='pick')box.querySelectorAll('[data-p]').forEach(b=>{b.classList.remove('sel','wrong','right');if(q.ans.includes(+b.dataset.p))b.classList.add('right')});
+    if(q.type==='sort')box.querySelectorAll('select').forEach(s=>{s.value=q.items[+s.dataset.i][1];s.className='good'})}
+  if(a==='check'){
+    if(q.type==='pick'){const sel=[...box.querySelectorAll('[data-p]')].filter(b=>b.classList.contains('sel')).map(b=>+b.dataset.p);
+      if(!sel.length){setFb(fb,false,'Tap a sentence to highlight it first.');return}
+      box.querySelectorAll('[data-p]').forEach(b=>{const i=+b.dataset.p;if(b.classList.contains('sel')){b.classList.remove('sel');b.classList.add(q.ans.includes(i)?'right':'wrong')}});
+      const ok=sel.length===q.ans.length&&sel.every(i=>q.ans.includes(i));
+      setFb(fb,ok,ok?'Correct.':(q.ans.length>1?`Not yet. There are ${q.ans.length} sentences to find. Tap again to retry.`:'Not yet. Tap a different sentence to retry.'));mark(id,ok);if(ok)ex.innerHTML=`<div class="sol">${q.sol}</div>`}
+    if(q.type==='sort'){const ss=[...box.querySelectorAll('select')];if(ss.some(s=>s.value==='')){setFb(fb,false,'Choose a category for every item.');return}
+      let right=0;ss.forEach(s=>{const good=+s.value===q.items[+s.dataset.i][1];s.className=good?'good':'bad';if(good)right++});
+      const ok=right===ss.length;setFb(fb,ok,ok?'All correct.':`${right} of ${ss.length} correct. Red boxes need another look.`);mark(id,ok);if(ok)ex.innerHTML=`<div class="sol">${q.sol}</div>`}}
+  if(a==='done'){const t=box.querySelector('[data-w]').value,cs=[...box.querySelectorAll('[data-c]')];
+    if(words(t)<(q.min||20)){setFb(fb,false,`Write at least ${q.min||20} words first.`);return}
+    if(cs.some(c=>!c.checked)){setFb(fb,false,'Tick every checklist item you have met. Revise until you can tick them all.');return}
+    setFb(fb,true,'Done. Compare with the model answer.');mark(id,true);ex.innerHTML=`<div class="sol"><b>Model answer:</b> ${q.model}</div>`}
+});
+document.addEventListener('input',e=>{if(e.target.matches('[data-w]')){const box=e.target.closest('.q');box.querySelector('[data-wc]').textContent=words(e.target.value)+' words';store.set(KEY+'-w-'+box.dataset.q,e.target.value)}});
+document.querySelectorAll('[data-w]').forEach(t=>{const id=t.closest('.q').dataset.q;t.value=store.get(KEY+'-w-'+id,'');t.closest('.q').querySelector('[data-wc]').textContent=words(t.value)+' words'});
+
+/* ---------- footer actions ---------- */
+document.getElementById('copyAll').onclick=async()=>{const strip=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent};
+  const txt=`CBSE Class ${CL} English · ${CRUMB} · practice sheets\n\n`+LO.map((lo,i)=>`Objective ${i+1}: ${strip(lo.title)}\n`+lo.sheet.map((s,j)=>`${j+1}. [${s[0]}] ${strip(s[1])}`).join('\n')+'\nAnswers: '+lo.sheet.map((s,j)=>`${j+1}) ${strip(s[2])}`).join('; ')).join('\n\n');
+  const msg=document.getElementById('copyMsg');try{await navigator.clipboard.writeText(txt);msg.textContent='Copied. Paste into any document to print.'}catch(err){msg.textContent='Copy was blocked by the browser. Select the sheets on the page and copy them instead.'}};
+document.getElementById('resetProg').onclick=()=>{for(const k in prog)delete prog[k];store.set(KEY+'-prog',prog);renderNav();
+  document.querySelectorAll('.q .fb').forEach(f=>f.textContent='');document.querySelectorAll('.q .extra').forEach(f=>f.innerHTML='');
+  document.querySelectorAll('.opts button,.q .sent').forEach(b=>b.classList.remove('right','wrong','sel'));
+  document.querySelectorAll('.q select').forEach(s=>{s.value='';s.className=''});document.querySelectorAll('.q input[type=checkbox]').forEach(c=>c.checked=false)};
+}
+</script>
+</body>
+</html>

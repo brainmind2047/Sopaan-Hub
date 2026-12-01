@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 6: Twin Melodies · A Friend Found in Music · CBSE Class 9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+
+:root{--tint:light-dark(#faf6f6,#1a1013);color-scheme:light dark;--bg:light-dark(#ffffff,#170d0f);--ink:light-dark(#241417,#f0e6e7);--soft:light-dark(#6b5559,#b9a3a7);--band:light-dark(#7a1f2b,#4a1219);--bandink:#ffffff;--blue:light-dark(#7a1f2b,#f08c9a);--red:light-dark(#c74a12,#ff9a63);--ok:light-dark(#11804f,#4fd39a);--hl:light-dark(#f8e27a,#6b5a12);--line:light-dark(#e6dadc,#3a2529);--panel:light-dark(#f8f2f3,#24151a);--card:light-dark(#ffffff,#1d1114)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}
+h3{font-size:19px;font-weight:700;margin-top:26px}
+p{margin:10px 0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:var(--bandink)}
+.top .sub{opacity:.88;font-size:17px;margin-top:10px;max-width:64ch}
+.mixer{background:var(--card);color:var(--ink);border-radius:14px;padding:clamp(16px,2.4vw,26px);margin-top:26px}
+.mixhead{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.tile{background:var(--panel);border-radius:10px;padding:12px 14px}
+.tile .k{font-family:Archivo,sans-serif;font-weight:700;font-size:13px;color:var(--blue);letter-spacing:.01em}
+.tile .v{font-size:15px;margin-top:4px}
+.msg{grid-column:1/-1;background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px}
+.msg .text{font:17px/1.6 "Source Serif 4",Georgia,serif;transition:opacity .3s}
+.msg .note{font-size:15px;border-left:3px solid var(--red);padding-left:12px;color:var(--soft)}
+.msg .note b{color:var(--ink)}
+.fade{opacity:.15}
+button{font:inherit;cursor:pointer;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:44px;padding:8px 14px}
+button:hover{border-color:var(--blue)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.pri{background:var(--blue);color:var(--bg);border-color:var(--blue);font-weight:600}
+button.on{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0}
+.lbl{font-size:14px;color:var(--soft)}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.nav a{flex:none;text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:8px;font-size:15px;display:flex;align-items:center;gap:8px;min-height:44px}
+.nav a:hover{background:var(--panel)}
+.dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--soft)}
+.dot.half{background:linear-gradient(90deg,var(--ok) 50%,transparent 50%);border-color:var(--ok)}
+.dot.full{background:var(--ok);border-color:var(--ok)}
+section.lo{border-bottom:1px solid var(--line)}
+.lohead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end}
+.obj{color:var(--blue);font-weight:600;font-size:15px;margin-bottom:8px}
+.book{font-size:14px;color:var(--soft)}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:20px}
+.key{border-left:4px solid var(--blue);background:var(--panel);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.warn{border-left-color:var(--red)}
+.passage{font:17px/1.65 "Source Serif 4",Georgia,serif;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+.passage cite{display:block;font:14px Inter,sans-serif;color:var(--soft);margin-top:8px;font-style:normal}
+mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:2px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:14px}
+.scroll{overflow-x:auto}
+.ex{background:var(--panel);border-radius:12px;padding:14px 16px;margin:14px 0}
+.ex .t{font-weight:600}
+.tool{background:var(--panel);border-radius:12px;padding:16px;margin:14px 0}
+input,select,textarea{font:16px Inter,sans-serif;padding:9px 10px;border:1px solid var(--soft);border-radius:8px;background:var(--card);color:var(--ink);min-height:44px;width:100%}
+textarea{min-height:88px;resize:vertical;line-height:1.5}
+.q{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;background:var(--card)}
+.q .n{font-weight:700;color:var(--blue)}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opts button{text-align:left}
+.opts button.right,.sent.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opts button.wrong,.sent.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--card))}
+.sents{font:16px/1.6 "Source Serif 4",Georgia,serif;margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.sent{text-align:left;font:inherit;min-height:44px;padding:6px 10px;background:var(--card)}
+.sent.sel{background:var(--hl);border-color:var(--hl)}
+.sortrow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sortrow select.good{border-color:var(--ok);border-width:2px}.sortrow select.bad{border-color:var(--red);border-width:2px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.fb{margin-top:10px;font-weight:600}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--red)}
+.sol{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--panel);font-size:15px}
+.wc{font-size:14px;color:var(--soft);margin-top:4px}
+.sheet{margin-top:26px;border:2px dashed var(--line);border-radius:14px;padding:18px clamp(14px,2vw,24px)}
+.sheet ol{padding-left:1.4em;margin:10px 0 0}
+.sheet li{margin:8px 0}
+.ans{display:none;color:var(--ok);font-weight:600}
+.sheet.show .ans{display:block}
+.lvl{font-size:13px;color:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-right:6px;white-space:nowrap}
+.marks{font-size:13px;color:var(--soft);white-space:nowrap}
+.score{font-size:40px;font-family:Archivo,sans-serif;font-weight:800;color:var(--blue)}
+footer{color:var(--soft);font-size:14px}
+.crumbs{font-size:15px;opacity:.9;margin-bottom:14px}.crumbs a{color:inherit}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:18px}.pager a{color:var(--blue);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.bars{display:grid;gap:6px;margin:8px 0 14px;font:14px Inter,sans-serif}.bars div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.5em;gap:8px;align-items:center}.bars i{display:block;height:16px;background:var(--blue);border-radius:3px}.bars b{text-align:right;white-space:nowrap}
+.fmt{background:var(--card);border:1px dashed var(--soft);border-radius:8px;padding:12px 14px;font:15px/1.55 "Source Serif 4",Georgia,serif;margin:10px 0}
+.fmt .c{text-align:center;font-weight:600}.fmt .r{text-align:right}
+@media(max-width:900px){.cols,.msg{grid-template-columns:minmax(0,1fr)}.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.board{grid-template-columns:minmax(0,1fr)}.sortrow{grid-template-columns:minmax(0,1fr)}.bars div{grid-template-columns:6.5em minmax(0,1fr) 3em}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.msg .text{transition:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,320px);gap:clamp(18px,3vw,40px);align-items:center}
+.art svg{width:100%;height:auto;display:block}
+.qbox{margin-top:18px;border-left:4px solid var(--hl);padding:10px 14px;background:rgba(255,255,255,.1);border-radius:0;max-width:62ch}
+.qbox q{font:italic 18px/1.45 "Source Serif 4",Georgia,serif;display:block}.qbox q::before,.qbox q::after{content:none}
+.qbox .by{font-size:14px;opacity:.85;margin-top:4px}.qbox button{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.4);min-height:36px;padding:4px 12px;margin-top:8px;font-size:14px}
+.qwall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.qcard{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--blue);border-radius:0 0 12px 12px;padding:18px}
+.qcard q{font:italic 20px/1.4 "Source Serif 4",Georgia,serif;display:block;color:var(--ink)}.qcard q::before{content:"“";color:var(--blue);font-size:44px;line-height:0;vertical-align:-16px;margin-right:4px}.qcard q::after{content:none}
+.qcard .by{color:var(--blue);font-weight:600;font-size:14px;margin-top:10px}.qcard .use{font-size:14px;color:var(--soft);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.qcard .hide{filter:blur(5px);transition:filter .2s}.qcard.show .hide{filter:none}
+section.lo:nth-of-type(even){background:var(--tint)}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.art{max-width:300px}.qwall{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.qcard .hide{transition:none}}
+</style>
+<style>:root{--band:light-dark(#7a1f4b,#4c1230);--blue:light-dark(#7a1f4b,#f39ac2);--panel:light-dark(color-mix(in srgb,#7a1f4b 7%,#fff),color-mix(in srgb,#f39ac2 9%,#120c0d));--tint:light-dark(color-mix(in srgb,#7a1f4b 4%,#fff),color-mix(in srgb,#f39ac2 5%,#120c0d));--line:light-dark(color-mix(in srgb,#7a1f4b 16%,#fff),color-mix(in srgb,#f39ac2 18%,#120c0d))}</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>/* Sopaan Hub: learning objectives of this page */ var SECTIONS=[{"id":"u6play","label":"Understanding ‘Twin Melodies’","sub":"Recall the characters, setting and events of each act of the play.","slides":[0,0,0]},{"id":"u6theme","label":"Conflict, characters and themes","sub":"Analyse the central conflict, how Nabin changes, and the play’s themes.","slides":[0,0,0]},{"id":"u6poem","label":"Poems: ‘A Friend Found in Music’ and ‘Music’","sub":"Explain the metaphors, structure and message of ‘A Friend Found in Music’, and compare it with de la Mare’s ‘Music’.","slides":[0,0,0]},{"id":"u6lang","label":"Exclamatory and declarative sentences; reported speech; music words","sub":"Convert exclamatory sentences to declarative ones; report dialogue; use music vocabulary.","slides":[0,0,0]},{"id":"u6write","label":"Writing: continuing a play script; World Music Day invitation","sub":"Continue a play script with correct format, and write an invitation for a World Music Day event.","slides":[0,0,0]},{"id":"x_check","label":"Chapter check: Two kinds of music: read and answer six questions","sub":"","kind":"test","slides":[0,0,0,0,0,0]}];</script>
+</head>
+<body>
+
+<header class="top band">
+<div class="wrap">
+<div class="crumbs" id="crumbs"></div>
+<div class="hero"><div><h1 id="uTitle"></h1>
+<p class="sub" id="uSub"></p><div class="qbox" id="qbox" aria-live="polite"></div></div><div class="art" id="art"><svg viewBox="0 0 320 240" role="img" aria-label="A stage with a violinist and band members" xmlns="http://www.w3.org/2000/svg"><title>A stage with a violinist and band members</title><rect x="0" y="0" width="320" height="240" fill="rgba(255,255,255,.16)" rx="14"/>
+<rect x="20" y="196" width="280" height="22" fill="#b8763e" rx="3"/><rect x="20" y="214" width="280" height="8" fill="rgba(0,0,0,.28)"/>
+<ellipse cx="160" cy="196" rx="110" ry="12" fill="#f5c84b" opacity=".35"/>
+<path d="M20 14 H300 V40 Q280 52 260 40 Q240 52 220 40 Q200 52 180 40 Q160 52 140 40 Q120 52 100 40 Q80 52 60 40 Q40 52 20 40Z" fill="#b3202f"/>
+<path d="M20 14 V196 H52 Q40 120 70 40 Q48 30 20 14Z" fill="#c42a39"/><path d="M300 14 V196 H268 Q280 120 250 40 Q272 30 300 14Z" fill="#c42a39"/>
+<path d="M30 40 Q44 120 40 196" stroke="rgba(0,0,0,.28)" stroke-width="3" fill="none"/><path d="M290 40 Q276 120 280 196" stroke="rgba(0,0,0,.28)" stroke-width="3" fill="none"/>
+<circle cx="70" cy="44" r="5" fill="#f5c84b"/><circle cx="250" cy="44" r="5" fill="#f5c84b"/><g transform="translate(100 120) scale(1)"><path d="M-22 70 Q-24 22 0 18 Q24 22 22 70 Z" fill="#2f5d9a"/><circle cy="0" r="16" fill="#e9b48a"/><path d="M-16 -2 Q-14 -20 0 -19 Q15 -19 16 -2 Q8 -12 -16 -2Z" fill="#3a2418"/></g><g transform="translate(118 120) rotate(-30)"><ellipse cx="0" cy="0" rx="9" ry="16" fill="#b8763e"/><rect x="-1.5" y="-36" width="3" height="22" fill="#5a3418"/></g><path d="M86 112 L140 150" stroke="#fff6e5" stroke-width="2"/><g transform="translate(165 126) scale(0.9)"><path d="M-22 70 Q-24 22 0 18 Q24 22 22 70 Z" fill="#c47a1c"/><circle cy="0" r="16" fill="#e9b48a"/><path d="M-16 -2 Q-14 -20 0 -19 Q15 -19 16 -2 Q8 -12 -16 -2Z" fill="#3a2418"/></g><ellipse cx="165" cy="186" rx="16" ry="8" fill="#6b3d1a"/><ellipse cx="165" cy="182" rx="16" ry="6" fill="#fff6e5"/><g transform="translate(225 122) scale(0.95)"><path d="M-22 70 Q-24 22 0 18 Q24 22 22 70 Z" fill="#2e7d5b"/><circle cy="0" r="16" fill="#e9b48a"/><path d="M-16 -2 Q-14 -20 0 -19 Q15 -19 16 -2 Q8 -12 -16 -2Z" fill="#3a2418"/></g><rect x="200" y="132" width="52" height="5" rx="2" fill="#fff6e5" transform="rotate(-12 226 134)"/><g fill="#f5c84b"><path d="M60 70 v18 a5 5 0 1 1 -3 -4 v-14 l14 -3 v14 a5 5 0 1 1 -3 -4 v-9z"/><path d="M262 62 v16 a5 5 0 1 1 -3 -4 v-12z"/></g></svg></div></div>
+<div class="mixer" id="mixer">
+<div class="mixhead">
+<div><div class="lbl" id="mxIntro"></div>
+<div class="seg" id="mxS" role="group" aria-label="Scenario" style="margin-top:10px"></div></div>
+<div><div class="lbl" id="mxVarLbl"></div><div class="seg" id="mxA" role="group" aria-label="Variant" style="margin-top:6px"></div></div>
+</div>
+<div class="board" id="mxBoard"></div>
+</div>
+</div>
+</header>
+
+<nav class="nav" aria-label="Learning objectives"><div class="scroll" id="nav"></div></nav>
+
+<main id="los"></main>
+
+<section class="band" id="check">
+<div class="wrap">
+<div class="lohead"><div><div class="obj" id="ccObj">Chapter check</div><h2 id="ccHead">Read, then answer six questions</h2></div><div><span class="score" id="ccScore">0/6</span></div></div>
+<div class="cols"><div>
+<div class="passage" id="ccPassage"></div>
+<p class="lbl" id="ccNote">Original passage written for this page.</p>
+</div><div id="ccQs"></div></div>
+</div>
+</section>
+
+<section class="band" id="quotes" style="background:var(--tint)"><div class="wrap">
+<div class="obj">Words to remember</div><h2>Quotes for memory</h2>
+<p class="lbl" style="max-width:70ch">Learn one quote a week. Tap a card to hide the second half, then test yourself. Each card suggests where the quote fits in your own writing.</p>
+<div class="qwall" id="qwall"></div></div></section>
+
+<footer class="band"><div class="wrap">
+<div class="pager" id="pager"></div>
+<p id="uFoot"></p>
+<div class="acts"><button id="copyAll">Copy all practice sheets as text</button><button id="resetProg">Reset my progress</button></div>
+<p id="copyMsg" class="lbl"></p>
+</div></footer>
+
+<script>
+{
+const UNIT={"n":"u6","idx":10,"crumb":"Unit 6 · Twin Melodies","title":"Unit 6: Twin Melodies · A Friend Found in Music","sub":"Unit 6. A three-act play about Shruti, a young violinist who secretly rehearses Indo-Western fusion music against her traditional father’s wishes, and Bryanna T. Perkins’s poem ‘A Friend Found in Music’. Also in the unit: Walter de la Mare’s poem ‘Music’. Language focus: exclamatory and declarative sentences, reported speech, music vocabulary. Writing: continuing a play script, an invitation.","foot":"Summaries, explanations, practice sentences and questions are original and written in our own words. No text from the NCERT textbook (2026–27) is reproduced; read the full play and poems in your textbook. Dialogue in the mixer, examples and model script is invented for practice and is not quoted from the play.","ccObj":"Chapter check · linked unseen passage","ccHead":"Two kinds of music: read and answer six questions","ccNote":"Original passage written for this page, on the same theme as the unit.","mx":{"intro":"Sentence mixer: turn exclamations into statements, and dialogue from a play into reported speech. Practice lines in the style of the play.","varLabel":"Version","msgLabel":"Sentence","noteLabel":"Rule","scen":[{"name":"Exclamatory → declarative","tiles":[["Grammar","Sentence types (Unit 6)"],["Note","Practice lines, not quoted from the play"]],"vars":[{"l":"Exclamatory","t":[["Type","Exclamatory"]],"m":"What a beautiful melody that is!","n":"Strong feeling: <i>What a / How</i> + exclamation mark."},{"l":"Declarative","t":[["Type","Declarative"]],"m":"That is <mark>a very beautiful</mark> melody.","n":"Replace <i>What a…!</i> with <i>very</i> / <i>extremely</i> and a full stop."},{"l":"How…!","t":[["Type","Exclamatory"]],"m":"How well the band plays!","n":"<i>How</i> + adjective/adverb + subject + verb!"},{"l":"Declarative","t":[["Type","Declarative"]],"m":"The band plays <mark>very well</mark>.","n":"Normal word order, intensifier, full stop."}]},{"name":"Script → report","tiles":[["Grammar","Reporting dialogue from a play"]],"vars":[{"l":"Script","t":[["Format","Play script"]],"m":"SHRUTI <i>(nervously)</i>: Baba, I have something to tell you.","n":"Name in capitals, stage direction in brackets, no quotation marks."},{"l":"Reported","t":[["Format","Reported speech"]],"m":"Shruti <mark>nervously told her father that she had something to tell him</mark>.","n":"Stage direction → adverb; I → she; you → him; have → had."},{"l":"Exclamation","t":[["Format","Script"]],"m":"LEELA: How could you keep this secret from us!","n":"An exclamation in a script."},{"l":"Reported","t":[["Format","Reported speech"]],"m":"Leela <mark>exclaimed in dismay</mark> that Shruti should not have kept the secret from them.","n":"Exclamations are reported with <i>exclaimed (with joy / in anger / in dismay) that</i> + statement."}]}]},"lo":[{"id":"u6play","short":"The play","title":"Understanding ‘Twin Melodies’","obj":"Recall the characters, setting and events of each act of the play.","book":"Unit 6 · play","theory":"<div class=\"scroll\"><table class=\"stack\"><thead><tr><th>Character</th><th>Who they are</th></tr></thead><tbody>\n<tr><td>Shruti Sharma</td><td>A young violinist</td></tr>\n<tr><td>Guru Nabin Sharma</td><td>Her father, a violinist and principal of Sangeetika Music School</td></tr>\n<tr><td>Leela Devi</td><td>Her mother</td></tr>\n<tr><td>Avinash, Iqbal, Peter</td><td>Shruti’s bandmates: tabla, flute and keyboard</td></tr></tbody></table></div>\n<div class=\"scroll\"><table class=\"stack\"><thead><tr><th>Act</th><th>What happens (summary)</th></tr></thead><tbody>\n<tr><td>Act I</td><td>Shruti secretly rehearses an Indo-Western fusion piece with her friends. A newspaper review praises her, and she decides to tell her father.</td></tr>\n<tr><td>Act II</td><td>At dinner Shruti confesses. Nabin refuses: he believes performances should be limited and that fusion will drown out her individual style. Leela scolds her for keeping secrets.</td></tr>\n<tr><td>Act III</td><td>Her parents walk in on a rehearsal. Nabin is moved by the music. Leela reveals that he once defied his own family to learn the violin. Nabin admits his fears were baseless, offers the band the music room and promises to support them at the concert.</td></tr></tbody></table></div>\n<p><b>Title:</b> “Twin Melodies” suggests two musical traditions, Indian and Western, played together, and perhaps two generations, father and daughter, finding harmony.</p>","ex":{"t":"Worked example: the turning point","b":"Q: What changes Nabin’s mind? A: <b>Hearing the band rehearse moves him, and Leela’s reminder that he himself once defied his family to learn the violin makes him see that Shruti is following her passion just as he did.</b>"},"qs":[{"type":"m","q":"What instrument does Shruti play?","opts":["Violin","Tabla","Keyboard","Flute"],"ans":0,"hint":"Like her father.","sol":"The violin.","mk":"1"},{"type":"m","q":"Why does Nabin first refuse Shruti’s request?","opts":["The concert is too far","He thinks fusion will drown her individual style","She has exams","He dislikes her friends"],"ans":1,"hint":"Act II.","sol":"He fears fusion will weaken her own style.","mk":"1"},{"type":"sort","q":"Which act?","cats":["Act I","Act II","Act III"],"items":[["A newspaper review praises Shruti",0],["Shruti confesses at dinner",1],["Nabin offers the music room",2],["Leela reveals Nabin’s own past",2]],"hint":"Secret → confession → resolution.","sol":"Review = Act I; confession = Act II; revelation and support = Act III.","mk":"2"}],"sheet":[["E","Name Shruti’s three bandmates and their instruments.","Avinash (tabla), Iqbal (flute), Peter (keyboard)"],["E","What school does Nabin lead?","Sangeetika Music School"],["M","Why does Leela scold Shruti in Act II?","For keeping secrets from her parents"],["M","What secret about Nabin does Leela reveal?","He had defied his family to learn the violin"],["H","Explain the title ‘Twin Melodies’ in 40–50 words.","Two traditions (Indian and Western) and two generations come together in harmony"]]},{"id":"u6theme","short":"Conflict & character","title":"Conflict, characters and themes","obj":"Analyse the central conflict, how Nabin changes, and the play’s themes.","book":"Unit 6 · critical reflection","theory":"<p><b>Central conflict:</b> tradition versus modernity, and duty to family versus personal passion.</p>\n<div class=\"scroll\"><table class=\"stack\"><thead><tr><th>Character</th><th>Traits</th><th>Change</th></tr></thead><tbody>\n<tr><td>Nabin</td><td>Disciplined, traditional, protective, ultimately open-minded</td><td>From refusal to support: a dynamic character</td></tr>\n<tr><td>Shruti</td><td>Talented, passionate, honest in the end, respectful</td><td>Learns to share her secret and gains her father’s blessing</td></tr>\n<tr><td>Leela</td><td>Firm, fair, a peacemaker</td><td>Scolds the secret but helps Nabin remember his own youth</td></tr></tbody></table></div>\n<h3>Themes</h3>\n<ul><li>Generations can understand each other through honest talk.</li>\n<li>Tradition and innovation can blend, as in fusion music.</li>\n<li>Passion deserves support; secrecy causes conflict.</li>\n<li>Music unites people across cultures (the band includes Hindu, Muslim and Christian names).</li></ul>","ex":{"t":"Model long-answer opening","b":"Q: Is Nabin a villain? A: “No. Nabin opposes Shruti out of love and respect for his art, not cruelty. As a great violinist, he fears that fusion will dilute her talent. When he hears the music and remembers his own rebellion, he changes completely, showing that strong traditions can still make room for new ideas.”"},"qs":[{"type":"m","q":"Which best describes the central conflict?","opts":["City versus village","Rich versus poor","Friendship versus rivalry","Tradition versus modernity, family duty versus passion"],"ans":3,"hint":"Classical vs fusion.","sol":"Tradition vs modernity; family vs passion.","mk":"1"},{"type":"m","q":"Nabin is a dynamic character because he:","opts":["Changes his attitude during the play","Moves house","Plays many instruments","Speaks loudly"],"ans":0,"hint":"Dynamic = changes.","sol":"He changes from refusal to support.","mk":"1"},{"type":"w","q":"In 40–50 words: Was Shruti right to rehearse in secret?","mk":"3","min":30,"checks":["A clear opinion","Reason from the play","Considers the other side","Own words"],"model":"Shruti’s passion was genuine, but rehearsing in secret was a mistake. It hurt her parents, especially her mother, and delayed an honest talk. Still, she chose to confess after the review, and the music itself won her father over. Openness from the start might have avoided much pain."}],"sheet":[["E","What is the central conflict?","Tradition vs modernity; family duty vs passion"],["E","Give two traits of Leela.","Firm, fair, peacemaker"],["M","How is Nabin like Shruti?","Both defied family expectations to follow music"],["M","What does the band’s membership suggest?","Music unites people of different backgrounds"],["H","Write a 120-word character sketch of Nabin.","Answers vary"]]},{"id":"u6poem","short":"The poems","title":"Poems: ‘A Friend Found in Music’ and ‘Music’","obj":"Explain the metaphors, structure and message of ‘A Friend Found in Music’, and compare it with de la Mare’s ‘Music’.","book":"Unit 6 · poems","theory":"<h3>‘A Friend Found in Music’ by Bryanna T. Perkins</h3>\n<p>The poet describes music as an <b>ocean</b>, a <b>rhythm</b>, a <b>therapy</b> and a <b>friend</b> she needs. Music comforts her, especially in sad times.</p>\n<div class=\"scroll\"><table class=\"stack\"><thead><tr><th>Feature</th><th>In the poem</th></tr></thead><tbody>\n<tr><td>Metaphor</td><td>Music is an ocean, a therapy, a friend</td></tr>\n<tr><td>Personification</td><td>Music acts like a friend who listens and comforts</td></tr>\n<tr><td>Rhyme</td><td>In each stanza, the second and fourth lines rhyme</td></tr>\n<tr><td>Mood</td><td>Thoughtful, reflective</td></tr></tbody></table></div>\n<p><b>Message:</b> music is a constant companion and a source of healing.</p>\n<h3>‘Music’ by Walter de la Mare (read and enjoy)</h3>\n<p>The poet (1873–1956) describes how music transports the listener away from the ordinary world into a place of beauty and wonder.</p>\n<div class=\"key\"><b>Link to the play:</b> for Shruti, as for the poet, music is both personal comfort and a way of connecting with others.</div>","ex":{"t":"Worked example: metaphor","b":"Q: Why might the poet call music a therapy? A: <b>Therapy heals. By calling music a therapy, the poet suggests that it soothes her pain and restores her emotionally, especially when she is sad.</b>"},"qs":[{"type":"m","q":"Which lines rhyme in each stanza of ‘A Friend Found in Music’?","opts":["Lines 1 and 3","Lines 1 and 2","Lines 2 and 4","No lines rhyme"],"ans":2,"hint":"ABCB pattern.","sol":"The second and fourth lines.","mk":"1"},{"type":"m","q":"Calling music “a friend” is an example of:","opts":["Alliteration","Simile","Onomatopoeia","Metaphor and personification"],"ans":3,"hint":"Direct comparison; human role.","sol":"Music is directly called a friend (metaphor) and given a human role (personification).","mk":"1"},{"type":"m","q":"The central message of the poem is that:","opts":["Friends are better than music","Music comforts and supports the poet, especially in sad times","Only professionals should play music","Music is too loud"],"ans":1,"hint":"Therapy, friend.","sol":"Music is a source of comfort and healing.","mk":"1"}],"sheet":[["E","Who wrote ‘A Friend Found in Music’?","Bryanna T. Perkins"],["E","Name two things music is compared to.","Ocean, rhythm, therapy, friend (any two)"],["M","What is the mood of the poem?","Thoughtful, reflective"],["M","Who wrote the read-and-enjoy poem ‘Music’?","Walter de la Mare"],["H","Write four lines comparing music to something in nature.","Answers vary"]]},{"id":"u6lang","short":"Grammar & vocabulary","title":"Exclamatory and declarative sentences; reported speech; music words","obj":"Convert exclamatory sentences to declarative ones; report dialogue; use music vocabulary.","book":"Unit 6 · grammar and vocabulary","theory":"<h3>Exclamatory → declarative</h3>\n<div class=\"scroll\"><table class=\"stack\"><thead><tr><th>Exclamatory</th><th>Declarative</th></tr></thead><tbody>\n<tr><td>What a talented girl she is!</td><td>She is a very talented girl.</td></tr>\n<tr><td>How sweetly the flute sounds!</td><td>The flute sounds very sweet.</td></tr>\n<tr><td>Bravo! You played well.</td><td>I applaud you for playing well.</td></tr></tbody></table></div>\n<h3>Reporting exclamations</h3>\n<p>Use <i>exclaimed with joy / in surprise / in anger</i> + that + statement. “What a review!” she said. → She exclaimed with joy that it was a wonderful review.</p>\n<h3>Music vocabulary</h3>\n<div class=\"scroll\"><table class=\"stack\"><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody>\n<tr><td>rhythm</td><td>a regular pattern of beats</td></tr>\n<tr><td>tempo</td><td>the speed of a piece of music</td></tr>\n<tr><td>pitch</td><td>how high or low a sound is</td></tr>\n<tr><td>scale</td><td>a series of notes in order of pitch</td></tr>\n<tr><td>bass</td><td>the lowest range of notes</td></tr>\n<tr><td>baritone</td><td>a male voice between tenor and bass</td></tr>\n<tr><td>cacophony</td><td>a harsh, unpleasant mix of sounds</td></tr></tbody></table></div>","ex":{"t":"Worked example","b":"“How beautifully you play!” said Nabin. → Declarative: “You play very beautifully.” Reported: “Nabin exclaimed with admiration that she played very beautifully.”"},"qs":[{"type":"m","q":"Change to declarative: “What a noisy rehearsal it was!”","opts":["What noisy was the rehearsal.","Was it a noisy rehearsal?","It was a very noisy rehearsal.","The rehearsal, what noise!"],"ans":2,"hint":"very + full stop.","sol":"It was a very noisy rehearsal.","mk":"1"},{"type":"sort","q":"Match the word to its meaning.","cats":["tempo","pitch","cacophony","rhythm"],"items":[["the speed of music",0],["how high or low a note is",1],["a harsh mix of sounds",2],["a regular pattern of beats",3]],"hint":"Vocabulary table.","sol":"tempo = speed; pitch = high/low; cacophony = harsh noise; rhythm = beat pattern.","mk":"2"},{"type":"m","q":"Report: “Hurrah! We are in the concert!” said Peter.","opts":["Peter exclaimed with joy that they were in the concert.","Peter asked if they were in the concert.","Peter said hurrah that we are in the concert.","Peter exclaimed that we were in the concert!"],"ans":0,"hint":"exclaimed with joy that…","sol":"Interjection → exclaimed with joy; we → they; are → were.","mk":"1"}],"sheet":[["E","Which punctuation ends an exclamatory sentence?","An exclamation mark"],["E","What does “tempo” mean?","The speed of a piece of music"],["M","Change to declarative: “How hard she practises!”","She practises very hard"],["M","Report: “Alas! The concert is cancelled,” said Iqbal.","Iqbal exclaimed with sorrow that the concert was cancelled"],["H","Write three exclamatory sentences about a performance and convert each to declarative.","Answers vary"]]},{"id":"u6write","short":"Script & invitation","title":"Writing: continuing a play script; World Music Day invitation","obj":"Continue a play script with correct format, and write an invitation for a World Music Day event.","book":"Unit 6 · writing tasks","theory":"<h3>Play script format</h3>\n<div class=\"fmt\"><div><b>Scene:</b> setting and time in italics or brackets</div><div>CHARACTER NAME <i>(stage direction)</i>: Speech without quotation marks.</div><div>CHARACTER NAME: Reply.</div><div><i>(Exit / lights fade)</i></div></div>\n<div class=\"key\">Keep each character’s voice consistent with the play: Nabin formal and firm, Shruti eager and respectful, Leela practical.</div>\n<h3>Invitation</h3>\n<p>World Music Day is celebrated on <b>21 June</b>. A formal invitation uses the third person (“The Principal and students of… request the pleasure of your company…”); an informal one is a friendly note. Include event, date, day, time, venue and RSVP if needed.</p>","ex":{"t":"Model script continuation (invented lines)","b":"<div class=\"fmt\"><div><i>(The music room, evening. The band is packing up. NABIN enters, holding a rolled poster.)</i></div><div>NABIN: The concert poster has arrived. Your names are printed in the wrong order.</div><div>SHRUTI <i>(worried)</i>: Is it a problem, Baba?</div><div>NABIN <i>(smiling for the first time)</i>: Only that mine is missing. Do you have room for one more violin?</div><div>IQBAL <i>(delighted)</i>: A guru in our band!</div><div><i>(They laugh as the lights fade.)</i></div></div>"},"qs":[{"type":"m","q":"In a play script, stage directions are written:","opts":["At the end of the script","In brackets or italics","In capital letters only","In quotation marks"],"ans":1,"hint":"Format.","sol":"Brackets or italics.","mk":"1"},{"type":"m","q":"World Music Day is celebrated on:","opts":["14 November","2 October","5 September","21 June"],"ans":3,"hint":"Midsummer.","sol":"21 June.","mk":"1"},{"type":"w","q":"Write a formal invitation (50–70 words) for your school’s World Music Day concert.","mk":"3","min":35,"checks":["Third person, formal phrase","Event, date, day, time, venue","Chief attraction","RSVP or contact"],"model":"The Principal, staff and students of Harmony Public School request the pleasure of your company at the World Music Day Concert on Saturday 21 June 20XX at 6 p.m. in the school auditorium. The programme includes Hindustani classical, folk and fusion performances by our students, with guest violinist Shri Anil Joshi. RSVP: Music Department, music@harmonyschool.edu.in."}],"sheet":[["E","How are character names usually written in a script?","In capital letters"],["E","When is World Music Day?","21 June"],["M","Write one stage direction showing anger.","e.g. (slamming the door)"],["M","What is the difference between a formal and an informal invitation?","Formal uses the third person and set phrases; informal is a friendly personal note"],["H","Write a ten-line script continuing Act III after Nabin offers the music room.","Answers vary"]]}],"ccp":"<p class=\"lbl\" style=\"margin:0 0 8px\">Unseen passage (original, about 220 words).</p>\n<p><b>1</b> When a sitar player and a Western classical violinist first decided to perform together, many purists were horrified. Indian ragas follow strict rules about which notes may be used and when; Western classical music depends on harmony, with many notes sounding at once. How could two such different systems share a stage?</p>\n<p><b>2</b> The answer, the musicians found, was listening. Each learned the other’s language slowly. The violinist practised the slides and ornaments of Indian music; the sitar player learned to leave space for harmony. Collaborations like theirs have since inspired many fusion musicians around the world.</p>\n<p><b>3</b> Critics still argue about fusion. Some say it waters down both traditions. Others reply that traditions have always grown by borrowing: the violin itself came to South India from Europe more than two hundred years ago and is now central to Carnatic concerts.</p>\n<p><b>4</b> Perhaps the real test is simple. Does the new music respect where it came from, and does it move the people who hear it?</p>","cc":[{"type":"m","q":"Why were purists “horrified”?","opts":["They thought Indian and Western music were too different to combine","The musicians were unknown","The concert was too long","Tickets were expensive"],"ans":0,"sol":"Paragraph 1."},{"type":"m","q":"According to paragraph 2, what made the collaboration work?","opts":["A famous producer","Expensive instruments","Listening and learning each other’s musical language","Playing louder"],"ans":2,"sol":"Paragraph 2."},{"type":"m","q":"Which character in ‘Twin Melodies’ shares the purists’ worry?","opts":["Peter","Iqbal","Shruti","Nabin, at first"],"ans":3,"sol":"Nabin fears fusion will drown Shruti’s individual style."},{"type":"m","q":"What example is given to show traditions grow by borrowing?","opts":["The tabla in jazz","The violin, which came to South India from Europe and is now central to Carnatic music","The flute in films","The sitar in rock"],"ans":1,"sol":"Paragraph 3."},{"type":"m","q":"The writer’s final position is best described as:","opts":["Uninterested in music","Only in favour of Western music","Balanced, suggesting fusion should respect its roots and move listeners","Strongly against fusion"],"ans":2,"sol":"The last paragraph proposes a fair test."},{"type":"m","q":"Change to declarative: “How beautifully they played together!”","opts":["They played together very beautifully.","They played! Beautifully!","Did they play together beautifully?","How they played together."],"ans":0,"sol":"Intensifier very + full stop."}],"quotes":[["If music be the food of love, play on.","William Shakespeare, Twelfth Night","Opening line for an invitation to a music evening."],["Music is the universal language of mankind.","Henry Wadsworth Longfellow, Outre-Mer (1835)","Use in answers on fusion music and bringing cultures together."],["All the world’s a stage, and all the men and women merely players.","William Shakespeare, As You Like It","Open any answer on drama, roles or life’s stages."]]};
+const LINKS={"hub":"index.html","hubName":"CBSE Class 9 English · all pages","units":[["Reading Skills","ENGC9-RS.html"],["Writing Skills","ENGC9-WS.html"],["Grammar","ENGC9-GR.html"],["Literature Skills","ENGC9-LS.html"],["Unit 1 · How I Taught My Grandmother to Read","ENGC9-U1.html"],["Unit 2 · The Pot Maker","ENGC9-U2.html"],["Unit 3 · Winds of Change","ENGC9-U3.html"],["Unit 4 · Vitamin-M","ENGC9-U4.html"],["Unit 5 · The World of Limitless Possibilities","ENGC9-U5.html"],["Unit 6 · Twin Melodies","ENGC9-U6.html"],["Unit 7 · Carrier of Words","ENGC9-U7.html"],["Unit 8 · Follow That Dream","ENGC9-U8.html"]]};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const words=s=>(s.trim().match(/\S+/g)||[]).length;
+const U=UNIT,CLS=U.cls||'9',CL=({'11':'XI','12':'XII'})[CLS]||CLS,KEY='cbse'+CLS+'-'+U.n;
+document.getElementById('uTitle').innerHTML=U.title;
+document.getElementById('uSub').innerHTML=U.sub;
+document.getElementById('uFoot').innerHTML=U.foot;
+document.getElementById('mxIntro').textContent=U.mx.intro;
+document.getElementById('mxVarLbl').textContent=U.mx.varLabel;
+
+/* ---------- links between pages ---------- */
+const crumbs=document.getElementById('crumbs'),pager=document.getElementById('pager');
+const IDX=U.idx,CRUMB=U.crumb;
+if(LINKS.hub){crumbs.innerHTML=`<a href="${LINKS.hub}">${LINKS.hubName}</a> <span aria-hidden="true">/</span> ${CRUMB}`;
+  const prev=LINKS.units[IDX-2],next=LINKS.units[IDX];
+  pager.innerHTML=(prev?`<a href="${prev[1]}">← ${prev[0]}</a>`:'<span></span>')+`<a href="${LINKS.hub}">All Class ${CL} pages</a>`+(next?`<a href="${next[1]}">${next[0]} →</a>`:'<span></span>')}
+else{crumbs.textContent='CBSE Class '+CL+' English · '+CRUMB;pager.style.display='none'}
+
+/* ---------- quotes ---------- */
+const QU=U.quotes||[];let qi=0;const qbox=document.getElementById('qbox');
+const showQ=()=>{if(!QU.length){qbox.style.display='none';return}const q=QU[qi];qbox.innerHTML=`<q>${q[0]}</q><div class="by">${q[1]}</div>${QU.length>1?'<button id="qnext">Another quote</button>':''}`};
+qbox.onclick=e=>{if(e.target.id==='qnext'){qi=(qi+1)%QU.length;showQ()}};showQ();
+const half=s=>{const w=s.split(' ');const k=Math.ceil(w.length/2);return w.slice(0,k).join(' ')+' <span class="hide">'+w.slice(k).join(' ')+'</span>'};
+document.getElementById('qwall').innerHTML=QU.map((q,i)=>`<div class="qcard show" data-qc="${i}" role="button" tabindex="0" aria-label="Quote card: tap to hide or show the second half"><q>${half(q[0])}</q><div class="by">${q[1]}</div><div class="use"><b>Use it:</b> ${q[2]}</div></div>`).join('');
+document.getElementById('qwall').addEventListener('click',e=>{const c=e.target.closest('.qcard');if(c)c.classList.toggle('show')});
+document.getElementById('qwall').addEventListener('keydown',e=>{const c=e.target.closest('.qcard');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();c.classList.toggle('show')}});
+
+/* ---------- mixer ---------- */
+let mxS=0,mxA=0;
+const mxSEl=document.getElementById('mxS'),mxAEl=document.getElementById('mxA'),mxB=document.getElementById('mxBoard');
+const renderMx=anim=>{const s=U.mx.scen[mxS],a=s.vars[mxA];
+  mxSEl.innerHTML=U.mx.scen.map((m,i)=>`<button data-s="${i}" class="${i===mxS?'on':''}">${m.name}</button>`).join('');
+  mxAEl.innerHTML=s.vars.map((x,i)=>`<button data-a="${i}" class="${i===mxA?'on':''}">${x.l}</button>`).join('');
+  mxB.innerHTML=s.tiles.concat(a.t||[]).map(t=>`<div class="tile"><div class="k">${t[0]}</div><div class="v">${t[1]}</div></div>`).join('')+
+  `<div class="msg"><div><div class="lbl">${U.mx.msgLabel||'Sentence'}</div><div class="text${anim?' fade':''}" id="mxText">${a.m}</div></div><div class="note"><b>${U.mx.noteLabel||'What changed'}:</b> ${a.n}</div></div>`;
+  if(anim)requestAnimationFrame(()=>requestAnimationFrame(()=>{const t=document.getElementById('mxText');if(t)t.classList.remove('fade')}))};
+mxSEl.onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;mxS=+b.dataset.s;mxA=0;renderMx(true)};
+mxAEl.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;mxA=+b.dataset.a;renderMx(true)};
+renderMx(false);
+
+/* ---------- render ---------- */
+const LO=U.lo,CC=U.cc;
+const prog=store.get(KEY+'-prog',{});
+const QS={};
+const qHTML=(q,id,n)=>{let body='';
+  if(q.type==='m')body=`<div class="opts">${q.opts.map((o,i)=>`<button data-o="${i}">${String.fromCharCode(97+i)}) ${o}</button>`).join('')}</div>`;
+  else if(q.type==='pick')body=`<div class="sents">${q.sents.map((s,i)=>`<button class="sent" data-p="${i}" aria-pressed="false">${s}</button>`).join('')}</div><div class="acts"><button class="pri" data-act="check">Check</button></div>`;
+  else if(q.type==='sort')body=`<div style="margin-top:8px">${q.items.map((it,i)=>`<div class="sortrow"><span>${it[0]}</span><select data-i="${i}" aria-label="Category for item ${i+1}"><option value="">Choose…</option>${q.cats.map((c,j)=>`<option value="${j}">${c}</option>`).join('')}</select></div>`).join('')}</div><div class="acts"><button class="pri" data-act="check">Check</button></div>`;
+  else if(q.type==='w')body=`<textarea data-w aria-label="Your answer" style="margin-top:10px"></textarea><div class="wc" data-wc>0 words</div><div style="margin-top:8px">${q.checks.map((c,i)=>`<label style="display:flex;gap:8px;align-items:flex-start;font-size:15px;margin:6px 0"><input type="checkbox" data-c="${i}" style="width:20px;min-height:20px;margin-top:3px">${c}</label>`).join('')}</div><div class="acts"><button class="pri" data-act="done">Mark as done</button></div>`;
+  return `<div class="q" data-q="${id}"><div><span class="n">${n}.</span> ${q.q}${q.mk?` <span class="marks">(${q.mk})</span>`:''}</div>${body}<div class="acts">${q.hint?'<button data-act="hint">Hint</button>':''}<button data-act="sol">${q.type==='w'?'Show model answer':'Show solution'}</button></div><div class="fb" aria-live="polite"></div><div class="extra"></div></div>`};
+document.getElementById('los').innerHTML=LO.map((lo,li)=>{
+  const qs=lo.qs.map((q,qi)=>{const id=lo.id+qi;QS[id]=q;return qHTML(q,id,qi+1)}).join('');
+  return `<section class="lo band" id="${lo.id}"><div class="wrap">
+  <div class="lohead"><div><div class="obj">Objective ${li+1} · ${lo.obj}</div><h2>${lo.title}</h2></div><div class="book">${lo.book}</div></div>
+  <div class="cols"><div>${lo.theory}<div class="ex"><div class="t">${lo.ex.t}</div><div>${lo.ex.b}</div></div></div>
+  <div>${lo.right||''}<h3 ${lo.right?'':'style="margin-top:0"'}>Try it</h3>${qs}</div></div>
+  <div class="sheet" id="sheet-${lo.id}"><div class="lohead"><h3 style="margin:0">Practice sheet · ${lo.short}</h3><button data-sheet="${lo.id}">Show answers</button></div>
+  <p class="lbl">E easy, M medium, H hard. Write your answers in your notebook first.</p>
+  <ol>${lo.sheet.map(s=>`<li><span class="lvl">${s[0]}</span>${s[1]}<span class="ans">Answer: ${s[2]}</span></li>`).join('')}</ol></div>
+  </div></section>`}).join('');
+document.getElementById('ccPassage').innerHTML=U.ccp;
+if(U.ccObj)document.getElementById('ccObj').textContent=U.ccObj;
+if(U.ccHead)document.getElementById('ccHead').textContent=U.ccHead;
+if(U.ccNote)document.getElementById('ccNote').textContent=U.ccNote;
+document.getElementById('ccQs').innerHTML=CC.map((q,i)=>{QS['cc'+i]=q;return qHTML(q,'cc'+i,i+1)}).join('');
+
+/* ---------- nav + progress ---------- */
+const nav=document.getElementById('nav');
+const renderNav=()=>{nav.innerHTML=LO.map(lo=>{const done=lo.qs.filter((q,i)=>prog[lo.id+i]).length;const c=done===lo.qs.length?'full':done?'half':'';return `<a href="#${lo.id}"><span class="dot ${c}" aria-hidden="true"></span>${lo.short} <span class="lbl">${done}/${lo.qs.length}</span></a>`}).join('')+`<a href="#check">${U.ccNav||'Chapter check'}</a>`+(QU.length?'<a href="#quotes">Quotes</a>':'');
+  document.getElementById('ccScore').textContent=CC.filter((q,i)=>prog['cc'+i]).length+'/'+CC.length};
+renderNav();
+const mark=(id,ok)=>{if(ok&&!prog[id]){prog[id]=1;store.set(KEY+'-prog',prog);renderNav()}};
+const setFb=(fb,ok,msg)=>{fb.className='fb '+(ok?'ok':'no');fb.textContent=msg};
+
+document.addEventListener('click',e=>{
+  const sb=e.target.closest('[data-sheet]');if(sb){const s=document.getElementById('sheet-'+sb.dataset.sheet);s.classList.toggle('show');sb.textContent=s.classList.contains('show')?'Hide answers':'Show answers';return}
+  const box=e.target.closest('.q');if(!box)return;const id=box.dataset.q,q=QS[id],fb=box.querySelector('.fb'),ex=box.querySelector('.extra');
+  const ob=e.target.closest('[data-o]');
+  if(ob){const i=+ob.dataset.o,ok=i===q.ans;box.querySelectorAll('[data-o]').forEach(b=>b.classList.remove('right','wrong'));ob.classList.add(ok?'right':'wrong');setFb(fb,ok,ok?'Correct.':'Not quite. Try again or use the hint.');mark(id,ok);if(ok&&q.sol)ex.innerHTML=`<div class="sol">${q.sol}</div>`;return}
+  const pb=e.target.closest('[data-p]');
+  if(pb){pb.classList.remove('right','wrong');pb.classList.toggle('sel');pb.setAttribute('aria-pressed',pb.classList.contains('sel'));return}
+  const act=e.target.closest('[data-act]');if(!act)return;const a=act.dataset.act;
+  if(a==='hint')ex.innerHTML=`<div class="sol"><b>Hint:</b> ${q.hint}</div>`;
+  if(a==='sol'){ex.innerHTML=`<div class="sol"><b>${q.type==='w'?'Model answer':'Solution'}:</b> ${q.type==='w'?q.model:q.sol}</div>`;
+    if(q.type==='m')box.querySelector(`[data-o="${q.ans}"]`).classList.add('right');
+    if(q.type==='pick')box.querySelectorAll('[data-p]').forEach(b=>{b.classList.remove('sel','wrong','right');if(q.ans.includes(+b.dataset.p))b.classList.add('right')});
+    if(q.type==='sort')box.querySelectorAll('select').forEach(s=>{s.value=q.items[+s.dataset.i][1];s.className='good'})}
+  if(a==='check'){
+    if(q.type==='pick'){const sel=[...box.querySelectorAll('[data-p]')].filter(b=>b.classList.contains('sel')).map(b=>+b.dataset.p);
+      if(!sel.length){setFb(fb,false,'Tap a sentence to highlight it first.');return}
+      box.querySelectorAll('[data-p]').forEach(b=>{const i=+b.dataset.p;if(b.classList.contains('sel')){b.classList.remove('sel');b.classList.add(q.ans.includes(i)?'right':'wrong')}});
+      const ok=sel.length===q.ans.length&&sel.every(i=>q.ans.includes(i));
+      setFb(fb,ok,ok?'Correct.':(q.ans.length>1?`Not yet. There are ${q.ans.length} sentences to find. Tap again to retry.`:'Not yet. Tap a different sentence to retry.'));mark(id,ok);if(ok)ex.innerHTML=`<div class="sol">${q.sol}</div>`}
+    if(q.type==='sort'){const ss=[...box.querySelectorAll('select')];if(ss.some(s=>s.value==='')){setFb(fb,false,'Choose a category for every item.');return}
+      let right=0;ss.forEach(s=>{const good=+s.value===q.items[+s.dataset.i][1];s.className=good?'good':'bad';if(good)right++});
+      const ok=right===ss.length;setFb(fb,ok,ok?'All correct.':`${right} of ${ss.length} correct. Red boxes need another look.`);mark(id,ok);if(ok)ex.innerHTML=`<div class="sol">${q.sol}</div>`}}
+  if(a==='done'){const t=box.querySelector('[data-w]').value,cs=[...box.querySelectorAll('[data-c]')];
+    if(words(t)<(q.min||20)){setFb(fb,false,`Write at least ${q.min||20} words first.`);return}
+    if(cs.some(c=>!c.checked)){setFb(fb,false,'Tick every checklist item you have met. Revise until you can tick them all.');return}
+    setFb(fb,true,'Done. Compare with the model answer.');mark(id,true);ex.innerHTML=`<div class="sol"><b>Model answer:</b> ${q.model}</div>`}
+});
+document.addEventListener('input',e=>{if(e.target.matches('[data-w]')){const box=e.target.closest('.q');box.querySelector('[data-wc]').textContent=words(e.target.value)+' words';store.set(KEY+'-w-'+box.dataset.q,e.target.value)}});
+document.querySelectorAll('[data-w]').forEach(t=>{const id=t.closest('.q').dataset.q;t.value=store.get(KEY+'-w-'+id,'');t.closest('.q').querySelector('[data-wc]').textContent=words(t.value)+' words'});
+
+/* ---------- footer actions ---------- */
+document.getElementById('copyAll').onclick=async()=>{const strip=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent};
+  const txt=`CBSE Class ${CL} English · ${CRUMB} · practice sheets\n\n`+LO.map((lo,i)=>`Objective ${i+1}: ${strip(lo.title)}\n`+lo.sheet.map((s,j)=>`${j+1}. [${s[0]}] ${strip(s[1])}`).join('\n')+'\nAnswers: '+lo.sheet.map((s,j)=>`${j+1}) ${strip(s[2])}`).join('; ')).join('\n\n');
+  const msg=document.getElementById('copyMsg');try{await navigator.clipboard.writeText(txt);msg.textContent='Copied. Paste into any document to print.'}catch(err){msg.textContent='Copy was blocked by the browser. Select the sheets on the page and copy them instead.'}};
+document.getElementById('resetProg').onclick=()=>{for(const k in prog)delete prog[k];store.set(KEY+'-prog',prog);renderNav();
+  document.querySelectorAll('.q .fb').forEach(f=>f.textContent='');document.querySelectorAll('.q .extra').forEach(f=>f.innerHTML='');
+  document.querySelectorAll('.opts button,.q .sent').forEach(b=>b.classList.remove('right','wrong','sel'));
+  document.querySelectorAll('.q select').forEach(s=>{s.value='';s.className=''});document.querySelectorAll('.q input[type=checkbox]').forEach(c=>c.checked=false)};
+}
+</script>
+</body>
+</html>
