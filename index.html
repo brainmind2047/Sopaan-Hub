@@ -470,14 +470,15 @@ const IC={
  mind:'<path d="M8 21V3M16 21V3M8 7h8M8 12h8M8 17h8"/><path d="M19 3l.8 1.6 1.7.3-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.3z"/>'};
 const DRAWERS=[
  ['math','Mathematics','SAT, CBSE, US Common Core, IB, MYP, AP Calculus, IGCSE, A Level and more','#A87A22'],
- ['phy','Physics','AP Physics 1, 2 and C, and Physics Mastery for JEE & NEET (Class 11–12)','#17707C'],
- ['chem','Chemistry','AP, IB Diploma, IGCSE and Ontario Grade 11–12','#8C3A68'],
+ ['phy','Physics','Class 11–12 Boards + JEE Main, Physics Mastery for JEE & NEET, and AP Physics 1, 2 and C','#17707C'],
+ ['chem','Chemistry','Class 11–12 Boards + JEE Main, AP, IB Diploma, IGCSE and Ontario Grade 11–12','#8C3A68'],
  ['sci','Science','School science, board by board','#3F7A3A'],
- ['eng','English','Self-paced: US Common Core Grades 6–12 and AP English Language','#3A5BA0'],
+ ['eng','English','Self-paced: CBSE Classes 6, 9, 11 and 12, US Common Core Grades 6–12 and AP English Language','#3A5BA0'],
  ['mind','Mind Lab','Reasoning & Aptitude for SSC, Banking, Railways, Teaching and CAT · self-paced','#6B3FA0']];
 const BOARDS=[
  ['sat','SAT','Digital SAT learning plan and full-length tests','#B5532E'],
  ['cbse','CBSE','Classes 6 to 12, from Foundation to Board level','#1F3B6B'],
+ ['jee','JEE Main & Boards','Class 11–12 Maths with 20 years of JEE Main questions, and full PCM packs','#16264A'],
  ['uscc','US Common Core','Grade 8, Algebra 1, Geometry and Algebra 2','#2D6496'],
  ['ib','IB Diploma','Maths AA and AI, at SL and HL','#2E6B47'],
  ['myp','IB MYP','MYP Mathematics 1, 2 and 3','#4B3A7A'],
@@ -498,6 +499,7 @@ function bLabel(p){ const n=(p.name||'')+' '+(p.board||'');
   return {sat:'SAT',cbse:'CBSE',uscc:'US school',ib:'IB Diploma',myp:'IB MYP',ap:'AP',igcse:'IGCSE',alevel:'A Level',more:'More'}[boardOf(p)]||'More'; }
 const BORDER=['CBSE','JEE & NEET','IB MYP','IB Diploma','IGCSE','A Level','AP','US school','Ontario','SAT','More'];
 function boardOf(p){ const id=p.id||'', b=p.board||'', n=(p.name||'')+' '+b;
+  if(/^JEE-/.test(id)) return 'jee';
   if(p.group==='SAT'||/^SAT/.test(id)) return 'sat';
   if(p.group==='CBSE'||/^CBSE|^CALC-CBSE/.test(id)) return 'cbse';
   if(p.group==='MYP'||/^MYP/.test(id)) return 'myp';
@@ -509,15 +511,17 @@ function boardOf(p){ const id=p.id||'', b=p.board||'', n=(p.name||'')+' '+b;
   return 'more'; }
 function subOf(p,k){ const n=p.name;
   if(k==='mind') return 'Reasoning & Aptitude';
+  if(k==='jee') return (p.incl||[]).length?'Physics + Chemistry + Maths packs':/Class 12/.test(n)?'Class 12':'Class 11';
   if(k==='phy'||k==='chem'||k==='sci'||k==='eng') return bLabel(p);
   if(k==='cbse'){ const c=cbseClass(p); return c<90?'Classes 6 to 8':c<100?'Class 9':c<110?'Class 10':'Classes 11 and 12'; }
   if(k==='sat') return /Plan/i.test(n)?'Learning plan':'Full-length tests';
   if(k==='ib') return /\bAA\b/.test(n)?'Analysis & Approaches':'Applications & Interpretation';
   return ''; }
-const SUBORDER=['Learning plan','Full-length tests','Classes 6 to 8','Class 9','Class 10','Classes 11 and 12','Analysis & Approaches','Applications & Interpretation',''];
+const SUBORDER=['Physics + Chemistry + Maths packs','Class 11','Class 12','Learning plan','Full-length tests','Classes 6 to 8','Class 9','Class 10','Classes 11 and 12','Analysis & Approaches','Applications & Interpretation',''];
 const ico=(k,c)=>`<span class="dic" style="--ac:${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg></span>`;
-function progsIn(k){ const l=(catalog||[]).filter(p=>subjOf(p)===k); l.sort((x,y)=>cbseClass(x)-cbseClass(y)); return l; }
-const sheetsOf=l=>l.reduce((t,p)=>t+(+p.count||0),0);
+function inDrawer(p,k){ const inc=(p.incl||[]).map(id=>(catalog||[]).find(x=>x.id===id)).filter(Boolean); return inc.length? inc.some(x=>subjOf(x)===k) : subjOf(p)===k; }
+function progsIn(k){ const l=(catalog||[]).filter(p=>inDrawer(p,k)); l.sort((x,y)=>(cbseClass(x)+((x.incl||[]).length?1000:0))-(cbseClass(y)+((y.incl||[]).length?1000:0))); return l; }
+const sheetsOf=l=>l.reduce((t,p)=>t+((p.incl||[]).length?0:(+p.count||0)),0);
 function tiles(){ return DRAWERS.map(([k,label,sub,c])=>{ const l=progsIn(k);
   if(!l.length) return `<div class="dtile dsoon dt-${k}" style="--ac:${c}">${ico(k,c)}<span class="dtt">${label}</span><span class="dts">${sub}</span><span class="dtm"><span class="pill p-gold">Coming soon</span></span></div>`;
   const sh=sheetsOf(l);
