@@ -2953,7 +2953,7 @@ function bandOf(p){ if(p===null||p===undefined) return ['n','Not tested yet']; i
 renderReport=function(){
   var rows=LOS.map(function(lo){ return {lo:lo, t:lo.test?loTestStats(lo.test):null, p:loPracticeStats(lo.id)}; });
   var tc=0,tq=0; rows.forEach(function(r){ if(r.t&&r.t.done){ tc+=r.t.c; tq+=r.t.n; } });
-  var h='<div class="theory"><section class="note" style="--nc:#244355"><h2>📊 Learning-objective report</h2><p class="lt">Each LO has a practice sheet (Learning mode) and a '+TEST_MINUTES+'-minute LO test (always Quiz mode). Mastery bands use the LO test score: <b>80%+</b> Mastered · <b>60–79%</b> Proficient · <b>40–59%</b> Developing · <b>below 40%</b> Beginning.</p>';
+  var h='<div class="theory"><section class="note" style="--nc:#244355"><h2>📊 Learning-objective report</h2><p class="lt">Each LO has a practice sheet (Learning mode) and a timed test with real exam timing (always Quiz mode). Mastery bands use the LO test score: <b>80%+</b> Mastered · <b>60–79%</b> Proficient · <b>40–59%</b> Developing · <b>below 40%</b> Beginning.</p>';
   h+='<div class="rep-top"><div class="rep-pie">'+pieSVG(rows.map(function(r){ return {v:r.t&&r.t.done?r.t.c:0,col:r.lo.col,label:r.lo.code}; }),200,0.55,tq?tc+'/'+tq:'—',tq?'test marks':'no tests yet')+'</div>';
   h+='<div class="rep-legend"><div class="rep-cap">Marks earned in submitted LO tests</div>'+rows.map(function(r){ return '<div class="rep-li"><span class="sw" style="background:'+r.lo.col+'"></span><b>'+esc(r.lo.code)+'</b>&nbsp;'+esc(r.lo.short)+'<span class="rep-n">'+(r.t&&r.t.done?r.t.c+' / '+r.t.n:'—')+'</span></div>'; }).join('')+'</div></div></section>';
   h+='<div class="lor-grid">'+rows.map(function(r){ var t=r.t||{n:0,c:0,w:0,u:0}, p=r.p, b=bandOf(t.done?t.pct:null);
@@ -3013,6 +3013,26 @@ function bkpBadge(){ var w=document.getElementById('whoBar'); if(!w||w.hidden) r
 /* when the main page hosts this chapter in its reader, links go through the host */
 function sopaanNav(u){ if(/^https?:/.test(u)){ try{ window.open(u,'_blank','noopener'); }catch(e){ window.location.href=u; } return; } try{ if(window.parent!==window&&typeof window.parent.sopaanOpen==='function'){ window.parent.sopaanOpen(u); return; } }catch(e){} window.location.href=u; }
 document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('.gnav a'); if(!a) return; e.preventDefault(); sopaanNav(a.getAttribute('href')); },true);
+
+(function(){ if(typeof renderReport!=='function') return;
+var KIND="act", ACTT=[[0,1],[.1,8],[.2,12],[.3,15],[.4,18],[.5,20.5],[.6,23],[.7,26],[.8,29],[.9,32.5],[1,36]], PST=[[0,160],[.2,300],[.4,420],[.5,480],[.6,540],[.7,600],[.8,660],[.9,710],[1,760]];
+function interp(T,x){ for(var i=1;i<T.length;i++){ if(x<=T[i][0]){ var a=T[i-1],b=T[i]; return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]); } } return T[T.length-1][1]; }
+function st(id){ try{ var s=loTestStats(id); return s&&s.done?s:null; }catch(e){ return null; } }
+function card(){ var L=LOS.map(function(lo){ return {lo:lo,s:st(lo.test)}; }), h='';
+ if(KIND==='act'){ var sc={}, names=['English','Math','Reading','Science'];
+  L.forEach(function(r,i){ if(r.s) sc[names[i]]=Math.max(1,Math.min(36,Math.round(interp(ACTT,r.s.c/r.s.n)))); });
+  var core=['English','Math','Reading'].filter(function(k){return sc[k];}), comp=core.length===3?Math.round((sc.English+sc.Math+sc.Reading)/3):null;
+  h='<div class="tiles">'+names.map(function(k){ return '<div><b style="font-size:26px">'+(sc[k]||'—')+'</b><br>'+k+'</div>'; }).join('')+'<div><b style="font-size:26px">'+(comp||'—')+'</b><br>Composite</div>'+(sc.Math&&sc.Science?'<div><b style="font-size:26px">'+Math.round((sc.Math+sc.Science)/2)+'</b><br>STEM</div>':'')+'</div>';
+  h+='<p class="lt">Scale 1–36. Composite = average of English, Math and Reading (Science is reported separately, and STEM = average of Math and Science).'+(comp?'':' Finish the timed English, Math and Reading sections to see your Composite.')+'</p>';
+ } else { var rw=[L[0].s,L[1].s], m=[L[2].s,L[3].s];
+  function sec(a){ if(!a[0]||!a[1]) return null; var c=a[0].c+a[1].c, n=a[0].n+a[1].n; return Math.round(interp(PST,c/n)/10)*10; }
+  var R=sec(rw), Mx=sec(m);
+  h='<div class="tiles"><div><b style="font-size:26px">'+(R||'—')+'</b><br>Reading and Writing</div><div><b style="font-size:26px">'+(Mx||'—')+'</b><br>Math</div><div><b style="font-size:26px">'+(R&&Mx?R+Mx:'—')+'</b><br>Total</div></div>';
+  h+='<p class="lt">Each section 160–760; total 320–1520. Finish both timed modules of a section to see its score.</p>'; }
+ return '<section class="note" style="--nc:#B5532E"><h2>🎯 Estimated score</h2>'+h+'<p class="lt" style="font-size:13px">This is an <b>estimate</b> from your percentage correct in the timed sections, using a typical score scale. Official scaling varies from test to test.</p></section>'; }
+var _r=renderReport; renderReport=function(){ _r.apply(this,arguments); try{ var w=document.querySelector('#wrap .theory')||document.getElementById('wrap'); if(w){ var d=document.createElement('div'); d.innerHTML=card(); w.insertBefore(d.firstChild,w.firstChild); } }catch(e){} };
+var css=document.createElement('style'); css.textContent='.tiles{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.tiles>div{flex:1 1 110px;background:var(--card,#fff);border:1px solid var(--rule,#E4DCC8);border-radius:12px;padding:12px;text-align:center;font-size:13px}'; document.head.appendChild(css);
+})();
 
 renderLogin();
 })();
