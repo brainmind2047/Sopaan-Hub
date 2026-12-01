@@ -3013,6 +3013,10 @@ function bkpBadge(){ var w=document.getElementById('whoBar'); if(!w||w.hidden) r
 function sopaanNav(u){ if(/^https?:/.test(u)){ try{ window.open(u,'_blank','noopener'); }catch(e){ window.location.href=u; } return; } try{ if(window.parent!==window&&typeof window.parent.sopaanOpen==='function'){ window.parent.sopaanOpen(u); return; } }catch(e){} window.location.href=u; }
 document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('.gnav a'); if(!a) return; e.preventDefault(); sopaanNav(a.getAttribute('href')); },true);
 
+(function(){ var _q=renderQuizResults; renderQuizResults=function(){ var id=activeTab; _q.apply(this,arguments);
+ try{ if(isTestTab(id)){ var ts=tsOf(id); if(ts&&ts.submitted&&!ts.sent&&window.parent&&window.parent!==window){ var sc=0; SLIDES[id].forEach(function(sl,i){ if(isSlideCorrect(id,i)) sc++; });
+  ts.sent=1; saveState(); window.parent.postMessage({sopaan:'score',part:id,name:(secOf(id)||{}).label||id,c:sc,n:SLIDES[id].length},'*'); } } }catch(e){} }; })();
+
 renderLogin();
 })();
 </script>

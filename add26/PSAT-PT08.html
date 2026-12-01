@@ -3014,6 +3014,10 @@ function bkpBadge(){ var w=document.getElementById('whoBar'); if(!w||w.hidden) r
 function sopaanNav(u){ if(/^https?:/.test(u)){ try{ window.open(u,'_blank','noopener'); }catch(e){ window.location.href=u; } return; } try{ if(window.parent!==window&&typeof window.parent.sopaanOpen==='function'){ window.parent.sopaanOpen(u); return; } }catch(e){} window.location.href=u; }
 document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('.gnav a'); if(!a) return; e.preventDefault(); sopaanNav(a.getAttribute('href')); },true);
 
+(function(){ var _q=renderQuizResults; renderQuizResults=function(){ var id=activeTab; _q.apply(this,arguments);
+ try{ if(isTestTab(id)){ var ts=tsOf(id); if(ts&&ts.submitted&&!ts.sent&&window.parent&&window.parent!==window){ var sc=0; SLIDES[id].forEach(function(sl,i){ if(isSlideCorrect(id,i)) sc++; });
+  ts.sent=1; saveState(); window.parent.postMessage({sopaan:'score',part:id,name:(secOf(id)||{}).label||id,c:sc,n:SLIDES[id].length},'*'); } } }catch(e){} }; })();
+
 (function(){ if(typeof renderReport!=='function') return;
 var KIND="psat", ACTT=[[0,1],[.1,8],[.2,12],[.3,15],[.4,18],[.5,20.5],[.6,23],[.7,26],[.8,29],[.9,32.5],[1,36]], PST=[[0,160],[.2,300],[.4,420],[.5,480],[.6,540],[.7,600],[.8,660],[.9,710],[1,760]];
 function interp(T,x){ for(var i=1;i<T.length;i++){ if(x<=T[i][0]){ var a=T[i-1],b=T[i]; return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]); } } return T[T.length-1][1]; }
