@@ -493,14 +493,14 @@ const IC={
  eng:'<path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M18 20h2V7M8 9h6M8 13h6"/>',
  mind:'<path d="M8 21V3M16 21V3M8 7h8M8 12h8M8 17h8"/><path d="M19 3l.8 1.6 1.7.3-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.3z"/>'};
 const DRAWERS=[
- ['math','Mathematics','SAT, CBSE, US Common Core, IB, MYP, AP Calculus, IGCSE, A Level and more','#A87A22'],
+ ['math','Mathematics','SAT, PSAT & ACT, CBSE, JEE, US Common Core, IB, MYP, AP, IGCSE, A Level and more','#A87A22'],
  ['phy','Physics','Class 11–12 Boards + JEE Main, Physics Mastery for JEE & NEET, and AP Physics 1, 2 and C','#17707C'],
  ['chem','Chemistry','Class 11–12 Boards + JEE Main, AP, IB Diploma, IGCSE and Ontario Grade 11–12','#8C3A68'],
  ['sci','Science','School science, board by board','#3F7A3A'],
  ['eng','English','Self-paced: CBSE Classes 6, 9, 11 and 12, US Common Core Grades 6–12 and AP English Language','#3A5BA0'],
  ['mind','Mind Lab','Reasoning & Aptitude for SSC, Banking, Railways, Teaching and CAT · self-paced','#6B3FA0']];
 const BOARDS=[
- ['sat','SAT','Digital SAT learning plan and full-length tests','#B5532E'],
+ ['sat','SAT, PSAT & ACT','Digital SAT, PSAT/NMSQT and ACT: complete courses and full-length practice tests','#B5532E'],
  ['cbse','CBSE','Classes 6 to 12, from Foundation to Board level','#1F3B6B'],
  ['jee','JEE Main & Boards','Class 11–12 Maths with 20 years of JEE Main questions, and full PCM packs','#16264A'],
  ['uscc','US Common Core','Grade 8, Algebra 1, Geometry and Algebra 2','#2D6496'],
@@ -511,6 +511,7 @@ const BOARDS=[
  ['alevel','A Level','Cambridge and Edexcel A Level','#5B6B2E'],
  ['more','College, Ontario & more','College calculus, Ontario, MAT and extra practice','#655D4C']];
 function subjOf(p){ const id=p.id||'', n=(p.name||'')+' '+(p.board||'');
+  if(/^(SAT|ACT|PSAT)/.test(id)||['SAT','ACT','PSAT'].includes(p.group)) return 'math';
   if(/^MIND/.test(id)||p.group==='Mind Lab') return 'mind';
   if(/english/i.test(n)||/^ENG/.test(id)) return 'eng';
   if(/physics/i.test(n)||/^APPHY/.test(id)) return 'phy';
@@ -520,11 +521,11 @@ function subjOf(p){ const id=p.id||'', n=(p.name||'')+' '+(p.board||'');
 function bLabel(p){ const n=(p.name||'')+' '+(p.board||'');
   if(p.group==='Mind Lab'||/^MIND/.test(p.id||'')) return 'Reasoning & Aptitude';
   if(/JEE|NEET|Verma/i.test(n)) return 'JEE & NEET'; if(/Ontario/i.test(n)) return 'Ontario';
-  return {sat:'SAT',cbse:'CBSE',uscc:'US school',ib:'IB Diploma',myp:'IB MYP',ap:'AP',igcse:'IGCSE',alevel:'A Level',more:'More'}[boardOf(p)]||'More'; }
+  return {sat:'SAT, PSAT & ACT',cbse:'CBSE',uscc:'US school',ib:'IB Diploma',myp:'IB MYP',ap:'AP',igcse:'IGCSE',alevel:'A Level',more:'More'}[boardOf(p)]||'More'; }
 const BORDER=['CBSE','JEE & NEET','IB MYP','IB Diploma','IGCSE','A Level','AP','US school','Ontario','SAT','More'];
 function boardOf(p){ const id=p.id||'', b=p.board||'', n=(p.name||'')+' '+b;
   if(/^JEE-/.test(id)) return 'jee';
-  if(p.group==='SAT'||/^SAT/.test(id)) return 'sat';
+  if(p.group==='SAT'||p.group==='ACT'||p.group==='PSAT'||/^(SAT|ACT|PSAT)/.test(id)) return 'sat';
   if(p.group==='CBSE'||/^CBSE|^CALC-CBSE/.test(id)) return 'cbse';
   if(p.group==='MYP'||/^MYP/.test(id)) return 'myp';
   if(/^CALC-IB/.test(id)||/\bIB\b/.test(n)) return 'ib';
@@ -538,10 +539,10 @@ function subOf(p,k){ const n=p.name;
   if(k==='jee') return (p.incl||[]).length?'Physics + Chemistry + Maths packs':/Class 12/.test(n)?'Class 12':'Class 11';
   if(k==='phy'||k==='chem'||k==='sci'||k==='eng') return bLabel(p);
   if(k==='cbse'){ const c=cbseClass(p); return c<90?'Classes 6 to 8':c<100?'Class 9':c<110?'Class 10':'Classes 11 and 12'; }
-  if(k==='sat') return /Plan/i.test(n)?'Learning plan':'Full-length tests';
+  if(k==='sat') return /^ACT/.test(p.id||'')?'ACT':/^PSAT/.test(p.id||'')?'PSAT/NMSQT':/Plan/i.test(n)?'SAT · Learning plan':'SAT · Full-length tests';
   if(k==='ib') return /\bAA\b/.test(n)?'Analysis & Approaches':'Applications & Interpretation';
   return ''; }
-const SUBORDER=['Physics + Chemistry + Maths packs','Class 11','Class 12','Learning plan','Full-length tests','Classes 6 to 8','Class 9','Class 10','Classes 11 and 12','Analysis & Approaches','Applications & Interpretation',''];
+const SUBORDER=['Physics + Chemistry + Maths packs','Class 11','Class 12','SAT · Learning plan','SAT · Full-length tests','PSAT/NMSQT','ACT','Classes 6 to 8','Class 9','Class 10','Classes 11 and 12','Analysis & Approaches','Applications & Interpretation',''];
 const ico=(k,c)=>`<span class="dic" style="--ac:${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg></span>`;
 function inDrawer(p,k){ const inc=(p.incl||[]).map(id=>(catalog||[]).find(x=>x.id===id)).filter(Boolean); return inc.length? inc.some(x=>subjOf(x)===k) : subjOf(p)===k; }
 function progsIn(k){ const l=(catalog||[]).filter(p=>inDrawer(p,k)); l.sort((x,y)=>(cbseClass(x)+((x.incl||[]).length?1000:0))-(cbseClass(y)+((y.incl||[]).length?1000:0))); return l; }
@@ -788,7 +789,7 @@ const tick='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5
 function planCard(k,tag,title,sub,list,cta,feat){ const fee=(SITE.fees||{})[k]; return `<div class="plan ${feat?'feat':''}">${feat?'<span class="pbadge">With a teacher</span>':''}<span class="ptag">${tag}</span><h3>${title}</h3><p>${sub}</p>${fee?`<div class="pfee"><b>${esc(fee.price)}</b>${fee.note?`<span>${esc(fee.note)}</span>`:''}</div>`:''}<ul>${list.map(x=>`<li>${tick}<span>${x}</span></li>`).join('')}</ul><button class="btn ${feat?'sgold':'ghost'}" type="button" data-plan="${k}" style="width:100%;padding:13px">${cta}</button></div>`; }
 
 /* ===== Popular searches (hero) ===== */
-const POP=[['b:ap','AP Calculus'],['b:ib','IB Math AA & AI'],['b:igcse','IGCSE Maths'],['b:alevel','A Level Maths'],['b:cbse','CBSE Maths'],['b:jee','JEE Main'],['b:sat','Digital SAT'],['f:','Free reasoning test']];
+const POP=[['b:ap','AP Calculus'],['b:ib','IB Math AA & AI'],['b:igcse','IGCSE Maths'],['b:alevel','A Level Maths'],['b:cbse','CBSE Maths'],['b:jee','JEE Main'],['b:sat','SAT, PSAT & ACT'],['f:','Free reasoning test']];
 function popOk(k){ const [t,v]=k.split(':'); if(t==='f') return freeOn(); if(t==='d') return progsIn(v).length>0; return progsIn('math').some(p=>boardOf(p)===v); }
 function popChips(){ if(!(catalog||[]).length) return ''; const l=POP.filter(([k])=>popOk(k)); if(!l.length) return '';
   return `<div class="popc"><span class="popl">Popular:</span>${l.map(([k,t])=>`<button type="button" class="popb${k[0]==='f'?' free':''}" data-pop="${k}">${esc(t)}</button>`).join('')}</div>`; }
@@ -850,7 +851,7 @@ function homeView(){
   <div style="flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:18px">
    <span class="eyeb">Brain &amp; Mind Academy · Sopaan learning hub</span>
    <h1 class="ph1">One complete learning hub, <em>one step at a time.</em></h1>
-   <p>Maths, Physics, Chemistry, English and Reasoning for CBSE, JEE, IB, IGCSE, A Level, AP and SAT: courses, live one-to-one classes, homework, tests and parent reports in one place. Sopaan (सोपान) means a staircase, so every course is built as small steps, taught by experienced teachers since 2010.</p>
+   <p>Maths, Physics, Chemistry, English and Reasoning for CBSE, JEE, IB, IGCSE, A Level, AP, SAT, PSAT and ACT: courses, live one-to-one classes, homework, tests and parent reports in one place. Sopaan (सोपान) means a staircase, so every course is built as small steps, taught by experienced teachers since 2010.</p>
    ${popChips()}
    <div class="row" style="gap:12px"><button class="btn sgold" type="button" data-go="enquire" style="padding:14px 22px;font-size:16px">${ctaText()}</button>${(SITE.samples||[]).length?`<button class="btn sghost" type="button" data-go="trysheet" style="padding:14px 22px;font-size:16px">Try a free demo sheet</button>`:`<button class="btn sghost" type="button" data-go="programs" style="padding:14px 22px;font-size:16px">Explore programs</button>`}</div>
    <div class="pstats">${ps.length?`<span><b>${ps.length}</b>programs</span><span><b>${sheets}+</b>learning sheets</span><span><b>${boards.length}</b>boards &amp; exams</span>`:''}<span><b>${new Date().getFullYear()-2010}+</b>years of teaching</span></div>
