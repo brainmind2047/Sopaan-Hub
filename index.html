@@ -495,6 +495,13 @@ td{padding:12px 14px;border-bottom:1px solid #EFE8D6;vertical-align:middle}
 .tbk{font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px;background:#EEF2F6;color:#3E5A70}.tbk.t{background:#FBEDE6;color:#9A3B1E}
 .tbbar{position:sticky;bottom:0;display:flex;gap:10px;align-items:center;padding:10px 12px;margin-top:6px;background:#FBF4E4;border:1px solid #EAD9AE;border-radius:12px}
 .tbdone{margin-top:8px;padding:12px;border-radius:12px;background:#F3FBF6;border:1px solid #9FD3B5}
+.plopts{display:grid;gap:8px}.plo{text-align:left;padding:12px 14px;border:1px solid #E4DCC8;border-radius:12px;background:#fff;font:inherit;font-size:16px;cursor:pointer;color:var(--ink)}.plo:hover{border-color:#C9A24A}.plo.on{border-color:#B8862F;background:#FBF4E4;font-weight:600}.plo.skip{color:var(--soft);font-size:14.5px;border-style:dashed}
+.plbars{display:grid;gap:5px;margin:8px 0}.plbars div{display:grid;grid-template-columns:90px 1fr 40px;align-items:center;gap:8px;font-size:13.5px}.plbars i{display:block;height:9px;border-radius:9px;background:linear-gradient(90deg,#C79A3E,#E0C27F);min-width:3px}.plbars b{font-size:13px;color:var(--navy)}
+.plrec{border:1px solid #E9E1CC;border-radius:12px;padding:10px 12px;margin:6px 0;background:#FDFBF6}.plrec b{display:block;color:var(--navy)}.plrec span{font-size:13.5px;color:var(--soft)}
+.plhint{margin:10px 0 0}.plhint .lnk{color:#4338CA;font-weight:700;font-size:15px;text-decoration:underline;background:none;border:0;cursor:pointer;padding:0}
+.cvstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.cvstats div{background:#fff;border:1px solid #E9E1CC;border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--soft)}.cvstats b{display:block;font-size:26px;color:var(--navy);font-family:Fraunces,serif}
+.cvt td{vertical-align:top;font-size:14px}.cvflag{background:#FFF8EA}.cvbar{height:8px;background:#EFE8D6;border-radius:9px;margin:4px 0}.cvbar i{display:block;height:8px;border-radius:9px;background:#2E6B47}
+.cvbad{color:#9A3B1E;font-weight:700}.cvgood{color:#2E6B47;font-weight:700}.cvchip{display:inline-block;font-size:12px;background:#F9ECE7;color:#8A3B1F;border-radius:999px;padding:2px 8px;margin:2px 4px 2px 0}.cvchip.big{font-size:13px;padding:4px 10px}
 </style>
 
 <style>
@@ -948,7 +955,106 @@ function ibQuizResult(){ const f=document.getElementById('ibqf'); if(!f) return;
   const name=(c==='AA'?'Analysis and Approaches':'Applications and Interpretation')+' '+l;
   const why=(c==='AA'?'You lean towards algebra, proof and calculus.':'You lean towards statistics, modelling and real-world problems.')+' '+(l==='HL'?'Your confidence and the time you can give suit Higher Level.':'Standard Level fits your current confidence and time well; you can still aim high.')+(s.aa===s.ai?' Your answers were evenly balanced, so talk to your school about both courses.':'');
   box.innerHTML=`<div class="ibqout"><span class="seclabel">Our suggestion</span><h3>IB Maths ${esc(name)}</h3><p>${esc(why)}</p><div class="ecta">${p&&p.demo?`<button class="ebtn ep" type="button" data-sample="${esc(p.demo)}">Try the free demo lesson</button>`:''}<button class="ebtn eg" type="button" data-go="enquire">Ask us about ${esc(c+' '+l)}</button></div></div>`; hit('ibfinder:'+id); }
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-placement]'); if(b){ e.preventDefault(); openPlacement(); } });
 document.addEventListener('submit',e=>{ if(e.target&&e.target.id==='ibqf'){ e.preventDefault(); ibQuizResult(); } });
+/* ---------- links from the exam pages: ?demo=, ?buy=, ?enquire=, ?placement=1 ---------- */
+function deepLink(){ if(token) return; llBonusLoad(); if(llChallenge()) return; const q=new URLSearchParams(location.search), clean=()=>history.replaceState(null,'',location.pathname+location.hash);
+  const find=id=>catalog.find(x=>x.id===id);
+  if(q.has('demo')){ const id=q.get('demo'), p=find(id), item=p?p.demo:id; clean(); if(item) setTimeout(()=>openSample(item),300); return; }
+  if(q.has('buy')){ const p=find(q.get('buy')); clean(); if(p&&priceOf(p)) setTimeout(()=>openBuy(p,{}),300); else if(p) setTimeout(()=>{ goSection('enquire'); },300); return; }
+  if(q.has('enquire')){ const p=find(q.get('enquire')); clean(); setTimeout(()=>{ goSection('enquire'); const m=document.getElementById('eq_msg'); if(m&&p&&!m.value) m.value='I am interested in '+p.name+'.'; },400); return; }
+  if(q.has('placement')){ clean(); setTimeout(()=>openPlacement(),300); return; }
+}
+/* ---------- free placement test: 15 questions in 15 minutes, then a recommended program ---------- */
+const PLQ=[[1,'3/4 + 1/6 = ?',['11/12','4/10','1','5/12'],0],[1,'What is 15% of 240?',['36','24','32','40'],0],[1,'A class has boys and girls in the ratio 3 : 5. There are 40 students. How many are girls?',['25','15','24','20'],0],
+ [2,'Solve 5x − 7 = 2x + 8.',['x = 5','x = 3','x = 1/3','x = 15/7'],0],[2,'Simplify (2³)² × 2⁻⁴.',['4','2','16','1/4'],0],[2,'What is the gradient (slope) of the line through (1, 2) and (3, 8)?',['3','2','1/3','6'],0],
+ [3,'Solve x² − 5x + 6 = 0.',['x = 2 or x = 3','x = −2 or x = −3','x = 1 or x = 6','x = −1 or x = 6'],0],[3,'f(x) = 2x + 1 and g(x) = x². Find f(g(3)).',['19','49','7','13'],0],[3,'In a right-angled triangle, sin θ = 3/5. Find cos θ.',['4/5','3/4','5/4','5/3'],0],
+ [4,'Find log₂ 32 − log₂ 4.',['3','8','28','5'],0],[4,'A geometric sequence starts 3, 6, 12, … Find the sum of the first 6 terms.',['189','96','192','381'],0],[4,'Solve 2 sin x = 1 for 0° ≤ x ≤ 180°.',['x = 30° or 150°','x = 30° only','x = 60° or 120°','x = 45° or 135°'],0],
+ [5,'Find the derivative of x³ − 4x at x = 2.',['8','0','4','12'],0],[5,'Evaluate the integral of 3x² from x = 0 to x = 2.',['8','12','6','4'],0],[5,'Find the limit of sin(5x)/x as x → 0.',['5','0','1','It does not exist'],0]];
+const PLBAND=['Building the basics (around Grades 5 to 6)','Middle-school maths (Grades 6 to 8)','Algebra and functions (Grades 8 to 10)','Advanced algebra and trigonometry (Grades 10 to 11)','Pre-calculus level (Grades 11 to 12)','Calculus level'];
+const PLTRACK=[['sat','SAT / PSAT / ACT'],['ib','IB (MYP or Diploma)'],['ap','AP (US)'],['igcse','IGCSE / A Level'],['cbse','CBSE (India)'],['jee','JEE Main'],['us','US school maths']];
+let PL=null;
+function plRecommend(track,band,grade,exam){ const g=+grade||0, R=[];
+  const add=(...ids)=>ids.forEach(id=>{ if(catalog.some(p=>p.id===id)&&R.indexOf(id)<0) R.push(id); });
+  if(track==='sat'){ if(exam==='act') add(band>=3?'ACT-PREP':'ACT-PREP','ACT-SAT'); else if(exam==='psat') add('PSAT-PREP','SAT-PSAT'); else add(band<=3?'SATLP':'SATT1', band<=3?'SAT-PSAT':'SATT3'); }
+  else if(track==='ib'){ if(g&&g<=10){ add(band<=1?'MYP1':band<=2?'MYP2':'MYP3'); } else add(band>=5?'IB-AAHL':band>=4?'IB-AASL':band>=3?'IB-AISL':'IB-AISL', band>=4?'IB-AIHL':'IBM-CORE'); }
+  else if(track==='ap') add(band>=5?'CALC-APBC':band>=4?'CALC-APAB':'CALC-APPRE', 'APSTAT');
+  else if(track==='igcse') add(band<=2?'IG':band<=3?'CALC-I0580':band<=4?'CALC-I0606':'CALC-C9709', band>=4?'P2':'CALC-I4MA1');
+  else if(track==='cbse'){ if(g&&g<=8) add('CBSE'+g+(band<=1?'-FND':'-ADV')); else if(g===9) add(band<=1?'CBSE-BRIDGE':'CBSE9'); else if(g===10) add(band<=2?'CBSE10-L1':band<=3?'CBSE10-L2':'CBSE10-L4','CBSE10-PACK'); else if(g===11) add('CBSE11','CALC-CBSE11'); else if(g>=12) add('CBSE12','CALC-CBSE12'); else add('CBSE9'); }
+  else if(track==='jee') add(g>=12||band>=5?'JEE-PCM12':'JEE-PCM11','JEE-PCM','JEE-PCM-LL');
+  else add(band<=1?(g>=8?'USCCL3':g>=7?'USCCL2':'USCCL1'):band<=2?'ALG1':band<=3?(g>=10?'ALG2':'GEOM'):band<=4?'CALC-PRE':'CALC-COL1');
+  return R.slice(0,2); }
+function openPlacement(){ hit('placement:open'); PL={step:0,track:'',grade:'',exam:'',i:0,ans:{},t0:0,timer:null}; plRender(); }
+function plClose(){ if(PL&&PL.timer) clearInterval(PL.timer); PL=null; document.getElementById('modal').innerHTML=''; }
+function plScore(){ const by=[0,0,0,0,0,0]; PLQ.forEach((q,i)=>{ if(PL.ans[i]===q[3]) by[q[0]]++; }); let band=0; for(let b=1;b<=5;b++){ if(by[b]>=2) band=b; else break; } const total=Object.keys(PL.ans).filter(i=>PL.ans[i]===PLQ[i][3]).length; return {band,total,by}; }
+function plRender(){ const host=document.getElementById('modal'); if(!PL){ host.innerHTML=''; return; }
+  let body='';
+  if(PL.step===0){ body=`<span class="kick">Free placement test</span><h3 class="serif" id="plh">Find the right program in 15 minutes</h3><p style="color:var(--soft);margin:4px 0 12px">15 maths questions, from basics to calculus. It is fine to skip what you have not learned yet: the test finds your level and suggests where to start.</p>
+    <label class="l" for="pltrack">What are you preparing for?</label><select class="f" id="pltrack"><option value="">Choose…</option>${PLTRACK.map(([k,n])=>`<option value="${k}" ${PL.track===k?'selected':''}>${esc(n)}</option>`).join('')}</select>
+    <div id="plexamw" ${PL.track==='sat'?'':'hidden'}><label class="l" for="plexam">Which test?</label><select class="f" id="plexam"><option value="sat">SAT</option><option value="psat" ${PL.exam==='psat'?'selected':''}>PSAT/NMSQT</option><option value="act" ${PL.exam==='act'?'selected':''}>ACT</option></select></div>
+    <label class="l" for="plgrade">Grade or class</label><select class="f" id="plgrade"><option value="">Choose…</option>${[5,6,7,8,9,10,11,12].map(g=>`<option value="${g}" ${+PL.grade===g?'selected':''}>Grade / Class ${g}</option>`).join('')}<option value="13">After school / university</option></select>
+    <div class="row" style="margin-top:14px;gap:8px"><button class="btn" type="button" id="plstart">Start the test · 15:00</button><button class="btn ghost" type="button" data-plx>Close</button></div>`; }
+  else if(PL.step===1){ const q=PLQ[PL.i], left=Math.max(0,900-Math.round((Date.now()-PL.t0)/1000));
+    body=`<div class="row" style="justify-content:space-between;align-items:center"><span class="kick">Question ${PL.i+1} of ${PLQ.length}</span><span class="mono" id="pltime" style="font-weight:700;color:var(--navy)">${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}</span></div>
+    <div style="height:6px;background:#EFE8D6;border-radius:9px;margin:8px 0 14px"><div style="height:6px;border-radius:9px;background:var(--gold);width:${Math.round(100*PL.i/PLQ.length)}%"></div></div>
+    <h3 class="serif" id="plh" style="font-size:22px">${esc(q[1])}</h3><div class="plopts">${q[2].map((o,j)=>`<button type="button" class="plo${PL.ans[PL.i]===j?' on':''}" data-plo="${j}">${esc(o)}</button>`).join('')}<button type="button" class="plo skip${PL.ans[PL.i]===-1?' on':''}" data-plo="-1">I have not learned this yet</button></div>
+    <div class="row" style="margin-top:14px;gap:8px">${PL.i?'<button class="btn ghost" type="button" id="plprev">Back</button>':''}<span style="flex:1"></span><button class="btn" type="button" id="plnext">${PL.i===PLQ.length-1?'See my result':'Next'}</button></div>`; }
+  else { const s=plScore(), recs=plRecommend(PL.track,s.band,PL.grade,PL.exam).map(id=>catalog.find(p=>p.id===id)).filter(Boolean);
+    body=`<span class="kick">Your result</span><h3 class="serif" id="plh">${esc(PLBAND[s.band])}</h3><p style="margin:4px 0 10px">You answered <b>${s.total} of ${PLQ.length}</b> correctly. ${s.band>=5?'You are ready for calculus-level work.':s.band>=3?'You have a good base; the programs below build on it.':'The programs below start from the right place and build up step by step.'}</p>
+    <div class="plbars">${[1,2,3,4,5].map(b=>`<div><span>${['','Basics','Algebra 1','Algebra 2','Pre-calc','Calculus'][b]}</span><i style="width:${Math.round(100*s.by[b]/3)}%"></i><b>${s.by[b]}/3</b></div>`).join('')}</div>
+    ${recs.length?`<span class="seclabel" style="margin-top:12px;display:block">We suggest starting with</span>${recs.map(p=>`<div class="plrec"><b>${esc(p.name)}</b><span>${esc(p.board||'')}</span><div class="row" style="gap:8px;margin-top:6px">${p.demo?`<button class="btn sm" type="button" data-plsample="${esc(p.demo)}">Try the free demo</button>`:''}${priceOf(p)?`<button class="btn ghost sm" type="button" data-plbuy="${esc(p.id)}">Enrol · ${money(priceOf(p),CUR)}</button>`:''}</div></div>`).join('')}`:''}
+    <form id="plform" class="plform" novalidate><span class="seclabel" style="display:block;margin-top:14px">Get a free 30-minute class with a teacher</span><p style="margin:2px 0 8px;font-size:14px;color:var(--soft)">We will send this result to a teacher, who will call or message you to plan the next step.</p>
+     <div class="g2"><div><label class="l" for="plname">Student or parent name</label><input class="f" id="plname" maxlength="80"></div><div><label class="l" for="plphone">Phone / WhatsApp (with country code)</label><input class="f" id="plphone" maxlength="30" placeholder="+91 98765 43210"></div></div>
+     <label class="l" for="plemail">Email (optional)</label><input class="f" id="plemail" maxlength="120" type="email"><input id="plweb" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+     <div class="row" style="margin-top:10px;gap:8px"><button class="btn gold" type="submit">Send my result to a teacher</button><button class="btn ghost" type="button" data-plx>Close</button></div></form>`; }
+  host.innerHTML=`<div class="ov" id="plov"><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="plh" style="max-width:620px"><button type="button" class="dx bx" data-plx aria-label="Close">×</button>${body}</div></div>`;
+  host.querySelectorAll('[data-plx]').forEach(b=>b.onclick=plClose);
+  const tr=document.getElementById('pltrack'); if(tr) tr.onchange=()=>{ PL.track=tr.value; document.getElementById('plexamw').hidden=PL.track!=='sat'; };
+  const st=document.getElementById('plstart'); if(st) st.onclick=()=>{ PL.track=tr.value; PL.grade=document.getElementById('plgrade').value; PL.exam=(document.getElementById('plexam')||{}).value||''; if(!PL.track) return toast('Please choose what you are preparing for.'); if(!PL.grade) return toast('Please choose a grade or class.');
+    PL.step=1; PL.t0=Date.now(); hit('placement:start:'+PL.track); PL.timer=setInterval(()=>{ const el=document.getElementById('pltime'); const left=Math.max(0,900-Math.round((Date.now()-PL.t0)/1000)); if(el) el.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0'); if(!left){ clearInterval(PL.timer); PL.step=2; plRender(); } },1000); plRender(); };
+  host.querySelectorAll('[data-plo]').forEach(b=>b.onclick=()=>{ PL.ans[PL.i]=+b.dataset.plo; host.querySelectorAll('[data-plo]').forEach(x=>x.classList.toggle('on',x===b)); });
+  const nx=document.getElementById('plnext'); if(nx) nx.onclick=()=>{ if(PL.ans[PL.i]===undefined) PL.ans[PL.i]=-1; if(PL.i<PLQ.length-1){ PL.i++; plRender(); } else { clearInterval(PL.timer); PL.step=2; hit('placement:done'); plRender(); } };
+  const pv=document.getElementById('plprev'); if(pv) pv.onclick=()=>{ PL.i--; plRender(); };
+  host.querySelectorAll('[data-plsample]').forEach(b=>b.onclick=()=>{ const id=b.dataset.plsample; plClose(); openSample(id); });
+  host.querySelectorAll('[data-plbuy]').forEach(b=>b.onclick=()=>{ const p=catalog.find(x=>x.id===b.dataset.plbuy); plClose(); if(p) openBuy(p,{}); });
+  const f=document.getElementById('plform'); if(f) f.onsubmit=async e=>{ e.preventDefault(); const s=plScore(), recs=plRecommend(PL.track,s.band,PL.grade,PL.exam), btn=f.querySelector('button[type=submit]');
+    const tn=(PLTRACK.find(x=>x[0]===PL.track)||[0,''])[1]+(PL.track==='sat'?' ('+(PL.exam||'sat').toUpperCase()+')':'');
+    const body={name:document.getElementById('plname').value,phone:document.getElementById('plphone').value,email:document.getElementById('plemail').value,website:document.getElementById('plweb').value,plan:'Free placement test',interest:tn,grade:PL.grade==='13'?'After school':'Grade '+PL.grade,country:countryName(),
+      message:'Placement test: '+s.total+'/15 · level: '+PLBAND[s.band]+' · by level '+[1,2,3,4,5].map(b=>s.by[b]+'/3').join(', ')+' · suggested: '+recs.join(', ')};
+    btn.disabled=true; btn.textContent='Sending…'; const j=await api('enquire',body); btn.disabled=false; btn.textContent='Send my result to a teacher';
+    if(!j.ok) return toast(j.msg); hit('placement:lead'); f.outerHTML='<div class="tbdone" style="margin-top:14px"><b>✅ Sent.</b> A teacher will contact you soon to book the free class.</div>'; };
+}
+/* ---------- Logic Ladder share card and friend bonus ---------- */
+let LLS=null;
+function llId(){ try{ let v=localStorage.getItem('sp_llid'); if(!v){ v=Math.random().toString(36).slice(2,12).replace(/[^a-z0-9]/g,'x'); while(v.length<10) v+='x'; localStorage.setItem('sp_llid',v); } return v; }catch(e){ return ''; } }
+async function llBonusLoad(){ const id=llId(); if(!id) return; const j=await api('llBonus',{id}); if(j&&j.ok&&j.minutes&&j.minutes!==LLBONUS){ LLBONUS=j.minutes; if(view.page==='home'&&!token) render(); } }
+window.addEventListener('message',e=>{ const d=e.data, f=document.getElementById('sframe'); if(!LLS||!d||!f||e.source!==f.contentWindow) return;
+  if(d.sopaan==='rev'){ LLS.right+=(d.right||[]).length; LLS.total+=(d.right||[]).length+(d.wrong||[]).length; }
+  if(d.sopaan==='score'&&+d.n){ if(!LLS.best||(+d.c/+d.n)>(LLS.best.c/LLS.best.n)) LLS.best={c:+d.c,n:+d.n}; } });
+function llScore(){ if(!LLS) return null; if(LLS.best) return LLS.best; return LLS.total?{c:LLS.right,n:LLS.total}:null; }
+function llLink(){ const s=llScore(), u=new URL(location.origin+location.pathname); u.searchParams.set('ll',LLS?LLS.topic:'LL-MIX'); if(s) u.searchParams.set('s',s.c+'-'+s.n); const id=llId(); if(id) u.searchParams.set('by',id); return u.toString(); }
+function llCanvas(){ const c=document.createElement('canvas'); c.width=1080; c.height=1080; const g=c.getContext('2d'), s=llScore(), topic=LLS?LLS.title:'Logic Ladder';
+  const gr=g.createLinearGradient(0,0,1080,1080); gr.addColorStop(0,'#2B1C6B'); gr.addColorStop(1,'#16264A'); g.fillStyle=gr; g.fillRect(0,0,1080,1080);
+  g.fillStyle='rgba(255,255,255,.06)'; for(let i=0;i<9;i++){ g.beginPath(); g.arc(880-i*40,180+i*20,220-i*18,0,7); g.fill(); }
+  g.fillStyle='#C79A3E'; g.fillRect(90,110,72,72); g.fillStyle='#16264A'; g.font='800 46px sans-serif'; g.textAlign='center'; g.fillText('S',126,163); g.textAlign='left';
+  g.fillStyle='#E0C27F'; g.font='700 30px sans-serif'; g.fillText('LOGIC LADDER · REASONING CHALLENGE',190,160);
+  g.fillStyle='#fff'; g.font='800 84px sans-serif'; g.fillText(s?'I scored':'I’m training',90,360); g.font='800 190px sans-serif'; g.fillStyle='#F4D58A'; g.fillText(s?s.c+'/'+s.n:'my brain',90,560);
+  g.fillStyle='#fff'; g.font='600 46px sans-serif'; const words=('in '+topic).split(' '); let line='', y=650; words.forEach(w=>{ if(g.measureText(line+w).width>900){ g.fillText(line,90,y); line=''; y+=58; } line+=w+' '; }); g.fillText(line,90,y);
+  g.fillStyle='#C9D3F0'; g.font='600 40px sans-serif'; g.fillText('Can you beat me? Free daily practice,',90,850); g.fillText('no sign-up needed.',90,900);
+  g.fillStyle='#E0C27F'; g.font='700 34px sans-serif'; g.fillText('Brain & Mind Academy · Sopaan',90,990); return c; }
+function llShareBox(){ const s=llScore(), link=llLink(), topic=LLS?LLS.title:'Logic Ladder', msg=(s?`I scored ${s.c}/${s.n} in ${topic} on Logic Ladder. Can you beat me?`:`I'm practising reasoning on Logic Ladder (${topic}). Try it free:`)+' '+link;
+  hit('llshare:open'); const d=document.createElement('div'); d.className='confirm'; d.innerHTML=`<div class="box" role="dialog" aria-modal="true" aria-labelledby="llsh" style="max-width:520px"><h2 id="llsh" style="font-size:22px;margin:0 0 6px">Share your score</h2><p style="color:var(--soft);margin:0 0 10px;font-size:14.5px">Each friend who plays from your link gives you <b>5 extra free minutes</b> today (up to 30).</p><div id="llprev" style="border-radius:14px;overflow:hidden;margin-bottom:10px"></div>
+   <div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn" id="llwa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">WhatsApp</a><button class="btn ghost" type="button" id="llnat">Share…</button><button class="btn ghost" type="button" id="lldl">Download image</button><button class="btn ghost" type="button" id="llcp">Copy link</button><span style="flex:1"></span><button class="btn ghost" type="button" id="llno">Close</button></div></div>`;
+  document.body.appendChild(d); const cv=llCanvas(); cv.style.width='100%'; cv.style.height='auto'; d.querySelector('#llprev').appendChild(cv);
+  d.querySelector('#llno').onclick=()=>d.remove(); d.querySelector('#llwa').onclick=()=>hit('llshare:wa');
+  d.querySelector('#lldl').onclick=()=>{ const a=document.createElement('a'); a.href=cv.toDataURL('image/png'); a.download='logic-ladder-score.png'; a.click(); hit('llshare:dl'); };
+  d.querySelector('#llcp').onclick=async()=>{ try{ await navigator.clipboard.writeText(msg); toast('Link copied.'); }catch(e){ toast(link); } };
+  const nat=d.querySelector('#llnat'); if(!navigator.share) nat.remove(); else nat.onclick=()=>cv.toBlob(async b=>{ try{ const file=new File([b],'logic-ladder-score.png',{type:'image/png'}); const data={text:msg}; if(navigator.canShare&&navigator.canShare({files:[file]})) data.files=[file]; await navigator.share(data); hit('llshare:native'); }catch(e){} }); }
+function llChallenge(){ const q=new URLSearchParams(location.search); if(!q.has('ll')||token) return false; const t=q.get('ll'), sc=(q.get('s')||'').split('-'), by=q.get('by')||'', topic=(LLT.find(x=>x[0]===t)||LLT[0]);
+  history.replaceState(null,'',location.pathname+location.hash);
+  const d=document.createElement('div'); d.className='confirm'; d.innerHTML=`<div class="box" role="dialog" aria-modal="true" aria-labelledby="llch" style="max-width:480px;text-align:center"><span class="ftag">Logic Ladder · free</span><h2 id="llch" style="font-size:26px;margin:10px 0 6px">${sc.length===2&&+sc[1]?`Your friend scored ${+sc[0]}/${+sc[1]}`:'Your friend challenged you'}</h2><p style="color:var(--soft)">Topic: <b>${esc(topic[1])}</b>. Can you beat it? Free daily reasoning practice, no sign-up.</p><div class="row" style="gap:8px;justify-content:center;margin-top:12px"><button class="btn sgold" type="button" id="llacc">Accept the challenge</button><button class="btn ghost" type="button" id="llnah">Maybe later</button></div></div>`;
+  document.body.appendChild(d); d.querySelector('#llnah').onclick=()=>d.remove();
+  d.querySelector('#llacc').onclick=()=>{ d.remove(); try{ const k='sp_llplayed_'+by; if(by&&by!==llId()&&!localStorage.getItem(k)){ localStorage.setItem(k,'1'); api('llPlay',{by}); } }catch(e){} openFree(topic[0]); }; return true; }
 function siteNav(){ return `<header class="snav"><div class="snin"><button class="brand" data-home type="button"><span class="crest">S</span><span><span class="bt1" style="color:#F4EFDF">Brain &amp; Mind Academy</span><span class="bt2" style="color:#E0C27F">Sopaan</span></span></button><nav class="slinks" aria-label="Sections">${view.page==='home'?`<a href="#exams" data-go="exams">Exams</a><a href="#programs" data-go="programs">Subjects</a>${freeOn()?'<a href="#free" data-go="free">Free practice</a>':''}<a href="#how" data-go="how">How it works</a><a href="#ways" data-go="ways">Pricing</a><a href="#sample-report" data-go="sample-report">For parents</a><a href="#faq" data-go="faq">FAQ</a>`:''}</nav><span style="flex:1"></span>${view.page==='home'?`<button class="btn sm sgold hide-s" type="button" data-go="enquire">${ctaText()}</button><button class="btn sm slog" type="button" data-login>Log in</button>`:`<button class="btn sm slog" type="button" data-home>← Back to home</button>`}</div></header>`; }
 const STEPS=[['Learn','Clear theory with worked examples'],['Practise','Questions for each learning objective'],['Test','Timed tests, one attempt each'],['Report','See exactly what to work on next']];
 function stair(){ return `<div class="stair" aria-label="The Sopaan steps: ${STEPS.map(x=>x[0]).join(', ')}">${STEPS.map(([t,d],i)=>`<div class="stp" style="--i:${i}"><span class="stn">${i+1}</span><b>${t}</b><span>${d}</span></div>`).join('')}</div>`; }
@@ -969,7 +1075,8 @@ const LLT=[['LL-MIX','All topics · mixed test'],['LL-01','Analogy & Classificat
 const freeProgId=()=>ST('free tool program')||'MIND-LL';
 const freeProg=()=>(catalog||[]).find(p=>p.id===freeProgId());
 const freeOn=()=>!token&&!!freeProg()&&!/^(no|off|false|n)$/i.test(ST('free tool'));
-const freeMins=()=>Math.max(1,Math.min(120,parseInt(ST('free tool minutes'),10)||10));
+let LLBONUS=0;
+const freeMins=()=>Math.max(1,Math.min(120,parseInt(ST('free tool minutes'),10)||10))+LLBONUS;
 const today=()=>{ const d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); };
 function freeUsed(){ try{ const o=JSON.parse(localStorage.getItem('sp_free')||'{}'); return o.d===today()?(+o.s||0):0; }catch(e){ return 0; } }
 function freeSave(sec){ try{ localStorage.setItem('sp_free',JSON.stringify({d:today(),s:Math.round(sec)})); }catch(e){} }
@@ -982,7 +1089,7 @@ function freeZone(){ if(token) return '';
   const ll=on?`<div class="fcard fll"><span class="ftag">Free every day · no sign-up</span><h3>Reasoning Challenge</h3><p>${freeMins()} free minutes a day of <b>Logic Ladder</b>: coding–decoding, series, blood relations, puzzles and more, from starter to topper level. Great for SSC, Banking, Railways, CAT and school Olympiads.</p>
     <label class="l" for="lltopic" style="color:#E9E0FF">Choose a topic</label><select class="f" id="lltopic">${LLT.map(([id,t])=>`<option value="${id}">${esc(t)}</option>`).join('')}</select>
     <button type="button" class="btn sgold" id="llgo" style="width:100%;margin-top:12px" ${left?'':'disabled'}>${left?'Start free practice':'Today\'s free time is used'}</button>
-    <span class="fleft">${left?`Free time left today: <b class="mono">${mmss(left)}</b>`:'Come back tomorrow for more free minutes.'}</span>
+    <span class="fleft">${left?`Free time left today: <b class="mono">${mmss(left)}</b>`:'Come back tomorrow for more free minutes.'}</span>${LLBONUS?`<span class="fleft">🎁 Includes <b>${LLBONUS} bonus minutes</b> from friends who played your challenge.</span>`:''}
     ${fp&&priceOf(fp)?`<span class="fleft">Full access: ${money(priceOf(fp),CUR)} a year · 5,000+ questions</span>`:''}</div>`:'';
   const D=(catalog||[]).filter(p=>p.demo), opts=DRAWERS.map(([k,l])=>{ const L=D.filter(p=>subjOf(p)===k); if(!L.length) return ''; return k==='math'?BOARDS.map(([bk,bl])=>{ const B=L.filter(p=>boardOf(p)===bk); return B.length?`<optgroup label="Maths · ${esc(bl)}">${B.map(p=>`<option value="${esc(p.demo)}">${esc(chipName(p))}</option>`).join('')}</optgroup>`:''; }).join(''):`<optgroup label="${esc(l)}">${L.map(p=>`<option value="${esc(p.demo)}">${esc(chipName(p))}</option>`).join('')}</optgroup>`; }).join('');
   const dm=demo?`<div class="fcard" id="trysheet"><span class="ftag dark">Free demo · no login</span><h3>Try a real course sheet</h3><p>Open a chapter from any program, exactly as our students see it: theory, guided questions and a test.</p>${(SITE.samples||[]).length?`<div class="sampq"><span>Quick picks:</span>${SITE.samples.map(x=>`<button type="button" data-sample="${esc(x.id)}">${esc(x.title)}</button>`).join('')}</div>`:''}<label class="l" for="dpsel">Choose a program</label><select class="f" id="dpsel"><option value="">Choose a program…</option>${opts}</select><button type="button" class="btn" id="dpgo" style="width:100%">Open demo sheet</button></div>`:'';
@@ -992,15 +1099,17 @@ function freeZone(){ if(token) return '';
 let llTick=null;
 function llEnd(host){ clearInterval(llTick); llTick=null; const fp=freeProg();
   host.innerHTML=`<div class="sheetwrap" role="dialog" aria-label="Free time used"><div class="llend"><span class="ftag">Logic Ladder</span><h3>That's today's ${freeMins()} free minutes</h3><p>Come back tomorrow for more free practice, or get full access to every topic, all 5 levels, mixed tests and progress reports.</p>
-   <div class="row" style="gap:10px;justify-content:center;flex-wrap:wrap">${fp&&canBuy(fp)?`<button class="btn sgold" type="button" id="llbuy">Get Logic Ladder · ${money(priceOf(fp),CUR)} a year</button>`:''}<button class="btn" type="button" id="llenq">Ask us about it</button><button class="btn ghost" type="button" id="llx">Close</button></div></div></div>`;
+   <div class="row" style="gap:10px;justify-content:center;flex-wrap:wrap">${fp&&canBuy(fp)?`<button class="btn sgold" type="button" id="llbuy">Get Logic Ladder · ${money(priceOf(fp),CUR)} a year</button>`:''}<button class="btn" type="button" id="llsh2">📣 Share my score for bonus minutes</button><button class="btn ghost" type="button" id="llenq">Ask us about it</button><button class="btn ghost" type="button" id="llx">Close</button></div></div></div>`;
   const x=document.getElementById('llx'); if(x) x.onclick=()=>{ host.innerHTML=''; render(); };
+  const s2=document.getElementById('llsh2'); if(s2) s2.onclick=()=>llShareBox();
   const q=document.getElementById('llenq'); if(q) q.onclick=()=>{ host.innerHTML=''; render(); setTimeout(()=>{ const sel=document.getElementById('eq_int'); if(sel){ const o=[...sel.options].find(o=>/Mind Lab/.test(o.value)); if(o) sel.value=o.value; } goSection('enquire'); },60); };
   const bb=document.getElementById('llbuy'); if(bb) bb.onclick=()=>{ host.innerHTML=''; openBuy(fp); }; }
 async function openFree(id){ if(!freeLeft()){ toast('Today\'s free time is used. Come back tomorrow.'); return; } hit('free:'+id);
   const host=document.getElementById('modal'); host.innerHTML=`<div class="sheetwrap">${loading()}</div>`;
   const j=await api('sample',{item:id}); if(!j.ok){ host.innerHTML=''; toast(j.msg); return; }
-  host.innerHTML=`<div class="sheetwrap" role="dialog" aria-label="${esc(j.item.title)}"><div class="sheetbar"><b>Free · ${esc(j.item.title.replace(/^Topic \d+ · /,''))}</b><span class="lltime" aria-live="off">⏱ <b class="mono" id="llrem">${mmss(freeLeft())}</b> <span class="hide-s">free today</span></span><span style="flex:1"></span><button class="btn gold sm" id="sxenq" type="button">${ctaText()}</button><button class="btn ghost sm" id="sxclose" type="button">Close</button></div><div class="llbar"><i id="llfill"></i></div><iframe id="sframe" title="${esc(j.item.title)}"></iframe></div>`;
-  document.getElementById('sframe').srcdoc=linkable(j.html);
+  host.innerHTML=`<div class="sheetwrap" role="dialog" aria-label="${esc(j.item.title)}"><div class="sheetbar"><b>Free · ${esc(j.item.title.replace(/^Topic \d+ · /,''))}</b><span class="lltime" aria-live="off">⏱ <b class="mono" id="llrem">${mmss(freeLeft())}</b> <span class="hide-s">free today</span></span><span style="flex:1"></span><button class="btn ghost sm" id="llshare" type="button">📣 Share my score</button><button class="btn gold sm" id="sxenq" type="button">${ctaText()}</button><button class="btn ghost sm" id="sxclose" type="button">Close</button></div><div class="llbar"><i id="llfill"></i></div><iframe id="sframe" title="${esc(j.item.title)}"></iframe></div>`;
+  document.getElementById('sframe').srcdoc=linkable(j.html); LLS={topic:id,title:j.item.title.replace(/^Topic \d+ · /,''),right:0,total:0,best:null};
+  document.getElementById('llshare').onclick=()=>llShareBox();
   let used=freeUsed(), last=Date.now(); const tot=freeMins()*60;
   const step=()=>{ const now=Date.now(); if(!document.hidden) used+= (now-last)/1000; last=now; freeSave(used); const left=Math.max(0,tot-used);
     const r=document.getElementById('llrem'), f=document.getElementById('llfill'); if(r) r.textContent=mmss(left); if(f) f.style.width=(100*left/tot)+'%';
@@ -1032,7 +1141,7 @@ function homeView(){
    <div class="ehcopy"><span class="epill"><i></i>Brain &amp; Mind Academy · Sopaan learning hub</span>
     <h1 class="eh1">Learn smarter for <span class="egrad">every exam</span>, one step at a time.</h1>
     <p class="elead">Courses, live one-to-one classes, practice, timed tests and parent reports for Maths, Physics, Chemistry, English and Reasoning. Built for SAT, PSAT, ACT, AP, IB Maths AA and AI (SL and HL), IGCSE, A Level, CBSE and JEE by teachers with ${new Date().getFullYear()-2010}+ years of experience.</p>
-    <div class="ecta"><button class="ebtn ep" type="button" data-go="enquire">${ctaText()}</button>${(SITE.samples||[]).length||(catalog||[]).some(p=>p.demo)?'<button class="ebtn eg" type="button" data-go="trysheet">Try a free demo lesson</button>':'<button class="ebtn eg" type="button" data-go="exams">Explore programs</button>'}</div>
+    <div class="ecta"><button class="ebtn ep" type="button" data-go="enquire">${ctaText()}</button>${(SITE.samples||[]).length||(catalog||[]).some(p=>p.demo)?'<button class="ebtn eg" type="button" data-go="trysheet">Try a free demo lesson</button>':'<button class="ebtn eg" type="button" data-go="exams">Explore programs</button>'}</div><p class="plhint"><button type="button" class="lnk" data-placement>Not sure where to start? Take the free 15-minute placement test →</button></p>
     ${popChips()}
     <div class="etrust">${ps.length?`<div><b>${ps.length}</b><span>programs</span></div><div><b>${sheets}+</b><span>learning sheets</span></div><div><b>${BOARDS.filter(([k])=>ps.some(p=>boardOf(p)===k)).length}</b><span>boards &amp; exams</span></div>`:''}<div><b>1:1</b><span>live classes</span></div></div>
    </div>
@@ -1063,7 +1172,7 @@ function homeView(){
     <input id="eq_web" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
     <button class="btn sgold" type="submit" style="width:100%;margin-top:14px;padding:14px;font-size:16px">Send enquiry</button><div id="eqmsg" role="status"></div><p style="font-size:13px;color:var(--soft);margin:10px 0 0">Give a phone number or an email so we can reply.</p></form></div></section>
   </div>
-  <footer class="pfoot"><div class="wrap" style="padding:28px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="brand"><span class="crest">S</span><span><span class="bt1" style="color:#F4EFDF">Brain &amp; Mind Academy</span><span class="bt2" style="color:#E0C27F">Sopaan · learning, one step at a time</span></span></span><span style="flex:1"></span><button type="button" class="lnk" data-login style="color:#E0C27F">Student, teacher or admin? Log in</button>${ST('linkedin page')?`<a class="flin" href="${esc(ST('linkedin page'))}" target="_blank" rel="noopener" aria-label="Brain &amp; Mind Academy on LinkedIn">${LIN}</a>`:''}<span style="color:#9FB0D0;font-size:13.5px">© ${new Date().getFullYear()} Brain &amp; Mind Academy</span><span class="flinks" style="flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px"><a href="policies/terms.html">Terms of use</a><a href="policies/privacy.html">Privacy policy</a><a href="policies/refund.html">Refunds, cancellation and delivery</a><a href="policies/contact.html">Contact us</a></span></div></footer>
+  <footer class="pfoot"><div class="wrap" style="padding:28px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="brand"><span class="crest">S</span><span><span class="bt1" style="color:#F4EFDF">Brain &amp; Mind Academy</span><span class="bt2" style="color:#E0C27F">Sopaan · learning, one step at a time</span></span></span><span style="flex:1"></span><button type="button" class="lnk" data-login style="color:#E0C27F">Student, teacher or admin? Log in</button>${ST('linkedin page')?`<a class="flin" href="${esc(ST('linkedin page'))}" target="_blank" rel="noopener" aria-label="Brain &amp; Mind Academy on LinkedIn">${LIN}</a>`:''}<span style="color:#9FB0D0;font-size:13.5px">© ${new Date().getFullYear()} Brain &amp; Mind Academy</span><span class="flinks" style="flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px"><a href="policies/terms.html">Terms of use</a><a href="policies/privacy.html">Privacy policy</a><a href="policies/refund.html">Refunds, cancellation and delivery</a><a href="policies/contact.html">Contact us</a></span><span class="flinks" style="flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px"><a href="exams/">All exams</a><a href="exams/sat-prep.html">SAT prep</a><a href="exams/psat-prep.html">PSAT prep</a><a href="exams/act-prep.html">ACT prep</a><a href="exams/ib-maths-aa-sl.html">IB Maths AA SL</a><a href="exams/ib-maths-aa-hl.html">IB Maths AA HL</a><a href="exams/ib-maths-ai-sl.html">IB Maths AI SL</a><a href="exams/ib-maths-ai-hl.html">IB Maths AI HL</a><a href="exams/ap-calculus.html">AP Calculus</a><a href="exams/ap-statistics.html">AP Statistics</a><a href="exams/igcse-maths.html">IGCSE Maths</a><a href="exams/a-level-maths.html">A Level Maths</a><a href="exams/cbse-maths.html">CBSE Maths</a><a href="exams/jee-main.html">JEE Main</a></span></div></footer>
   ${waFloat()}<div id="pdrawer" class="pdrawer" hidden role="dialog" aria-modal="true" aria-labelledby="dtitle"><div class="dshade" data-dclose></div><aside class="dpanel"><div class="dhead"></div><div class="dbody"></div></aside></div>`;
 }
 function loginView(){
@@ -1166,6 +1275,7 @@ function studentView(){
    ${noProg?'':progressCard()}
    ${noProg?'':testsCard()}
    ${homeworkCard('Homework')}
+   ${revisionCard()}
    ${homeworkCard('Extra')}
    ${timetableCard()}
    ${classRecordCard()}
@@ -1177,6 +1287,17 @@ function studentView(){
 }
 function noticesHtml(list,canDelete){ return (list||[]).map(n=>`<div class="notice" role="status"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A661F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M3 11l18-8v18L3 13z"/><path d="M11 14v6"/></svg><span style="flex:1">${esc(n.message)}${canDelete?`<br><span style="font-size:12.5px;color:var(--soft)">${esc(n.audience)} · ${n.on?new Date(n.on).toLocaleDateString():''}${n.expires?' · until '+esc(n.expires):''}</span>`:''}</span>${canDelete?`<button class="btn ghost sm" data-delnotice="${esc(n.id)}" type="button">Delete</button>`:''}</div>`).join(''); }
 let CUR_SHEET='';
+window.addEventListener('message',e=>{ const d=e.data, f=document.getElementById('sframe'); if(!d||d.sopaan!=='rev'||!f||e.source!==f.contentWindow||!CUR_SHEET||role!=='student') return;
+  const right=(d.right||[]).slice(0,200), wrong=(d.wrong||[]).slice(0,200);
+  if(/^REV-/.test(CUR_SHEET)) api('revisionResult',{session:CUR_SHEET,right,wrong}).then(j=>{ if(j&&j.ok){ if(D) D.revision=j.info; toast((j.mastered?j.mastered+' mastered · ':'')+(j.moved?j.moved+' moved to a longer gap · ':'')+(wrong.length?wrong.length+' back tomorrow':'All correct!')); } }).catch(()=>{});
+  else if(wrong.length) api('revisionAdd',{item:CUR_SHEET,part:String(d.part||''),right,wrong}).then(j=>{ if(j&&j.ok&&j.info&&D) D.revision=j.info; }).catch(()=>{}); });
+function revisionCard(){ const r=D&&D.revision; if(!r||!r.total) return '';
+  return `<section class="card" style="margin-top:14px;border-left:5px solid #2E6B47"><div class="row" style="justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><span class="seclabel">Spaced revision</span><h3 style="margin:4px 0 2px;font-size:20px">${r.due?`${r.due} question${r.due===1?'':'s'} to revise today`:'Nothing due today'}</h3><span style="font-size:14px;color:var(--soft)">${r.total} question${r.total===1?'':'s'} you got wrong come back after 1, 3, 7, 14 and 30 days until you master them.${!r.due&&r.next?' Next revision: '+esc(r.next)+'.':''}</span></div>${r.due?'<button class="btn" type="button" data-revstart>Start revision · about '+Math.max(3,Math.min(15,r.due))*1+' min</button>':''}</div></section>`; }
+async function openRevision(){ const host=document.getElementById('modal'); host.innerHTML=`<div class="sheetwrap">${loading()}</div>`;
+  const j=await api('revisionStart'); if(!j.ok){ host.innerHTML=''; toast(j.msg); return; } CUR_SHEET=j.session;
+  host.innerHTML=`<div class="sheetwrap" role="dialog" aria-label="${esc(j.item.title)}"><div class="sheetbar"><b>${esc(j.item.title)}</b><span style="flex:1"></span><button class="btn gold sm" id="sclose" type="button">Close</button></div><iframe id="sframe" title="${esc(j.item.title)}"></iframe></div>`;
+  document.getElementById('sframe').srcdoc=linkable(j.html); document.getElementById('sclose').onclick=()=>{ host.innerHTML=''; CUR_SHEET=null; refresh(); }; }
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-revstart]'); if(b){ e.preventDefault(); openRevision(); } });
 window.addEventListener('message',e=>{ const d=e.data, f=document.getElementById('sframe'); if(!d||d.sopaan!=='score'||!f||e.source!==f.contentWindow||!CUR_SHEET) return;
   api('score',{item:CUR_SHEET,part:String(d.part||''),name:String(d.name||''),c:+d.c,n:+d.n}).then(j=>{ if(j&&j.ok&&!j.duplicate&&D&&D.scores) D.scores.push({item:CUR_SHEET,part:d.part,name:d.name,c:+d.c,n:+d.n,on:Date.now()}); }).catch(()=>{}); });
 const SCT={act:[[0,1],[.1,8],[.2,12],[.3,15],[.4,18],[.5,20.5],[.6,23],[.7,26],[.8,29],[.9,32.5],[1,36]],psat:[[0,160],[.2,300],[.4,420],[.5,480],[.6,540],[.7,600],[.8,660],[.9,710],[1,760]]};
@@ -1283,10 +1404,10 @@ const P=id=>(D.programs||[]).find(p=>p.id===id);
 const pname=id=>{ const p=P(id); return p?p.name:id; };
 const tname=id=>{ const t=(D.teachers||[]).find(t=>t.id===id); return t?t.name:(id||'—'); };
 function staffView(kind){
-  const tabs = kind==='admin'? [['home','Home'],['teachers','Teachers & programs'],['referrals','Enquiries'+newRefs()],['students','All students'],['calendar','Calendar'],['doubts','Doubts'+openDoubts()],['notices','Announcements'],['enrol','Quick enrol'],['addprog','Add program'],['payments','Payments'],['insights','Insights'],['builder','Test builder'],['upload','Upload sheets'],['map','Programs & mapping'],['classes','Class log']]
-    : [['home','Home'],['students','My students'],['calendar','Calendar'],['doubts','Doubts'+openDoubts()],['notices','Announcements'],['enrol','Quick enrol'],['builder','Test builder'],['classes','Class log'],['map','My programs']];
+  const tabs = kind==='admin'? [['home','Home'],['teachers','Teachers & programs'],['referrals','Enquiries'+newRefs()],['students','All students'],['classview','Class view'],['calendar','Calendar'],['doubts','Doubts'+openDoubts()],['notices','Announcements'],['enrol','Quick enrol'],['addprog','Add program'],['payments','Payments'],['insights','Insights'],['builder','Test builder'],['upload','Upload sheets'],['map','Programs & mapping'],['classes','Class log']]
+    : [['home','Home'],['students','My students'],['classview','Class view'],['calendar','Calendar'],['doubts','Doubts'+openDoubts()],['notices','Announcements'],['enrol','Quick enrol'],['builder','Test builder'],['classes','Class log'],['map','My programs']];
   if(!view.tab) view.tab=tabs[0][0];
-  const body= view.tab==='teachers'?aTeachers(): view.tab==='students'?studentsTab(kind): view.tab==='enrol'?enrolTab(kind): view.tab==='addprog'?addProgTab(): view.tab==='upload'?uploadTab(): view.tab==='builder'?builderTab(): view.tab==='payments'?paymentsTab(): view.tab==='insights'?insightsTab(): view.tab==='classes'?classLog(): view.tab==='calendar'?calendarTab(kind): view.tab==='home'?homeTab(kind): view.tab==='referrals'?referralsTab(): view.tab==='doubts'?doubtsTab(): view.tab==='notices'?noticesTab(kind): mapTab();
+  const body= view.tab==='teachers'?aTeachers(): view.tab==='students'?studentsTab(kind): view.tab==='enrol'?enrolTab(kind): view.tab==='addprog'?addProgTab(): view.tab==='upload'?uploadTab(): view.tab==='builder'?builderTab(): view.tab==='classview'?classViewTab(): view.tab==='payments'?paymentsTab(): view.tab==='insights'?insightsTab(): view.tab==='classes'?classLog(): view.tab==='calendar'?calendarTab(kind): view.tab==='home'?homeTab(kind): view.tab==='referrals'?referralsTab(): view.tab==='doubts'?doubtsTab(): view.tab==='notices'?noticesTab(kind): mapTab();
   return header(kind==='admin'?'Admin':'Teacher panel',kind==='admin'?'Admin':'Teacher'+(D.me&&D.me.name?' · '+esc(D.me.name):''))+`<div class="wrap"><div class="tabs" style="margin-bottom:18px">${tabs.map(([k,l])=>`<button type="button" class="tab ${view.tab===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}<button type="button" class="tab" data-reload style="margin-left:auto">Refresh</button></div>${body}</div>`;
 }
 function studentsTab(kind){
@@ -1578,6 +1699,43 @@ function wireBuilder(){
     for(const sid of ids){ const j=await api('addHomework',{sid,entries:[{item:TB.assign}],due:until,until,note}); if(j.ok) ok++; else bad.push(sid+': '+j.msg); }
     TB.assign=null; toast(ok+' student'+(ok===1?'':'s')+' assigned'+(bad.length?' · not assigned: '+bad.join('; '):'.')); await refresh(); };
 }
+/* ---------- Class view: every student at a glance, with weak topics ---------- */
+let CV={data:null,loading:false,sort:'attention',q:'',teacher:''};
+async function cvLoad(){ CV.loading=true; const j=await api('classView'); CV.loading=false; if(!j.ok){ toast(j.msg); return; } CV.data=j; if(view.tab==='classview') render(); }
+function cvDays(d){ if(!d) return null; const t=new Date(d+'T00:00:00'), n=new Date(); return Math.floor((n-t)/86400000); }
+function cvRow(s){ const x=(CV.data.students||{})[s.id]||{}, pct=s.total?Math.round(100*s.done/s.total):0, days=cvDays(s.lastActive), open=(s.homework||[]).filter(h=>!h.done&&!h.closed).length;
+  const flags=[]; if(days===null||days>7) flags.push('inactive'); if(s.hwOverdue) flags.push('overdue'); if(x.avg!==null&&x.avg!==undefined&&x.avg<50) flags.push('low'); if(x.trend!==null&&x.trend!==undefined&&x.trend<=-10) flags.push('down');
+  return {s,x,pct,days,open,flags}; }
+function classViewTab(){
+  if(!CV.data){ if(!CV.loading) cvLoad(); return `<h1 style="font-size:32px">Class view</h1>${loading()}`; }
+  let rows=(D.students||[]).filter(s=>s.status!=='Paused').map(cvRow);
+  if(CV.teacher) rows=rows.filter(r=>r.s.teacher===CV.teacher);
+  if(CV.q){ const q=CV.q.toLowerCase(); rows=rows.filter(r=>(r.s.name+' '+r.s.id+' '+(r.s.progs||[]).join(' ')).toLowerCase().includes(q)); }
+  const sorters={attention:(a,b)=>b.flags.length-a.flags.length||(a.x.avg??101)-(b.x.avg??101), name:(a,b)=>a.s.name.localeCompare(b.s.name), progress:(a,b)=>a.pct-b.pct, score:(a,b)=>(a.x.avg??-1)-(b.x.avg??-1), active:(a,b)=>(b.days??999)-(a.days??999)};
+  rows.sort(sorters[CV.sort]||sorters.attention);
+  const all=(D.students||[]).filter(s=>s.status!=='Paused').map(cvRow), need=all.filter(r=>r.flags.length).length, avgs=all.map(r=>r.x.avg).filter(v=>v!==null&&v!==undefined), classAvg=avgs.length?Math.round(avgs.reduce((a,b)=>a+b,0)/avgs.length):null;
+  const pname=id=>((D.programs||[]).find(p=>p.id===id)||{}).name||id, FL={inactive:'Not active for 7+ days',overdue:'Overdue homework',low:'Average below 50%',down:'Scores falling'};
+  const tr=r=>{ const s=r.s,x=r.x; return `<tr class="${r.flags.length?'cvflag':''}"><td><b>${esc(s.name)}</b><br><span class="mono" style="font-size:12px;color:var(--soft)">${esc(s.id)}</span><br><span style="font-size:12.5px;color:var(--soft)">${esc((s.progs||[]).map(pname).join(', ').slice(0,80))}</span></td>
+   <td style="min-width:120px"><div class="cvbar"><i style="width:${r.pct}%"></i></div><span style="font-size:12.5px">${s.done}/${s.total} sheets · ${r.pct}%</span></td>
+   <td>${r.days===null?'<span class="pill p-bad">never</span>':r.days===0?'today':r.days===1?'yesterday':`<span class="${r.days>7?'cvbad':''}">${r.days} days ago</span>`}</td>
+   <td>${x.avg===null||x.avg===undefined?'<span style="color:var(--soft)">no tests yet</span>':`<b class="${x.avg<50?'cvbad':x.avg>=75?'cvgood':''}">${x.avg}%</b> ${x.trend===null||x.trend===undefined?'':x.trend>=5?`<span class="cvgood">▲ ${x.trend}</span>`:x.trend<=-5?`<span class="cvbad">▼ ${-x.trend}</span>`:'<span style="color:var(--soft)">●</span>'}<br><span style="font-size:12px;color:var(--soft)">${x.tests} test${x.tests===1?'':'s'}${x.last?` · last ${x.last.pct}%`:''}</span>`}</td>
+   <td>${r.open} open${s.hwOverdue?`<br><span class="cvbad">${s.hwOverdue} overdue</span>`:''}</td>
+   <td>${(x.weak||[]).map(w=>`<span class="cvchip" title="${esc(w.topic)}">${esc(w.topic.length>42?w.topic.slice(0,40)+'…':w.topic)} · ${w.pct}%</span>`).join('')||'<span style="color:var(--soft)">—</span>'}</td>
+   <td style="white-space:nowrap"><button class="btn ghost sm" type="button" data-cvopen="${esc(s.id)}">Open</button></td></tr>`; };
+  const teachers=D.teachers||[];
+  return `<div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:12px"><div><h1 style="font-size:32px">Class view</h1><span style="color:var(--soft)">Every student at a glance. Rows marked in amber need attention.</span></div><button class="btn ghost sm" type="button" data-cvrefresh>Refresh scores</button></div>
+  <div class="cvstats"><div><b>${all.length}</b>active students</div><div><b>${need}</b>need attention</div><div><b>${classAvg===null?'—':classAvg+'%'}</b>class average (last 5 tests)</div><div><b>${all.reduce((a,r)=>a+(r.s.hwOverdue||0),0)}</b>overdue assignments</div></div>
+  ${(CV.data.classWeak||[]).length?`<div class="card" style="margin:12px 0"><span class="seclabel">Topics the class finds hardest</span><div style="margin-top:6px">${CV.data.classWeak.map(w=>`<span class="cvchip big">${esc(w.topic)} · <b>${w.pct}%</b> · ${w.students} student${w.students===1?'':'s'}</span>`).join('')}</div><p style="font-size:13px;color:var(--soft);margin:6px 0 0">Plan a revision class or build a mixed test on these with the Test builder.</p></div>`:''}
+  <div class="row" style="gap:8px;margin:10px 0;flex-wrap:wrap"><input class="f" id="cvq" placeholder="Search name, ID or program" value="${esc(CV.q)}" style="max-width:280px">
+   <select class="f" id="cvsort" style="max-width:220px">${[['attention','Needs attention first'],['name','Name'],['progress','Lowest progress first'],['score','Lowest score first'],['active','Least active first']].map(([k,n])=>`<option value="${k}" ${CV.sort===k?'selected':''}>${n}</option>`).join('')}</select>
+   ${teachers.length?`<select class="f" id="cvteacher" style="max-width:220px"><option value="">All teachers</option>${teachers.map(t=>`<option value="${esc(t.id)}" ${CV.teacher===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select>`:''}</div>
+  <div class="tbox"><table class="cvt"><thead><tr><th>Student</th><th>Progress</th><th>Last active</th><th>Test average</th><th>Homework</th><th>Weak topics</th><th></th></tr></thead><tbody>${rows.map(tr).join('')||'<tr><td colspan="7">No students.</td></tr>'}</tbody></table></div>
+  <p style="font-size:13px;color:var(--soft)">Attention flags: ${Object.values(FL).join(' · ')}. Test averages use each student's last 5 timed tests; the arrow compares them with the 5 before.</p>`; }
+function wireClassView(){ const q=document.getElementById('cvq'); if(q){ q.oninput=()=>{ CV.q=q.value; clearTimeout(q._t); q._t=setTimeout(()=>{ render(); const n=document.getElementById('cvq'); if(n){ n.focus(); n.setSelectionRange(n.value.length,n.value.length); } },300); }; }
+  const so=document.getElementById('cvsort'); if(so) so.onchange=()=>{ CV.sort=so.value; render(); };
+  const te=document.getElementById('cvteacher'); if(te) te.onchange=()=>{ CV.teacher=te.value; render(); };
+  const rf=app.querySelector('[data-cvrefresh]'); if(rf) rf.onclick=()=>{ CV.data=null; render(); };
+  app.querySelectorAll('[data-cvopen]').forEach(b=>b.onclick=()=>{ sel=b.dataset.cvopen; view.tab='students'; render(); window.scrollTo(0,0); }); }
 function uploadTab(){ const c=upCounts();
   return `<h1 style="font-size:32px">Upload sheets</h1><p style="color:var(--soft);margin:4px 0 18px;max-width:780px">Put new or updated sheets straight into your private Drive folder — no GitHub needed. Name each file with its <b>Item ID</b> (for example <span class="mono">CHIBCAM-22-2.html</span>), or choose a <b>.zip</b> of a whole program. Sample-paper PDFs (<span class="mono">SP-L1-01_Paper.pdf</span>, <span class="mono">SP-L1-01_MarkingScheme.pdf</span>) and answer keys (<span class="mono">SP-L1-01_answers.json</span>) go here too. A file that is already in Drive is <b>replaced</b>, so links and students' progress stay. A new file is added only if its row is in the Content Map.</p>
   <div class="card" style="display:flex;flex-direction:column;gap:14px"><div class="row" style="gap:10px;flex-wrap:wrap"><label class="btn gold" for="upf" style="cursor:pointer">Choose files or a zip</label><input type="file" id="upf" multiple accept=".html,.htm,.zip,.pdf,.json" hidden>
@@ -1643,6 +1801,7 @@ function bind(){
   app.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>openPreview(b.dataset.pv,b.dataset.pvp||''));
   if(view.tab==='upload') wireUpload();
   if(view.tab==='builder') wireBuilder();
+  if(view.tab==='classview') wireClassView();
   if(view.tab==='payments') wirePayments();
   app.querySelectorAll('[data-start]').forEach(a=>a.addEventListener('click',()=>startClass(a.dataset.start)));
   const s=sel&&D&&(D.students||[]).find(x=>x.id===sel);
@@ -1690,7 +1849,8 @@ if('serviceWorker' in navigator && location.protocol==='https:'){ navigator.serv
 render();
 if(!REF) (async()=>{ const j=await api('catalog'); if(j.ok){ catalog=j.programs; SITE=j.site||SITE; PAY=j.pay||PAY; if(view.page==='home'||view.page==='login') render(); if(view.page==='home') hit('home');
   const rn=location.search.match(/[?&]renew=([\w-]+)/); if(rn){ const sid=(location.search.match(/[?&]sid=([\w-]+)/)||[])[1]||'', n=decodeURIComponent((location.search.match(/[?&]n=([^&]*)/)||[])[1]||''); history.replaceState(null,'',location.pathname+location.hash);
-    const p=catalog.find(x=>x.id===decodeURIComponent(rn[1])); if(p&&priceOf(p)) openBuy(p,{sid,n}); else toast('Please contact us to renew this program.'); } } })();
+    const p=catalog.find(x=>x.id===decodeURIComponent(rn[1])); if(p&&priceOf(p)) openBuy(p,{sid,n}); else toast('Please contact us to renew this program.'); }
+  deepLink(); } })();
 if(token&&!REF){ refresh().then(startPolling); }
 </script>
 </body>

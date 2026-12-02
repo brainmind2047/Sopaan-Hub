@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /tpl/
+Sitemap: https://brainmind2047.github.io/Sopaan-Hub/sitemap.xml
