@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get your answer sheet checked · CBSE Class 10 Maths · Brain &amp; Mind Academy</title>
+<meta name="description" content="Upload photos or a PDF of your handwritten CBSE Class 10 Maths sample paper and get it marked step by step against the official marking scheme.">
+<style>
+:root{--ink:#14213d;--navy:#1d3a6e;--gold:#c79a3e;--bg:#f7f5f0;--card:#fff;--rule:#e4ded2;--muted:#5b6475;--ok:#1d7a4a;--bad:#b3261e}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--navy);color:#fff;padding:24px 20px 28px}
+.wrap{max-width:760px;margin:0 auto}
+h1{font:700 clamp(24px,4vw,34px)/1.2 Georgia,serif;margin:6px 0 8px}
+.sub{opacity:.92}
+main{padding:22px 20px 40px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:20px;box-shadow:0 2px 8px rgba(20,33,61,.05);margin-bottom:16px}
+label.l{display:block;font-weight:700;margin:14px 0 6px}
+.f{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--rule);border-radius:10px;background:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-weight:700;border:0;border-radius:10px;padding:13px 16px;cursor:pointer;background:var(--navy);color:#fff;text-decoration:none}
+.btn.gold{background:var(--gold)}.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn:disabled{opacity:.5;cursor:default}
+.w{width:100%}
+.err{color:var(--bad);min-height:1.4em;margin:10px 0 0}
+.muted{color:var(--muted);font-size:14.5px}
+ol.pages{margin:10px 0;padding-left:22px}ol.pages li{margin:3px 0}
+.lnk{background:none;border:0;color:var(--navy);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px}
+.big{font:700 44px/1.1 Georgia,serif;margin:6px 0}
+.secs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.sec{background:#e8eef8;border-radius:8px;padding:4px 10px;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+.copy{display:flex;gap:8px}.copy input{flex:1}
+.hp{position:absolute;left:-9999px}
+ul{padding-left:20px;margin:6px 0}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div style="font-weight:700;opacity:.9">Brain &amp; Mind Academy · Sopaan</div>
+  <h1>Get your answer sheet checked</h1>
+  <div class="sub">Solve a CBSE Class 10 Maths sample paper on paper, upload photos or a PDF, and get it marked step by step against the official marking scheme.</div>
+</div></header>
+<main><div class="wrap" id="app"></div></main>
+<footer>© Brain &amp; Mind Academy · Sopaan Practice Series</footer>
+<script>
+const API='https://script.google.com/macros/s/AKfycbzI7fqI3IJpvMWwmSl2NsjHbw93A9x9nL_Wd-MAPXlBHGv0dmbsA2XQoAZWjqweC4Gh/exec';
+const app=document.getElementById('app');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(action,body){ try{ const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action},body||{}))}); return await r.json(); }catch(e){ return {ok:false,msg:'Could not reach the server. Check your internet and try again.'}; } }
+const PAPERS=[];
+for(let l=1;l<=5;l++) for(let i=(l-1)*10+1;i<=l*10;i++) PAPERS.push({id:`SP-L${l}-${String(i).padStart(2,'0')}`,label:`Standard · Level ${l} · Sample Paper ${i}`,g:'Standard (041)'});
+for(let i=1;i<=20;i++) PAPERS.push({id:`SPB-L1-${String(i).padStart(2,'0')}`,label:`Basic · Sample Paper ${i}`,g:'Basic (0241)'});
+const q=new URLSearchParams(location.search);
+function shrinkImage(file){ return new Promise((ok,no)=>{ const img=new Image(), u=URL.createObjectURL(file); img.onload=()=>{ const max=1800, k=Math.min(1,max/Math.max(img.width,img.height)), c=document.createElement('canvas'); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k); c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(u); ok(c.toDataURL('image/jpeg',0.8).split(',')[1]); }; img.onerror=()=>no(new Error('Could not read '+file.name+'. Use a JPG or PNG photo.')); img.src=u; }); }
+function fileB64(file){ return new Promise((ok,no)=>{ const r=new FileReader(); r.onload=()=>ok(String(r.result).split(',')[1]); r.onerror=()=>no(new Error('Could not read '+file.name)); r.readAsDataURL(file); }); }
+
+let files=[], form={paper:q.get('paper')||'', name:'', code:''};
+try{ form.name=localStorage.getItem('bm-name')||''; form.code=localStorage.getItem('bm-code')||''; }catch(e){}
+function drawForm(){
+  const groups=['Standard (041)','Basic (0241)'];
+  app.innerHTML=`<div class="card">
+    <ol style="margin:0 0 6px;padding-left:20px"><li>Write your answers on paper, in order, with question numbers.</li><li>Take a clear, bright photo of every page (or scan them into one PDF).</li><li>Upload below with your checking token. Your result opens on this page.</li></ol>
+    <label class="l" for="paper">Which paper did you solve?</label>
+    <select class="f" id="paper"><option value="">Choose a paper…</option>${groups.map(g=>`<optgroup label="${g}">${PAPERS.filter(p=>p.g===g).map(p=>`<option value="${p.id}" ${p.id===form.paper?'selected':''}>${esc(p.label)}</option>`).join('')}</optgroup>`).join('')}</select>
+    <label class="l" for="nm">Your name</label><input class="f" id="nm" maxlength="60" autocomplete="name" value="${esc(form.name)}">
+    <label class="l" for="code">Checking token</label><input class="f" id="code" placeholder="BM-XXXXXX" autocapitalize="characters" spellcheck="false" value="${esc(form.code)}">
+    <div class="muted" style="margin-top:4px">Each token checks a set number of papers. Ask Brain &amp; Mind Academy for one.</div>
+    <input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="l">Answer pages</label>
+    <label class="btn gold w" for="pf" style="cursor:pointer">📷 Choose photos or a PDF</label><input id="pf" type="file" accept="image/*,application/pdf" multiple hidden>
+    <div id="plist">${files.length?`<ol class="pages">${files.map((f,i)=>`<li>${esc(f.name)} <span class="muted">${(f.size/1048576).toFixed(1)} MB</span> <button type="button" class="lnk" data-rm="${i}">remove</button></li>`).join('')}</ol>`:'<p class="muted">No pages chosen yet. Up to 30 pages, in order.</p>'}</div>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn w" id="go" type="button" ${files.length?'':'disabled'}>Upload ${files.length||''} page${files.length===1?'':'s'} for checking</button>
+  </div>
+  <p class="muted">Your pages are used only to mark this paper. Results are first marked automatically against the official marking scheme, then reviewed by a teacher.</p>`;
+  const keep=()=>{ form.paper=document.getElementById('paper').value; form.name=document.getElementById('nm').value; form.code=document.getElementById('code').value; };
+  ['paper','nm','code'].forEach(id=>document.getElementById(id).oninput=keep);
+  document.getElementById('pf').onchange=e=>{ keep(); files=files.concat([...e.target.files]).slice(0,30); drawForm(); };
+  app.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{ keep(); files.splice(+b.dataset.rm,1); drawForm(); });
+  document.getElementById('go').onclick=()=>{ keep(); send(); };
+}
+async function send(){
+  const btn=document.getElementById('go'), err=t=>{ document.getElementById('err').textContent=t||''; };
+  if(!form.paper) return err('Please choose the paper you solved.');
+  if(form.name.trim().length<2) return err('Please enter your name.');
+  if(!/^BM-?[A-Z0-9]{6}$/i.test(form.code.trim().replace(/\s+/g,''))) return err('Please enter your checking token, like BM-7KQ2MX.');
+  let code=form.code.trim().toUpperCase().replace(/\s+/g,''); if(!/^BM-/.test(code)) code='BM-'+code.slice(2);
+  try{ localStorage.setItem('bm-name',form.name.trim()); localStorage.setItem('bm-code',code); }catch(e){}
+  btn.disabled=true; err(''); btn.textContent='Starting…';
+  const s0=await api('fcStart',{code,item:form.paper,name:form.name.trim(),pages:files.length,website:document.getElementById('website').value});
+  if(!s0.ok){ btn.disabled=false; btn.textContent='Try again'; return err(s0.msg); }
+  for(let i=0;i<files.length;i++){ btn.textContent=`Uploading page ${i+1} of ${files.length}…`; const f=files[i];
+    try{ const pdf=/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name), b64=pdf?await fileB64(f):await shrinkImage(f);
+      const j=await api('fcPage',{sub:s0.sub,page:i+1,mime:pdf?'application/pdf':'image/jpeg',b64}); if(!j.ok) throw new Error(j.msg); }
+    catch(e){ btn.disabled=false; btn.textContent='Try again'; return err('Page '+(i+1)+': '+e.message); } }
+  btn.textContent='Finishing…';
+  const d=await api('fcDone',{sub:s0.sub}); if(!d.ok){ btn.disabled=false; btn.textContent='Try again'; return err(d.msg); }
+  try{ const h=JSON.parse(localStorage.getItem('bm-checks')||'[]'); h.unshift({sub:s0.sub,paper:form.paper,on:Date.now()}); localStorage.setItem('bm-checks',JSON.stringify(h.slice(0,20))); }catch(e){}
+  files=[]; history.replaceState(null,'',location.pathname+'?sub='+s0.sub); showStatus(s0.sub,d);
+}
+async function showStatus(sub,fresh){
+  const link=location.origin+location.pathname+'?sub='+sub;
+  app.innerHTML='<div class="card"><p>Loading…</p></div>';
+  const j=await api('fcStatus',{sub}); if(!j.ok){ app.innerHTML=`<div class="card"><p class="err">${esc(j.msg)}</p><a class="btn" href="${location.pathname}">Upload a paper</a></div>`; return; }
+  const save=`<label class="l">Your result link (save it, or bookmark this page)</label><div class="copy"><input class="f" readonly value="${esc(link)}" id="lk"><button class="btn ghost" type="button" id="cp">Copy</button></div>`;
+  if(j.state!=='done'){
+    app.innerHTML=`<div class="card"><div class="muted">${esc(j.title)} · ${esc(j.name)}</div>
+      <h2 style="font-family:Georgia,serif;margin:6px 0">${fresh?'Uploaded! ':''}Your paper is being checked</h2>
+      <p>${j.pages} page${j.pages===1?'':'s'} received. It is marked step by step against the official marking scheme and then reviewed by a teacher. Your result usually appears here within a day.</p>
+      ${fresh&&fresh.left!=null?`<p class="muted">Checks left on your token: ${fresh.left}.</p>`:''}${save}
+      <button class="btn w" type="button" id="rf" style="margin-top:14px">Check for my result</button></div>
+      <a class="btn ghost w" href="${location.pathname}">Upload another paper</a>`;
+    document.getElementById('rf').onclick=()=>showStatus(sub);
+  } else {
+    const lost=(j.questions||[]).filter(x=>x.awarded<x.max);
+    app.innerHTML=`<div class="card"><div class="muted">${esc(j.title)} · ${esc(j.name)}</div>
+      <div class="big">${j.marks} / ${j.total}</div>
+      ${j.sections?`<div class="secs">${Object.keys(j.sections).map(k=>`<span class="sec">Section ${k}: ${j.sections[k]}</span>`).join('')}</div>`:''}
+      ${j.summary?`<p>${esc(j.summary)}</p>`:''}
+      <h3>Where marks were lost</h3>${lost.length?`<table><tr><th>Q</th><th>Marks</th><th>Comment</th></tr>${lost.map(x=>`<tr><td>${esc(x.q)}</td><td>${x.awarded} / ${x.max}</td><td>${esc(x.note)}</td></tr>`).join('')}</table>`:'<p>None. Full marks! 🎉</p>'}
+      ${(j.strengths||[]).length?`<h3>Strengths</h3><ul>${j.strengths.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+      ${(j.improve||[]).length?`<h3>To work on</h3><ul>${j.improve.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+      ${(j.repractise||[]).length?`<p><b>Re-practise:</b> ${esc(j.repractise.join(', '))}</p>`:''}
+      <button class="btn w" type="button" id="pdf" style="margin-top:10px">⬇ Download result PDF</button>${save}</div>
+      <a class="btn ghost w" href="${location.pathname}">Upload another paper</a>`;
+    document.getElementById('pdf').onclick=async e=>{ const b=e.target; b.disabled=true; b.textContent='Preparing…'; const r=await api('fcStatus',{sub,kind:'pdf'}); b.disabled=false; b.textContent='⬇ Download result PDF'; if(!r.pdf) return alert('The PDF is not ready yet.');
+      const bin=atob(r.pdf), u8=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
+      const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([u8],{type:'application/pdf'})); a.download=r.pdfName||'Result.pdf'; document.body.appendChild(a); a.click(); a.remove(); };
+  }
+  const cp=document.getElementById('cp'); if(cp) cp.onclick=()=>{ const i=document.getElementById('lk'); i.select(); try{ navigator.clipboard.writeText(i.value); }catch(e){ document.execCommand('copy'); } cp.textContent='Copied'; };
+}
+if(q.get('sub')) showStatus(q.get('sub')); else drawForm();
+</script>
+</body>
+</html>
