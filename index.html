@@ -383,6 +383,12 @@ td{padding:12px 14px;border-bottom:1px solid #EFE8D6;vertical-align:middle}
 .sheetwrap:has(.llend){background:linear-gradient(155deg,#16264A,#3D2470)}
 .llend{max-width:560px;margin:12vh auto 0;background:#fff;border-radius:22px;padding:34px 28px;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
 .fll h3,.fll h3 *{color:#fff!important}
+.gatewrap{position:fixed;inset:0;z-index:70;background:rgba(22,38,74,.55);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:4vh 12px}
+.gatebox{position:relative;background:#fff;border-radius:20px;max-width:440px;width:100%;padding:24px 22px 18px;display:flex;flex-direction:column;gap:4px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.gatebox h3{font-size:24px;margin:6px 0 2px}.gsub{margin:0 0 8px;color:var(--soft);line-height:1.5;font-size:14.5px}
+.gatebox .l{margin-top:8px}.gatebox .f{width:100%;box-sizing:border-box}.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gopt{font-weight:400;text-transform:none;letter-spacing:0;opacity:.7}.gfine{font-size:12px;color:var(--soft);margin:10px 0 0;line-height:1.45}
+.gatex{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:0;background:#F1ECE0;cursor:pointer;font-size:15px}
 .bgtabs{display:flex;gap:6px;background:rgba(255,255,255,.12);border-radius:99px;padding:4px;margin:4px 0 6px}
 .bgtabs button{flex:1;border:0;border-radius:99px;padding:8px 10px;background:transparent;color:#E9E0FF;font:700 14px inherit;font-family:inherit;cursor:pointer}
 .bgtabs button.on{background:#fff;color:#3D2470}
@@ -953,7 +959,8 @@ async function openPreview(id,part){ const host=document.getElementById('modal')
   host.innerHTML=`<div class="sheetwrap" role="dialog" aria-label="${esc(j.item.title)}"><div class="sheetbar"><b>Preview · ${esc(j.item.title)}</b>${sub?`<span style="font-size:13.5px;color:#CFD7EA">${esc(sub)}</span>`:''}<span style="font-size:13.5px;color:#CFD7EA" class="hide-s">Nothing you do here is saved.</span><span style="flex:1"></span><button class="btn ghost sm" id="pvclose" type="button">Close</button></div><iframe id="sframe" title="${esc(j.item.title)}"></iframe></div>`;
   document.getElementById('sframe').srcdoc=linkable(j.html);
   document.getElementById('pvclose').onclick=()=>{ host.innerHTML=''; }; }
-async function openSample(id){ const sp=(catalog||[]).find(p=>p.demo===id); if(sp) hit('demo:'+sp.id); const host=document.getElementById('modal'); host.innerHTML=`<div class="sheetwrap">${loading()}</div>`;
+function openSample(id){ gate('demo',()=>openSample0(id)); }
+async function openSample0(id){ const sp=(catalog||[]).find(p=>p.demo===id); if(sp) hit('demo:'+sp.id); const host=document.getElementById('modal'); host.innerHTML=`<div class="sheetwrap">${loading()}</div>`;
   const j=await api('sample',{item:id}); if(!j.ok){ host.innerHTML=''; toast(j.msg); return; }
   const prog=(sp&&sp.id)||j.item.prog||'';
   host.innerHTML=`<div class="sheetwrap" role="dialog" aria-label="${esc(j.item.title)}"><div class="sheetbar"><b>Free demo · ${esc(j.item.title)}</b><span style="font-size:13.5px;color:#CFD7EA" class="hide-s">${j.demoOnly?'Theory and the first learning objective are open. Nothing you do here is saved.':'Nothing you do here is saved.'}</span><span style="flex:1"></span>${j.demoOnly&&prog?'<button class="btn ghost sm" id="sxtour" type="button" aria-expanded="false">Program tour</button>':''}<button class="btn gold sm" id="sxenq" type="button">${ctaText()}</button><button class="btn ghost sm" id="sxclose" type="button">Close</button></div><div class="demobody"><aside class="dtour" id="dtour" hidden><div class="dtin">${loading()}</div></aside><iframe id="sframe" title="${esc(j.item.title)}"></iframe></div></div>`;
@@ -1145,6 +1152,49 @@ async function openFree(id){ if(!freeLeft()){ toast('Today\'s free time is used.
   clearInterval(llTick); llTick=setInterval(step,1000); step();
   document.getElementById('sxclose').onclick=()=>{ step(); clearInterval(llTick); llTick=null; host.innerHTML=''; render(); setTimeout(()=>goSection('free'),40); };
   document.getElementById('sxenq').onclick=()=>{ step(); clearInterval(llTick); llTick=null; host.innerHTML=''; render(); setTimeout(()=>goSection('enquire'),40); }; }
+/* ---------- Visitor sign-up: asked once before free games, reasoning and demo sheets ----------
+   Saved in the Visitors tab of the Sopaan Sheet (one row per phone number) and remembered on this device. */
+const VIS_KEY='sp_visitor';
+function visGet(){ try{ const v=JSON.parse(localStorage.getItem(VIS_KEY)||'null'); return v&&v.vid?v:null; }catch(e){ return null; } }
+function visSet(v){ try{ v?localStorage.setItem(VIS_KEY,JSON.stringify(v)):localStorage.removeItem(VIS_KEY); }catch(e){} }
+const DIAL={IN:'+91',AE:'+971',SA:'+966',QA:'+974',KW:'+965',OM:'+968',BH:'+973',SG:'+65',US:'+1',GB:'+44',CA:'+1',AU:'+61',NZ:'+64',XX:'+'};
+const GATEWHY={games:'play the free puzzle of the day',reasoning:'start your 20 free reasoning questions',demo:'open the free demo sheet'};
+function gate(purpose,next){ if(token||visGet()){ next(); return; }
+  const host=document.getElementById('modal'), dial=DIAL[COUNTRY]||'+';
+  host.innerHTML=`<div class="gatewrap" role="dialog" aria-modal="true" aria-labelledby="gth"><form class="gatebox" id="gform" novalidate>
+   <button type="button" class="gatex" id="gx" aria-label="Close">✕</button>
+   <span class="ftag">Free · sign up once</span><h3 id="gth">Tell us a little about you</h3>
+   <p class="gsub">Sign up once to ${GATEWHY[purpose]||'continue'}. It's free. We use your number only to share your progress and Sopaan updates, never for spam.</p>
+   <label class="l" for="g_name">Your name *</label><input class="f" id="g_name" autocomplete="name" maxlength="80" required>
+   <div class="g2"><div><label class="l" for="g_who">I am a</label><select class="f" id="g_who"><option>Student</option><option>Parent</option><option>Teacher</option><option>Job aspirant</option></select></div>
+    <div><label class="l" for="g_grade">Class or level</label><select class="f" id="g_grade"><option value="">Choose…</option>${['Class 1–5','Class 6','Class 7','Class 8','Class 9','Class 10','Class 11','Class 12','College','Preparing for a job exam','Other'].map(x=>`<option>${x}</option>`).join('')}</select></div></div>
+   <label class="l" for="g_phone">Phone / WhatsApp *</label><input class="f" id="g_phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" value="${esc(dial)} " required>
+   <label class="l" for="g_email">Email <span class="gopt">(optional)</span></label><input class="f" id="g_email" type="email" autocomplete="email" maxlength="120">
+   <label class="l" for="g_country">Country</label><select class="f" id="g_country">${COUNTRIES.map(([k,n])=>`<option value="${k}"${k===COUNTRY?' selected':''}>${esc(n)}</option>`).join('')}</select>
+   <input id="g_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
+   <div id="gmsg"></div><button class="btn sgold" type="submit" id="gsub" style="width:100%;margin-top:6px">Continue</button>
+   <p class="gfine">By continuing you agree that Brain &amp; Mind Academy may contact you on this number about Sopaan. See our <a href="policies/privacy.html" target="_blank" rel="noopener">privacy policy</a>.</p></form></div>`;
+  const $=q=>document.getElementById(q), close=()=>{ host.innerHTML=''; };
+  $('gx').onclick=close; host.querySelector('.gatewrap').addEventListener('click',e=>{ if(e.target.classList.contains('gatewrap')) close(); });
+  $('g_country').onchange=()=>{ const ph=$('g_phone'), d=DIAL[$('g_country').value]||'+'; if(/^\+\d*\s*$/.test(ph.value.trim()+' ')||!ph.value.trim()) ph.value=d+' '; };
+  setTimeout(()=>$('g_name').focus(),40);
+  $('gform').onsubmit=async e=>{ e.preventDefault(); const m=$('gmsg'), b=$('gsub');
+    const body={name:$('g_name').value.trim(),who:$('g_who').value,grade:$('g_grade').value,phone:$('g_phone').value.trim(),email:$('g_email').value.trim(),country:countryName($('g_country').value),purpose,website:$('g_web').value};
+    if(body.name.length<2){ m.innerHTML='<div class="err">Please enter your name.</div>'; $('g_name').focus(); return; }
+    if(body.phone.replace(/[^0-9]/g,'').length<8){ m.innerHTML='<div class="err">Please enter your phone or WhatsApp number with country code.</div>'; $('g_phone').focus(); return; }
+    if(body.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(body.email)){ m.innerHTML='<div class="err">Please check the email address.</div>'; $('g_email').focus(); return; }
+    b.disabled=true; b.textContent='Saving…'; const j=await api('visitor',body); b.disabled=false; b.textContent='Continue';
+    if(!j.ok){ m.innerHTML='<div class="err">'+esc(j.msg||'Something went wrong. Please try again.')+'</div>'; return; }
+    if($('g_country').value!==COUNTRY){ setCountry($('g_country').value); }
+    visSet({vid:j.vid,name:body.name,phone:body.phone}); hit('visitor:'+purpose); close(); toast(j.back?`Welcome back, ${body.name.split(' ')[0]}!`:`Thanks, ${body.name.split(' ')[0]}! Enjoy.`); next(); };
+}
+/* the free daily activity is also counted on the server by phone number, so it is one a day on any device */
+async function bgServerOk(kind){ const v=visGet(); if(!v) return true;
+  const j=await api('freeUse',{vid:v.vid,kind}); if(j.ok) return true;
+  if(j.used){ bgSave({used:'quiz',server:true}); toast(j.msg); render(); setTimeout(()=>goSection('free'),40); return false; }
+  if(/sign up again/i.test(j.msg||'')){ visSet(null); toast('Please sign up again.'); return false; }
+  return true; /* server not reachable: allow, the device limit still applies */ }
+
 /* ---------- Free Brain Gym (Logic Ladder): one free activity a day for visitors ----------
    Either 20 Level 1 reasoning questions (fixed daily set per topic) or 1 puzzle of the day.
    Full access (all 5 levels, own tests, unlimited practice) needs the Logic Ladder program. */
@@ -1161,14 +1211,14 @@ const BGGAMES=[['sudoku','Mini Sudoku','Fill the 6×6 grid so every row, column 
 function bgBuyLine(){ const fp=freeProg(); return fp&&priceOf(fp)?`<span class="fleft">Full Logic Ladder: all 5 levels, your own tests and unlimited practice · <b>${money(priceOf(fp),CUR)} a year</b></span>`:''; }
 function bgCard(){
   const st=bgState(), done=!!st.used;
-  if(done) return `<div class="fcard fll"><span class="ftag">Free Brain Gym · every day</span><h3>Today's free activity is done ✓</h3><p>You ${st.used==='quiz'?`answered today's 20 free questions${st.score!=null?` and scored <b>${st.score}/20</b>`:''}`:'played today\'s free puzzle'}. Come back tomorrow for a new free set or puzzle.</p>${bgBuyLine()}${freeProg()&&canBuy(freeProg())?`<button type="button" class="btn sgold" data-bgbuy style="width:100%">Get full Logic Ladder</button>`:''}</div>`;
+  if(done) return `<div class="fcard fll"><span class="ftag">Free Brain Gym · every day</span><h3>Today's free activity is done ✓</h3><p>You ${st.server?'have already used today\'s free activity':st.used==='quiz'?`answered today's 20 free questions${st.score!=null?` and scored <b>${st.score}/20</b>`:''}`:'played today\'s free puzzle'}. Come back tomorrow for a new free set or puzzle.</p>${bgBuyLine()}${freeProg()&&canBuy(freeProg())?`<button type="button" class="btn sgold" data-bgbuy style="width:100%">Get full Logic Ladder</button>`:''}</div>`;
   return `<div class="fcard fll"><span class="ftag">Free Brain Gym · every day · no sign-up</span><h3>Reasoning &amp; puzzles, free daily</h3>
    <p>Choose <b>one</b> free activity a day: <b>20 reasoning questions</b> (Level 1 · Starter) or <b>1 puzzle of the day</b>. Great for SSC, Banking, Railways, CAT and school Olympiads.</p>
    <div class="bgtabs" role="tablist"><button type="button" class="on" data-bgtab="q" role="tab" aria-selected="true">20 questions</button><button type="button" data-bgtab="p" role="tab" aria-selected="false">Puzzle of the day</button></div>
    <div class="bgpane" data-bgpane="q"><label class="l" for="bgtopic" style="color:#E9E0FF">Choose a topic (Level 1 · Starter)</label><select class="f" id="bgtopic">${BGTOPICS.map(([id,t])=>`<option value="${id}">${esc(t)}</option>`).join('')}</select>
     <button type="button" class="btn sgold" id="bgquiz" style="width:100%">Start 20 free questions</button></div>
    <div class="bgpane" data-bgpane="p" hidden><div class="bggames">${BGGAMES.map(([k,t,d])=>`<button type="button" class="bggame" data-bggame="${k}"><b>${t}</b><span>${d}</span></button>`).join('')}</div></div>
-   <span class="fleft">One free activity a day: 20 questions <b>or</b> 1 puzzle, in a fixed daily pattern.</span>${bgBuyLine()}</div>`;
+   <span class="fleft">One free activity a day: 20 questions <b>or</b> 1 puzzle, in a fixed daily pattern. Sign up once with your phone number.</span>${bgBuyLine()}</div>`;
 }
 function bgShell(title,body){ const host=document.getElementById('modal');
   host.innerHTML=`<div class="sheetwrap bgwrap" role="dialog" aria-label="${esc(title)}"><div class="sheetbar"><b>Free · ${esc(title)}</b><span style="flex:1"></span><button class="btn ghost sm" id="bgclose" type="button">Close</button></div><div class="bgbody">${body}</div></div>`;
@@ -1178,6 +1228,8 @@ function bgEndCta(msg){ const fp=freeProg();
   return `<div class="bgend"><h3>${msg}</h3><p>That's today's free activity. Come back tomorrow for a new one, or unlock every topic at all 5 levels, timed tests of your choice, unlimited practice and progress reports.</p>
    <div class="row" style="gap:10px;justify-content:center;flex-wrap:wrap">${fp&&canBuy(fp)?`<button class="btn sgold" type="button" data-bgbuy>Get Logic Ladder · ${money(priceOf(fp),CUR)} a year</button>`:''}<button class="btn ghost" type="button" data-bgenq>Ask about classes or courses</button></div></div>`; }
 async function bgQuiz(topic){ if(bgUsed()){ toast('Today\'s free activity is used. Come back tomorrow.'); return; }
+  if(!token&&!visGet()){ gate('reasoning',()=>bgQuiz(topic)); return; }
+  if(!(await bgServerOk('quiz:'+topic))) return;
   hit('bg:quiz:'+topic); const body=bgShell((BGTOPICS.find(t=>t[0]===topic)||[0,'Reasoning'])[1],loading());
   let D; try{ D=await bgData(); }catch(e){ body.innerHTML='<p style="padding:20px">Could not load the questions. Please check your connection and try again.</p>'; return; }
   const T=D.topics.find(t=>t.id===topic); if(!T){ body.innerHTML='<p style="padding:20px">This topic is not available.</p>'; return; }
@@ -1204,8 +1256,10 @@ function bgEval(s){ let p=0; const t=s.replace(/\s+/g,'').replace(/×/g,'*').rep
   const add=()=>{ let v=mul(); while(t[p]==='+'||t[p]==='-'){ const o=t[p++], w=mul(); v=o==='+'?v+w:v-w; } return v; };
   const v=add(); if(p!==t.length) throw 0; return v; }
 function bgMagic(r){ let m=[[2,7,6],[9,5,1],[4,3,8]]; const rot=a=>a[0].map((_,i)=>a.map(rw=>rw[i]).reverse()); for(let k=Math.floor(r()*4);k>0;k--) m=rot(m); if(r()<.5) m=m.map(rw=>rw.slice().reverse()); const show=new Set(bgShuffle([0,1,2,3,4,5,6,7,8],r).slice(0,3)); return {m,show}; }
-function bgGame(kind){ if(bgUsed()){ toast('Today\'s free activity is used. Come back tomorrow.'); return; }
-  const G=BGGAMES.find(g=>g[0]===kind); if(!G) return; hit('bg:game:'+kind); bgSave({used:'puzzle',game:kind});
+async function bgGame(kind){ if(bgUsed()){ toast('Today\'s free activity is used. Come back tomorrow.'); return; }
+  const G=BGGAMES.find(g=>g[0]===kind); if(!G) return;
+  if(!token&&!visGet()){ gate('games',()=>bgGame(kind)); return; }
+  if(!(await bgServerOk('puzzle:'+kind))) return; hit('bg:game:'+kind); bgSave({used:'puzzle',game:kind});
   const r=bgRng(today()+'|'+kind), body=bgShell(G[1]+' · puzzle of the day','');
   const wrap=(inner,howto)=>`<div class="bgq"><p class="bgtext">${howto}</p>${inner}<div class="bgsol" id="bgmsg" hidden></div><div class="row" style="gap:10px;flex-wrap:wrap;margin-top:12px"><button type="button" class="btn" id="bgcheck">Check my answer</button><button type="button" class="btn ghost" id="bgshow">Show the answer</button></div></div><div id="bgafter"></div>`;
   const msg=(ok,t)=>{ const m=document.getElementById('bgmsg'); m.hidden=false; m.innerHTML=`<b>${ok?'Solved ✓':'Not yet'}</b> ${t}`; if(ok) finish(true); };
