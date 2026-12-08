@@ -584,6 +584,17 @@ td{padding:12px 14px;border-bottom:1px solid #EFE8D6;vertical-align:middle}
 .ring span{width:70px;height:70px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font:600 18px 'IBM Plex Mono',monospace;color:var(--navy)}
 .stat{display:flex;flex-direction:column;gap:2px;min-width:90px}.stat b{font-family:Fraunces,serif;font-size:28px;color:var(--navy)}.stat span{font-size:13.5px;color:var(--soft)}
 .att{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-bottom:1px solid #EFE8D6}.att:last-child{border-bottom:none}
+.fbbox{max-width:480px}.fbbox h3{margin:4px 0 2px;font-size:22px}.fbsub{margin:0 0 8px;color:var(--soft);font-size:14px}
+.fbrow{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin:10px 0}.fbl{flex:1 1 100%;font-weight:600;font-size:15px}
+.fbstars{display:inline-flex;gap:2px}.fbs{border:0;background:none;font-size:30px;line-height:1;padding:4px 3px;color:#D9D2C1;cursor:pointer;min-width:40px;min-height:40px;border-radius:8px}
+.fbs.on{color:#D9A23B}.fbs:focus-visible{outline:2px solid var(--goldtx)}.fbw{font-size:13.5px;color:var(--soft);font-weight:600}
+.fbprivate{font-size:12.5px;color:var(--soft);margin:6px 0 0}.fbcard{border-left:4px solid #D9A23B}
+.fbstat b{font-size:26px}.fbtab{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}.fbtab th,.fbtab td{text-align:left;padding:7px 10px;border-bottom:1px solid #EFE8D6;white-space:nowrap}.fbtab th{font-size:12.5px;color:var(--soft);font-weight:700}
+.fblist{display:flex;flex-direction:column;gap:10px;margin-top:10px}.fbitem{border:1px solid #EFE8D6;border-radius:12px;padding:10px 14px}
+.fbhead{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.fbwhat{font-weight:600}.fbmeta{font-size:13px;color:var(--soft)}
+.fbrates{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13.5px;margin-top:6px}.fbst{color:#D9A23B;letter-spacing:1px}.fbst.lo{color:#C0563B}
+.fbnote{margin:6px 0 0;font-size:14.5px;background:#FBF7EC;border-radius:8px;padding:8px 10px}
+@media (prefers-reduced-motion:reduce){.fbs{transition:none}}
 .seclabel{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--goldtx);font-weight:700}
 </style>
 </head>
@@ -1466,6 +1477,72 @@ let VIEWZ=LS.get('sopaan-viewzone')||''; const vz=()=>VIEWZ&&ZONES[VIEWZ]?{timeZ
 const vzLabel=()=>VIEWZ&&ZONES[VIEWZ]?VIEWZ:'your time';
 function zoneSwitch(){ return `<label style="display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--soft)">Show times in <select class="f" data-viewzone style="width:auto;padding:7px 10px;font-size:14px"><option value="">My time</option>${Object.keys(ZONES).map(k=>`<option value="${k}" ${VIEWZ===k?'selected':''}>${ZNAME[k]}</option>`).join('')}</select></label>`; }
 function inZone(ms,lab){ return new Date(ms).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit',timeZone:ZONES[lab]})+' '+lab; }
+/* ===== Student feedback after every class and every finished sheet; compiled for the admin in one place ===== */
+const FB_SKIP='sp_fbskip';
+function fbSkipped(k){ try{ return (JSON.parse(localStorage.getItem(FB_SKIP)||'[]')).includes(k); }catch(e){ return false; } }
+function fbSkip(k){ try{ const a=JSON.parse(localStorage.getItem(FB_SKIP)||'[]'); if(!a.includes(k)) a.push(k); localStorage.setItem(FB_SKIP,JSON.stringify(a.slice(-400))); }catch(e){} }
+const fbDone=k=>!!(D&&(D.fb||[]).includes(k));
+function fbStars(name,label){ return `<div class="fbrow"><span class="fbl">${label}</span><span class="fbstars" role="radiogroup" aria-label="${esc(label)}">${[1,2,3,4,5].map(n=>`<button type="button" class="fbs" data-fbn="${name}" data-v="${n}" role="radio" aria-checked="false" aria-label="${n} star${n>1?'s':''}">★</button>`).join('')}</span></div>`; }
+const FBWORD=['','Poor','Okay','Good','Very good','Excellent'];
+function fbAsk(kind,ref,title,sub){ const key=kind+':'+ref; if(role!=='student') return; if(fbDone(key)||fbSkipped(key)) return;
+  const host=document.getElementById('modal');
+  host.innerHTML=`<div class="ov" id="fbov"><form class="mbox fbbox" id="fbf" role="dialog" aria-modal="true" aria-labelledby="fbt" novalidate>
+   <span class="kick">${kind==='class'?'Rate your class':'Rate this sheet'}</span><h3 id="fbt" class="serif">${esc(title)}</h3>${sub?`<p class="fbsub">${esc(sub)}</p>`:''}
+   ${fbStars('q',kind==='class'?'Quality of the class':'Quality of the sheet')}${fbStars('u','How well did you understand it?')}${fbStars('t',kind==='class'?'Your teacher today':'Help from your teacher')}
+   <label class="l" for="fbc">Anything you noticed or want to share? <span style="font-weight:400;text-transform:none;letter-spacing:0;opacity:.7">(optional)</span></label>
+   <textarea class="f" id="fbc" rows="3" maxlength="1500" placeholder="e.g. the examples helped; question 7 was confusing; please slow down on graphs…"></textarea>
+   <p class="fbprivate">Your feedback goes to the academy, and helps us improve classes and sheets for everyone.</p>
+   <div id="fbmsg"></div><div class="row" style="gap:10px;margin-top:8px"><button type="submit" class="btn" style="flex:1">Send feedback</button><button type="button" class="btn ghost" id="fbno">Not now</button></div></form></div>`;
+  const val={q:0,u:0,t:0};
+  host.querySelectorAll('.fbs').forEach(b=>b.onclick=()=>{ const n=b.dataset.fbn, v=+b.dataset.v; val[n]=v; document.getElementById('fbmsg').innerHTML='';
+    host.querySelectorAll(`.fbs[data-fbn="${n}"]`).forEach(x=>{ const on=+x.dataset.v<=v; x.classList.toggle('on',on); x.setAttribute('aria-checked',+x.dataset.v===v?'true':'false'); });
+    const w=b.closest('.fbrow').querySelector('.fbw')||b.closest('.fbrow').appendChild(Object.assign(document.createElement('span'),{className:'fbw'})); w.textContent=FBWORD[v]; });
+  const close=()=>{ host.innerHTML=''; };
+  document.getElementById('fbno').onclick=()=>{ fbSkip(key); close(); render(); };
+  document.getElementById('fbf').onsubmit=async e=>{ e.preventDefault(); const c=document.getElementById('fbc').value.trim(), m=document.getElementById('fbmsg');
+    if(!val.q&&!val.u&&!val.t&&!c){ m.innerHTML='<div class="err">Tap the stars to rate, or write a comment.</div>'; return; }
+    const b=e.target.querySelector('button[type=submit]'); b.disabled=true; b.textContent='Sending…';
+    const j=await api('feedback',{kind,ref:String(ref),quality:val.q||'',understanding:val.u||'',teacher:val.t||'',comment:c});
+    b.disabled=false; b.textContent='Send feedback';
+    if(!j.ok){ m.innerHTML='<div class="err">'+esc(j.msg)+'</div>'; return; }
+    if(D){ D.fb=(D.fb||[]).concat(key); } close(); toast('Thank you for your feedback!'); render(); }; }
+/* classes that ended in the last 7 days and are not rated yet */
+function fbClassPending(){ const L=(D&&D.classRecord&&D.classRecord.list)||[], wk=Date.now()-7*864e5;
+  return L.filter(c=>c.mins&&c.start>=wk&&!fbDone('class:'+c.start)&&!fbSkipped('class:'+c.start)); }
+function fbClassCard(){ const P=fbClassPending(); if(!P.length) return ''; const c=P[0];
+  return `<section class="card fbcard"><div class="row" style="justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><span class="seclabel">Rate your class</span><h3 style="margin:4px 0 2px;font-size:20px">How was your class on ${esc(fmtWhen(c.start))}?</h3><span style="font-size:14px;color:var(--soft)">${c.notes?esc(String(c.notes).split('\n')[0]):'Tell us about the quality, how well you understood it, and your teacher.'}${P.length>1?` · ${P.length-1} more class${P.length>2?'es':''} to rate`:''}</span></div><div class="row" style="gap:8px"><button class="btn" type="button" data-fbclass="${c.start}">Rate this class</button><button class="btn ghost" type="button" data-fbclassno="${c.start}">Not now</button></div></div></section>`; }
+document.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('[data-fbclass],[data-fbclassno]'); if(!a) return; e.preventDefault();
+  if(a.dataset.fbclassno){ fbSkip('class:'+a.dataset.fbclassno); render(); return; }
+  const c=((D&&D.classRecord&&D.classRecord.list)||[]).find(x=>String(x.start)===a.dataset.fbclass); if(!c) return;
+  fbAsk('class',c.start,'Class on '+fmtWhen(c.start),c.notes?String(c.notes).split('\n')[0]:''); });
+/* ---- admin: everything in one place ---- */
+let FBL=null, FBF={k:'',t:'',p:'',low:false,com:false};
+async function loadFb(){ const j=await api('feedbackList'); FBL=j.ok?j.list:[]; if(!j.ok) toast(j.msg); render(); }
+const fbAvg=(L,k)=>{ const v=L.map(x=>x[k]).filter(x=>x!=null&&x!==''); return v.length?(v.reduce((a,b)=>a+b,0)/v.length):null; };
+const fbFmt=x=>x==null?'–':x.toFixed(1);
+const fbStarTxt=x=>x==null?'<span style="color:var(--soft)">–</span>':`<span class="fbst ${x<=2?'lo':x>=4?'hi':''}">${'★'.repeat(x)}<span style="opacity:.25">${'★'.repeat(5-x)}</span></span>`;
+function feedbackTab(){ if(FBL===null){ loadFb(); return `<h1 style="font-size:32px">Feedback</h1>${loading()}`; }
+  const all=FBL, T=[...new Set(all.map(x=>x.teacher).filter(Boolean))].sort(), Pr=[...new Set(all.map(x=>x.prog).filter(Boolean))].sort();
+  let L=all.filter(x=>(!FBF.k||x.kind===FBF.k)&&(!FBF.t||x.teacher===FBF.t)&&(!FBF.p||x.prog===FBF.p)&&(!FBF.low||[x.q,x.u,x.t].some(v=>v!=null&&v<=2))&&(!FBF.com||x.note));
+  const card=(lab,v,n)=>`<div class="stat fbstat"><b>${fbFmt(v)}</b><span>${lab}${n!=null?` · ${n}`:''}</span></div>`;
+  const grp=(key,title)=>{ const G={}; L.forEach(x=>{ const g=x[key]||'–'; (G[g]=G[g]||[]).push(x); }); const rows=Object.entries(G).sort((a,b)=>b[1].length-a[1].length);
+    return rows.length?`<div class="card" style="overflow:auto"><span class="seclabel">${title}</span><table class="fbtab"><thead><tr><th>${key==='teacher'?'Teacher':'Program'}</th><th>Ratings</th><th>Quality</th><th>Understanding</th><th>Teacher</th><th>Low (≤2)</th></tr></thead><tbody>${rows.map(([g,a])=>`<tr><td>${esc(g)}</td><td>${a.length}</td><td>${fbFmt(fbAvg(a,'q'))}</td><td>${fbFmt(fbAvg(a,'u'))}</td><td>${fbFmt(fbAvg(a,'t'))}</td><td>${a.filter(x=>[x.q,x.u,x.t].some(v=>v!=null&&v<=2)).length}</td></tr>`).join('')}</tbody></table></div>`:''; };
+  return `<h1 style="font-size:32px;margin-bottom:4px">Feedback</h1><p style="color:var(--soft);margin:0 0 14px">Ratings and comments from students after every class and every finished sheet, for all teachers and subjects. Also saved in the Feedback tab of the Sopaan Sheet.</p>
+   <div class="card"><div class="row" style="gap:26px;flex-wrap:wrap">${card('Quality',fbAvg(L,'q'))}${card('Understanding',fbAvg(L,'u'))}${card('Teacher',fbAvg(L,'t'))}<div class="stat fbstat"><b>${L.length}</b><span>ratings${L.length!==all.length?` (of ${all.length})`:''}</span></div><div class="stat fbstat"><b>${L.filter(x=>x.note).length}</b><span>with comments</span></div></div></div>
+   <div class="card"><div class="row" style="gap:10px;flex-wrap:wrap;align-items:center">
+    <select class="f" data-fbf="k" style="width:auto"><option value="">Classes and sheets</option><option ${FBF.k==='Class'?'selected':''}>Class</option><option ${FBF.k==='Sheet'?'selected':''}>Sheet</option></select>
+    <select class="f" data-fbf="t" style="width:auto"><option value="">All teachers</option>${T.map(t=>`<option ${FBF.t===t?'selected':''}>${esc(t)}</option>`).join('')}</select>
+    <select class="f" data-fbf="p" style="width:auto;max-width:280px"><option value="">All programs</option>${Pr.map(t=>`<option ${FBF.p===t?'selected':''}>${esc(t)}</option>`).join('')}</select>
+    <label class="row" style="gap:6px;align-items:center"><input type="checkbox" data-fbf="low" ${FBF.low?'checked':''}> Low ratings only</label>
+    <label class="row" style="gap:6px;align-items:center"><input type="checkbox" data-fbf="com" ${FBF.com?'checked':''}> With comments only</label>
+    <button type="button" class="btn ghost sm" id="fbcsv" style="margin-left:auto">Download CSV</button></div></div>
+   ${grp('teacher','By teacher')}${grp('prog','By program')}
+   <div class="card"><span class="seclabel">All feedback · newest first</span>${L.length?`<div class="fblist">${L.slice(0,400).map(x=>`<div class="fbitem"><div class="fbhead"><b>${esc(x.name)}</b><span class="pill ${x.kind==='Class'?'p-info':'p-mute'}">${esc(x.kind)}</span><span class="fbwhat">${esc(x.what)}</span><span class="fbmeta">${esc(x.prog)}${x.teacher?' · '+esc(x.teacher):''} · ${x.on?esc(fmtWhen(x.on)):''}</span></div><div class="fbrates"><span>Quality ${fbStarTxt(x.q)}</span><span>Understanding ${fbStarTxt(x.u)}</span><span>Teacher ${fbStarTxt(x.t)}</span></div>${x.note?`<p class="fbnote">“${esc(x.note)}”</p>`:''}</div>`).join('')}</div>`:'<p style="color:var(--soft)">No feedback matches these filters yet.</p>'}</div>`; }
+function wireFeedback(){ document.querySelectorAll('[data-fbf]').forEach(el=>el.onchange=()=>{ const k=el.dataset.fbf; FBF[k]=el.type==='checkbox'?el.checked:el.value; render(); });
+  const c=document.getElementById('fbcsv'); if(c) c.onclick=()=>{ const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+    const rows=[['Given on','Student','Login ID','Type','Sheet or class','Program','Teacher','Quality','Understanding','Teacher rating','Comments']].concat((FBL||[]).map(x=>[x.on?new Date(x.on).toISOString().slice(0,16).replace('T',' '):'',x.name,x.sid,x.kind,x.what,x.prog,x.teacher,x.q,x.u,x.t,x.note]));
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'})); a.download='sopaan-feedback.csv'; a.click(); }; }
+
 function fmtWhen(ms){ const d=new Date(ms); return d.toLocaleDateString(undefined,Object.assign({weekday:'short',day:'numeric',month:'short'},vz()))+' · '+d.toLocaleTimeString(undefined,Object.assign({hour:'numeric',minute:'2-digit'},vz())); }
 function fmtTime(ms){ return new Date(ms).toLocaleTimeString(undefined,Object.assign({hour:'numeric',minute:'2-digit'},vz())); }
 function rel(ms){ const now=Date.now(), diff=ms-now; if(diff<=0) return 'now'; const sameDay=a=>new Date(a).toDateString(); if(sameDay(ms)===sameDay(now)){ const h=Math.floor(diff/3600000), m=Math.round((diff%3600000)/60000); return h?'in '+h+' h '+m+' min':'in '+m+' min'; }
@@ -1525,6 +1602,7 @@ function studentView(){
    ${revisionCard()}
    ${homeworkCard('Extra')}
    ${timetableCard()}
+   ${fbClassCard()}
    ${classRecordCard()}
    ${doubtsCard()}
    ${friendCard()}
@@ -1641,8 +1719,8 @@ async function openSheet(id,hw){
   document.getElementById('modal').innerHTML=`<div class="sheetwrap" role="dialog" aria-label="${esc(j.item.title)}"><div class="sheetbar"><b>${esc(j.item.title)}</b>${(j.item.parts||[]).length?`<span style="font-size:13.5px;color:#CFD7EA">${esc(j.item.parts.map(p=>p.name).join(' · '))}</span>`:''}<span style="flex:1"></span><button class="btn ghost sm" id="sask" type="button">I'm stuck</button><button class="btn ghost sm" id="sclose" type="button">Save and close</button><button class="btn gold sm" id="sfin" type="button">I'm finished</button></div><iframe id="sframe" title="${esc(j.item.title)}"></iframe></div>`;
   document.getElementById('sframe').srcdoc=linkable(j.html);
   document.getElementById('sask').onclick=()=>askBox(id,j.item.title);
-  document.getElementById('sclose').onclick=()=>{ document.getElementById('modal').innerHTML=''; refresh(); };
-  document.getElementById('sfin').onclick=()=>confirmBox('Finish this sheet?',(j.item.parts||[]).length?'After you finish, these parts are locked for you. Only your teacher can open them again.':'After you finish, this sheet is locked for you. Only your teacher can open it again.','Yes, I\'m finished',async()=>{ const f=await api('finish',hw?{item:id,hw}:{item:id}); document.getElementById('modal').innerHTML=''; toast(f.ok?'Well done! This sheet is now finished.':f.msg); refresh(); });
+  document.getElementById('sclose').onclick=()=>{ document.getElementById('modal').innerHTML=''; refresh(); fbAsk('sheet',id,j.item.title,'You can rate it now, or later when you finish.'); };
+  document.getElementById('sfin').onclick=()=>confirmBox('Finish this sheet?',(j.item.parts||[]).length?'After you finish, these parts are locked for you. Only your teacher can open them again.':'After you finish, this sheet is locked for you. Only your teacher can open it again.','Yes, I\'m finished',async()=>{ const f=await api('finish',hw?{item:id,hw}:{item:id}); document.getElementById('modal').innerHTML=''; toast(f.ok?'Well done! This sheet is now finished.':f.msg); refresh(); if(f.ok) fbAsk('sheet',id,j.item.title,''); });
 }
 function confirmBox(title,text,ok,fn){ const d=document.createElement('div'); d.className='confirm'; d.innerHTML=`<div class="box" role="dialog" aria-modal="true" aria-labelledby="cft"><h2 id="cft" style="font-size:22px">${esc(title)}</h2><p style="color:var(--soft);line-height:1.5">${esc(text)}</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" type="button" data-no>Cancel</button><button class="btn" type="button" data-yes>${esc(ok)}</button></div></div>`; document.body.appendChild(d); d.querySelector('[data-no]').onclick=()=>d.remove(); d.querySelector('[data-yes]').onclick=()=>{ d.remove(); fn(); }; }
 
@@ -1651,10 +1729,10 @@ const P=id=>(D.programs||[]).find(p=>p.id===id);
 const pname=id=>{ const p=P(id); return p?p.name:id; };
 const tname=id=>{ const t=(D.teachers||[]).find(t=>t.id===id); return t?t.name:(id||'—'); };
 function staffView(kind){
-  const tabs = kind==='admin'? [['home','Home'],['teachers','Teachers & programs'],['referrals','Enquiries'+newRefs()],['students','All students'],['classview','Class view'],['calendar','Calendar'],['doubts','Doubts'+openDoubts()],['notices','Announcements'],['enrol','Quick enrol'],['addprog','Add program'],['payments','Payments'],['insights','Insights'],['builder','Test builder'],['upload','Upload sheets'],['map','Programs & mapping'],['classes','Class log']]
+  const tabs = kind==='admin'? [['home','Home'],['teachers','Teachers & programs'],['referrals','Enquiries'+newRefs()],['students','All students'],['classview','Class view'],['calendar','Calendar'],['doubts','Doubts'+openDoubts()],['notices','Announcements'],['enrol','Quick enrol'],['addprog','Add program'],['payments','Payments'],['feedback','Feedback'],['insights','Insights'],['builder','Test builder'],['upload','Upload sheets'],['map','Programs & mapping'],['classes','Class log']]
     : [['home','Home'],['students','My students'],['classview','Class view'],['calendar','Calendar'],['doubts','Doubts'+openDoubts()],['notices','Announcements'],['enrol','Quick enrol'],['builder','Test builder'],['classes','Class log'],['map','My programs']];
   if(!view.tab) view.tab=tabs[0][0];
-  const body= view.tab==='teachers'?aTeachers(): view.tab==='students'?studentsTab(kind): view.tab==='enrol'?enrolTab(kind): view.tab==='addprog'?addProgTab(): view.tab==='upload'?uploadTab(): view.tab==='builder'?builderTab(): view.tab==='classview'?classViewTab(): view.tab==='payments'?paymentsTab(): view.tab==='insights'?insightsTab(): view.tab==='classes'?classLog(): view.tab==='calendar'?calendarTab(kind): view.tab==='home'?homeTab(kind): view.tab==='referrals'?referralsTab(): view.tab==='doubts'?doubtsTab(): view.tab==='notices'?noticesTab(kind): mapTab();
+  const body= view.tab==='teachers'?aTeachers(): view.tab==='students'?studentsTab(kind): view.tab==='enrol'?enrolTab(kind): view.tab==='addprog'?addProgTab(): view.tab==='upload'?uploadTab(): view.tab==='builder'?builderTab(): view.tab==='classview'?classViewTab(): view.tab==='payments'?paymentsTab(): view.tab==='feedback'?feedbackTab(): view.tab==='insights'?insightsTab(): view.tab==='classes'?classLog(): view.tab==='calendar'?calendarTab(kind): view.tab==='home'?homeTab(kind): view.tab==='referrals'?referralsTab(): view.tab==='doubts'?doubtsTab(): view.tab==='notices'?noticesTab(kind): mapTab();
   return header(kind==='admin'?'Admin':'Teacher panel',kind==='admin'?'Admin':'Teacher'+(D.me&&D.me.name?' · '+esc(D.me.name):''))+`<div class="wrap"><div class="tabs" style="margin-bottom:18px">${tabs.map(([k,l])=>`<button type="button" class="tab ${view.tab===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}<button type="button" class="tab" data-reload style="margin-left:auto">Refresh</button></div>${body}</div>`;
 }
 function studentsTab(kind){
@@ -2038,7 +2116,7 @@ function bind(){
   const nf=$('#nform'); if(nf) nf.onsubmit=async e=>{ e.preventDefault(); const j=await api('postNotice',{message:$('#nmsg').value,audience:$('#naud').value,expires:$('#nexp').value}); if(j.ok){ toast('Posted.'); refresh(); } else toast(j.msg); };
   app.querySelectorAll('[data-viewzone]').forEach(sel=>sel.onchange=()=>{ VIEWZ=sel.value; LS.set('sopaan-viewzone',VIEWZ); render(); });
   on('[data-signout]',()=>signOut());
-  on('[data-reload]',()=>{ D=null; render(); refresh(); });
+  on('[data-reload]',()=>{ FBL=null; D=null; render(); refresh(); });
   app.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openSheet(b.dataset.open));
   app.querySelectorAll('[data-openhw]').forEach(b=>b.onclick=()=>openSheet(b.dataset.item,b.dataset.openhw));
   app.querySelectorAll('[data-stuprog]').forEach(b=>b.onclick=()=>{ stuProg=b.dataset.stuprog; LS.set('sopaan-stuprog',stuProg); render(); });
@@ -2050,6 +2128,7 @@ function bind(){
   if(view.tab==='builder') wireBuilder();
   if(view.tab==='classview') wireClassView();
   if(view.tab==='payments') wirePayments();
+  if(view.tab==='feedback') wireFeedback();
   app.querySelectorAll('[data-start]').forEach(a=>a.addEventListener('click',()=>startClass(a.dataset.start)));
   const s=sel&&D&&(D.students||[]).find(x=>x.id===sel);
   const done=async(j,ok)=>{ if(j.ok){ if(ok) toast(ok); await refresh(); } else toast(j.msg); };
