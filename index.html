@@ -620,6 +620,17 @@ td{padding:12px 14px;border-bottom:1px solid #EFE8D6;vertical-align:middle}
 .fbrates{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13.5px;margin-top:6px}.fbst{color:#D9A23B;letter-spacing:1px}.fbst.lo{color:#C0563B}
 .fbnote{margin:6px 0 0;font-size:14.5px;background:#FBF7EC;border-radius:8px;padding:8px 10px}
 @media (prefers-reduced-motion:reduce){.fbs{transition:none}}
+.bsteps{list-style:none;margin:6px 0 18px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:none}
+.bsteps li{display:flex;gap:10px;align-items:flex-start;background:#FBF7EC;border:1px solid #EFE6CF;border-radius:14px;padding:12px 14px}.bsteps b{display:block;font-size:15px;color:#16264A}.bsteps span{font-size:13.5px;color:#5E5747;line-height:1.45}
+.bsn{flex:0 0 28px;height:28px;border-radius:50%;background:#16264A;color:#F4EFDF!important;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px!important}
+.bsecure{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 0;font-size:14px;color:#2E6B47}.bsecure svg{flex:0 0 auto}
+.wabtn{color:#1E7D45!important;border-color:#BFE3CB!important}
+.bundle{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;background:#FFF6DD;border:1.5px dashed #D9A23B;border-radius:14px;padding:12px 16px;margin:0 0 14px}.bundle b{display:block;color:#16264A}.bundle span{font-size:14px;color:#5E5747}.bundle>div{flex:1 1 240px}
+.bnew{background:#D9A23B;color:#fff;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.rband{padding:6px 0 4px}.rchip{flex:0 0 auto;display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid #EFE6CF;border-radius:14px;padding:10px 16px;min-width:200px;max-width:300px}.rchip b{color:#16264A;font-size:15px}.rchip span{font-size:13.5px;color:#5E5747}.rband .mqt .mqc{margin-right:12px}
+@media (max-width:900px){.bsteps{grid-template-columns:1fr 1fr}}@media (max-width:480px){.bsteps{gap:8px}.bsteps li{padding:10px;gap:8px;flex-direction:column}.bsteps b{font-size:14px}.bsteps span{font-size:12.5px}}
+.qithanks{border-left:4px solid #2E6B47;background:#F1F8F3}.qithanks b{display:block;color:#1F4D33}.qithanks span{font-size:14.5px;color:#3D5A47}.qistar{font-size:30px;color:#D9A23B}
+.ccard2{border-left:4px solid #16264A}
 .seclabel{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--goldtx);font-weight:700}
 </style>
 </head>
@@ -1179,18 +1190,30 @@ function planCard(k,tag,title,sub,list,cta,feat){ const fee=(SITE.fees||{})[k]; 
 
 /* ===== Price list: every self-paced program with its own price and a Buy now button (no enquiry needed) ===== */
 let PRF={d:'',q:'',all:false};
+/* ===== buying made clear: how it works, secure payment, WhatsApp per program, bundle offer, results band ===== */
+function buySteps(){ const inr=CUR==='INR', pay=inr?(PAY.upi?'Pay securely by UPI':'Ask us to buy'):(PAY.card?'Pay securely by card':'Ask us to buy');
+  const st=[['Choose your program','Filter by subject or search, and try a free demo first.'],[pay,inr?'Scan the QR with any UPI app: GPay, PhonePe, Paytm or your bank.':'Visa, Mastercard and other major cards.'],['Get your login',inr?'Your student login arrives by email and WhatsApp as soon as the payment is confirmed.':'Your student login arrives by email as soon as the payment is confirmed.'],['Start the same day','A full year of access to every sheet, test and worked solution.']];
+  return `<ol class="bsteps" aria-label="How buying works">${st.map(([t,d],i)=>`<li><span class="bsn">${i+1}</span><div><b>${esc(t)}</b><span>${esc(d)}</span></div></li>`).join('')}</ol>`; }
+function securePay(){ return `<p class="bsecure"><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>Secure payment</b> · ${CUR==='INR'?'UPI (all apps)':'cards'} · login sent by email · one payment for a full year</span></p>`; }
+const waAsk=p=>waNum()?`<a class="btn ghost sm wabtn" href="${esc(waLink('Hi, I have a question about '+chipName(p)+' at Brain & Mind Academy.'))}" target="_blank" rel="noopener" data-wahit="${esc(p.id)}" aria-label="Ask about ${esc(chipName(p))} on WhatsApp">WhatsApp</a>`:'';
+function bundleBand(){ const t=ST('bundle offer'); if(!t) return ''; const d=ST('bundle detail');
+  return `<div class="bundle"><span class="bnew">Offer</span><div><b>${esc(t)}</b>${d?`<span>${esc(d)}</span>`:''}</div>${waNum()?`<a class="btn gold sm" href="${esc(waLink('Hi, I would like the bundle offer: '+t))}" target="_blank" rel="noopener">Ask about the offer</a>`:`<button type="button" class="btn gold sm" data-go="enquire">Ask about the offer</button>`}</div>`; }
+function resultsBand(){ const R=(SITE.results||[]).filter(r=>r.title); if(R.length<3) return '';
+  return `<section class="rband" aria-label="Recent student results">${mqRow(R.map(r=>`<div class="rchip mqc"><b>${esc(r.title)}</b><span>${esc(r.text)}</span></div>`),'Recent student results, moving in a loop',4)}</section>`; }
+document.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('[data-wahit]'); if(a) hit('buy:wa-'+a.dataset.wahit.replace(/[^\w-]/g,'')); });
 function prRows(){ const q=PRF.q.trim().toLowerCase();
   let L=(catalog||[]).filter(p=>priceOf(p)&&!/^included$/i.test(p.ptype||''));
   if(PRF.d) L=L.filter(p=>inDrawer(p,PRF.d));
   if(q) L=L.filter(p=>(chipName(p)+' '+(p.board||'')+' '+(p.group||'')+' '+p.name).toLowerCase().includes(q));
   const n=L.length, show=PRF.all||q||PRF.d?L:L.slice(0,12);
   if(!n) return `<p class="prnone">No program matches “${esc(PRF.q)}”. Try another word, or <button type="button" class="lnk" data-go="enquire">ask us</button>.</p>`;
-  return `<ul class="prlist">${show.map(p=>`<li class="prow"><span class="prn"><b>${esc(chipName(p))}</b><span>${[(p.incl||[]).length?`Includes ${p.incl.length} programs`:'',/^(CBSE|SAT|IB MYP)$/.test(p.board||'')?'':esc(p.board||''),p.count?`${p.count} sheet${p.count>1?'s':''}`:''].filter(Boolean).join(' · ')}</span></span><span class="prp">${priceHTML(p)}</span><span class="prb">${canBuy(p)&&!token?`<button type="button" class="btn gold sm" data-buy="${esc(p.id)}">Buy now</button>`:`<button type="button" class="btn ghost sm" data-go="enquire">${CUR==='INR'?'Enquire':'Ask to buy'}</button>`}${p.demo&&!token?`<button type="button" class="btn ghost sm" data-sample="${esc(p.demo)}">Try a demo</button>`:''}</span></li>`).join('')}</ul>${show.length<n?`<button type="button" class="btn ghost" id="prall" style="display:block;margin:14px auto 0">Show all ${n} programs</button>`:''}`; }
+  return `<ul class="prlist">${show.map(p=>`<li class="prow"><span class="prn"><b>${esc(chipName(p))}</b><span>${[(p.incl||[]).length?`Includes ${p.incl.length} programs`:'',/^(CBSE|SAT|IB MYP)$/.test(p.board||'')?'':esc(p.board||''),p.count?`${p.count} sheet${p.count>1?'s':''}`:''].filter(Boolean).join(' · ')}</span></span><span class="prp">${priceHTML(p)}</span><span class="prb">${canBuy(p)&&!token?`<button type="button" class="btn gold sm" data-buy="${esc(p.id)}">Buy now</button>`:`<button type="button" class="btn ghost sm" data-go="enquire">${CUR==='INR'?'Enquire':'Ask to buy'}</button>`}${p.demo&&!token?`<button type="button" class="btn ghost sm" data-sample="${esc(p.demo)}">Try a demo</button>`:''}${token?'':waAsk(p)}</span></li>`).join('')}</ul>${show.length<n?`<button type="button" class="btn ghost" id="prall" style="display:block;margin:14px auto 0">Show all ${n} programs</button>`:''}`; }
 function pricesSec(){ const ps=(catalog||[]).filter(p=>priceOf(p)); if(!ps.length) return '';
   const D=DRAWERS.filter(([k])=>progsIn(k).some(p=>priceOf(p)));
   return `<section class="wrap psec" id="prices" aria-labelledby="prh"><div style="text-align:center;max-width:720px;margin:0 auto 20px"><span class="kick">Prices · buy online</span><h2 id="prh" class="ph2">Every program, its own price</h2><p style="color:var(--soft);font-size:16px;margin:10px 0 0">Choose a program, pay online${CUR==='INR'?' by UPI':''} and start the same day. One payment gives a full year of access. Prices are in ${CUR==='INR'?'₹ for India':'US $ outside India'}.</p><label class="csl" style="justify-content:center;margin-top:8px"><span>Country</span><select data-country aria-label="Choose your country">${COUNTRIES.map(([k,n])=>`<option value="${k}"${k===COUNTRY?' selected':''}>${esc(n)}</option>`).join('')}</select></label></div>
    <div class="prbar"><div class="prchips" role="group" aria-label="Filter by subject"><button type="button" class="fchip ${PRF.d?'':'on'}" data-prd="">All</button>${D.map(([k,t])=>`<button type="button" class="fchip ${PRF.d===k?'on':''}" data-prd="${k}">${esc(t)}</button>`).join('')}</div><input class="f prq" id="prq" type="search" placeholder="Search: SAT, CBSE 10, IB AA HL, JEE…" value="${esc(PRF.q)}" aria-label="Search programs"></div>
-   <div id="prbody">${prRows()}</div>
+   ${buySteps()}${bundleBand()}
+   <div id="prbody">${prRows()}</div>${securePay()}
    <p class="prnote">Monthly and weekly amounts are shown only to compare: each program is paid once for a full year. After payment you get the student login by email${CUR==='INR'?' and WhatsApp':''}. Live classes are priced separately after a free demo.</p></section>`; }
 function wirePrices(){ const b=document.getElementById('prbody'); if(!b) return; const redraw=()=>{ b.innerHTML=prRows(); const a=document.getElementById('prall'); if(a) a.onclick=()=>{ PRF.all=true; redraw(); }; b.querySelectorAll('[data-go]').forEach(x=>x.onclick=e=>{ e.preventDefault(); goSection(x.dataset.go); }); };
   document.querySelectorAll('[data-prd]').forEach(x=>x.onclick=()=>{ PRF.d=x.dataset.prd; PRF.all=false; document.querySelectorAll('[data-prd]').forEach(y=>y.classList.toggle('on',y===x)); redraw(); });
@@ -1461,6 +1484,7 @@ function homeView(){
   ${examSec()}
   <section class="wrap psec" id="programs" aria-labelledby="pwo"><div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:18px"><div><span class="kick">Browse by subject</span><h2 id="pwo" class="ph2">${ps.length?ps.length+' programs in '+DRAWERS.filter(([k])=>progsIn(k).length).length+' subjects':'Our programs'}</h2></div><span style="color:var(--soft);font-size:15px">Pick a subject to see every program, board and class.</span></div><div class="dgrid">${ps.length?tiles():loading()}</div></section>
   ${pricesSec()}
+  ${resultsBand()}
   ${careerSec()}
   ${finderSec()}
   ${freeZone()}
@@ -1572,8 +1596,8 @@ document.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closes
   const c=((D&&D.classRecord&&D.classRecord.list)||[]).find(x=>String(x.start)===a.dataset.fbclass); if(!c) return;
   fbAsk('class',c.start,'Class on '+fmtWhen(c.start),c.notes?String(c.notes).split('\n')[0]:''); });
 /* ---- admin: everything in one place ---- */
-let FBL=null, FBF={k:'',t:'',p:'',low:false,com:false};
-async function loadFb(){ const j=await api('feedbackList'); FBL=j.ok?j.list:[]; if(!j.ok) toast(j.msg); render(); }
+let FBL=null, FBM={}, FBF={k:'',t:'',p:'',low:false,com:false};
+async function loadFb(){ const j=await api('feedbackList'); FBL=j.ok?j.list:[]; FBM=j.ok?j:{}; if(!j.ok) toast(j.msg); render(); }
 const fbAvg=(L,k)=>{ const v=L.map(x=>x[k]).filter(x=>x!=null&&x!==''); return v.length?(v.reduce((a,b)=>a+b,0)/v.length):null; };
 const fbFmt=x=>x==null?'–':x.toFixed(1);
 const fbStarTxt=x=>x==null?'<span style="color:var(--soft)">–</span>':`<span class="fbst ${x<=2?'lo':x>=4?'hi':''}">${'★'.repeat(x)}<span style="opacity:.25">${'★'.repeat(5-x)}</span></span>`;
@@ -1583,16 +1607,17 @@ function feedbackTab(){ if(FBL===null){ loadFb(); return `<h1 style="font-size:3
   const card=(lab,v,n)=>`<div class="stat fbstat"><b>${fbFmt(v)}</b><span>${lab}${n!=null?` · ${n}`:''}</span></div>`;
   const grp=(key,title)=>{ const G={}; L.forEach(x=>{ const g=x[key]||'–'; (G[g]=G[g]||[]).push(x); }); const rows=Object.entries(G).sort((a,b)=>b[1].length-a[1].length);
     return rows.length?`<div class="card" style="overflow:auto"><span class="seclabel">${title}</span><table class="fbtab"><thead><tr><th>${key==='teacher'?'Teacher':'Program'}</th><th>Ratings</th><th>Quality</th><th>Understanding</th><th>Teacher</th><th>Low (≤2)</th></tr></thead><tbody>${rows.map(([g,a])=>`<tr><td>${esc(g)}</td><td>${a.length}</td><td>${fbFmt(fbAvg(a,'q'))}</td><td>${fbFmt(fbAvg(a,'u'))}</td><td>${fbFmt(fbAvg(a,'t'))}</td><td>${a.filter(x=>[x.q,x.u,x.t].some(v=>v!=null&&v<=2)).length}</td></tr>`).join('')}</tbody></table></div>`:''; };
-  return `<h1 style="font-size:32px;margin-bottom:4px">Feedback</h1><p style="color:var(--soft);margin:0 0 14px">Ratings and comments from students after every class and every finished sheet, for all teachers and subjects. Also saved in the Feedback tab of the Sopaan Sheet.</p>
+  const TV=!!FBM.teacherView;
+  return `<h1 style="font-size:32px;margin-bottom:4px">${TV?'My feedback':'Feedback'}</h1><p style="color:var(--soft);margin:0 0 14px">${TV?`Ratings and comments from your students after classes and finished sheets.${FBM.names?'':' Names are hidden so students can be honest.'} Use them to see what is working and what to explain again.`:'Ratings and comments from students after every class and every finished sheet, for all teachers and subjects. Also saved in the Feedback tab of the Sopaan Sheet. Teachers see their own feedback in their panel (without student names unless you set “feedback names to teachers” to Yes in the Website tab).'}</p>
    <div class="card"><div class="row" style="gap:26px;flex-wrap:wrap">${card('Quality',fbAvg(L,'q'))}${card('Understanding',fbAvg(L,'u'))}${card('Teacher',fbAvg(L,'t'))}<div class="stat fbstat"><b>${L.length}</b><span>ratings${L.length!==all.length?` (of ${all.length})`:''}</span></div><div class="stat fbstat"><b>${L.filter(x=>x.note).length}</b><span>with comments</span></div></div></div>
    <div class="card"><div class="row" style="gap:10px;flex-wrap:wrap;align-items:center">
     <select class="f" data-fbf="k" style="width:auto"><option value="">Classes and sheets</option><option ${FBF.k==='Class'?'selected':''}>Class</option><option ${FBF.k==='Sheet'?'selected':''}>Sheet</option></select>
-    <select class="f" data-fbf="t" style="width:auto"><option value="">All teachers</option>${T.map(t=>`<option ${FBF.t===t?'selected':''}>${esc(t)}</option>`).join('')}</select>
+    ${TV?'':`<select class="f" data-fbf="t" style="width:auto"><option value="">All teachers</option>${T.map(t=>`<option ${FBF.t===t?'selected':''}>${esc(t)}</option>`).join('')}</select>`}
     <select class="f" data-fbf="p" style="width:auto;max-width:280px"><option value="">All programs</option>${Pr.map(t=>`<option ${FBF.p===t?'selected':''}>${esc(t)}</option>`).join('')}</select>
     <label class="row" style="gap:6px;align-items:center"><input type="checkbox" data-fbf="low" ${FBF.low?'checked':''}> Low ratings only</label>
     <label class="row" style="gap:6px;align-items:center"><input type="checkbox" data-fbf="com" ${FBF.com?'checked':''}> With comments only</label>
     <button type="button" class="btn ghost sm" id="fbcsv" style="margin-left:auto">Download CSV</button></div></div>
-   ${grp('teacher','By teacher')}${grp('prog','By program')}
+   ${TV?'':grp('teacher','By teacher')}${grp('prog','By program')}
    <div class="card"><span class="seclabel">All feedback · newest first</span>${L.length?`<div class="fblist">${L.slice(0,400).map(x=>`<div class="fbitem"><div class="fbhead"><b>${esc(x.name)}</b><span class="pill ${x.kind==='Class'?'p-info':'p-mute'}">${esc(x.kind)}</span><span class="fbwhat">${esc(x.what)}</span><span class="fbmeta">${esc(x.prog)}${x.teacher?' · '+esc(x.teacher):''} · ${x.on?esc(fmtWhen(x.on)):''}</span></div><div class="fbrates"><span>Quality ${fbStarTxt(x.q)}</span><span>Understanding ${fbStarTxt(x.u)}</span><span>Teacher ${fbStarTxt(x.t)}</span></div>${x.note?`<p class="fbnote">“${esc(x.note)}”</p>`:''}</div>`).join('')}</div>`:'<p style="color:var(--soft)">No feedback matches these filters yet.</p>'}</div>`; }
 function wireFeedback(){ document.querySelectorAll('[data-fbf]').forEach(el=>el.onchange=()=>{ const k=el.dataset.fbf; FBF[k]=el.type==='checkbox'?el.checked:el.value; render(); });
   const c=document.getElementById('fbcsv'); if(c) c.onclick=()=>{ const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
@@ -1646,6 +1671,17 @@ function wireIssues(){ document.querySelectorAll('[data-qif]').forEach(el=>{ con
     b.disabled=true; const j=await api('issueStatus',{id,status,reply}); b.disabled=false; if(!j.ok){ toast(j.msg); return; }
     const x=QIL.find(y=>y.id===id); if(x){ x.status=status; x.reply=reply; } toast('Marked '+status.toLowerCase()+'.'); render(); }); }
 
+/* thank-you when a reported mistake is fixed (shown once) */
+const QI_SEEN='sp_qiseen';
+function qiThanks(){ const L=((D&&D.issues)||[]).filter(x=>x.status==='Fixed'); let seen=[]; try{ seen=JSON.parse(localStorage.getItem(QI_SEEN)||'[]'); }catch(e){} const x=L.find(y=>!seen.includes(y.id)); if(!x) return '';
+  return `<section class="card qithanks" role="status"><div class="row" style="gap:12px;align-items:center;flex-wrap:wrap"><span class="qistar" aria-hidden="true">★</span><div style="flex:1 1 240px"><b>Thank you, you helped fix a sheet!</b><span>Your report on question ${esc(x.qno)} in ${esc(x.title)} was checked and the sheet has been corrected for every student.${x.reply&&!/^Thank you! Your report helped/.test(x.reply)?' “'+esc(x.reply)+'”':''}</span></div><button type="button" class="btn ghost sm" data-qiok="${esc(x.id)}">OK</button></div></section>`; }
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-qiok]'); if(!b) return; try{ const a=JSON.parse(localStorage.getItem(QI_SEEN)||'[]'); a.push(b.dataset.qiok); localStorage.setItem(QI_SEEN,JSON.stringify(a.slice(-200))); }catch(x){} render(); });
+/* Career Snapshot invitation for students in Class 8 to 10 */
+function careerCard(){ if(LS.get('sp_cardone')) return ''; const s=D&&D.student; if(!s) return '';
+  const names=(s.progs||[]).map(p=>p.name).concat(s.progName||'').join(' | ');
+  if(!/\b(Class|Grade|Std\.?|Year)\s*(8|9|10)\b|\b(CBSE|ICSE|UP Board)\s*(8|9|10)\b/i.test(names)) return '';
+  return `<section class="card ccard2"><div class="row" style="gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between"><div style="flex:1 1 260px"><span class="seclabel">BMA Career Campus</span><h3 style="margin:4px 0 4px;font-size:20px">Not sure which stream or career suits you?</h3><span style="font-size:14.5px;color:var(--soft)">Take the free 10-minute Career Snapshot. It shows your interests, your strongest kinds of intelligence and the career fields that fit you, with a first hint on your stream.</span></div><div class="row" style="gap:8px"><a class="btn" href="${CAREER_URL}" target="_blank" rel="noopener" data-chit="hub">Take the free Snapshot</a><button type="button" class="btn ghost" data-cardone>Not now</button></div></div></section>`; }
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-cardone],[data-chit="hub"]'); if(!b) return; if(b.dataset.chit==='hub'){ try{ api('hit',{k:'career:hub'}); }catch(x){} return; } LS.set('sp_cardone','1'); render(); });
 function fmtWhen(ms){ const d=new Date(ms); return d.toLocaleDateString(undefined,Object.assign({weekday:'short',day:'numeric',month:'short'},vz()))+' · '+d.toLocaleTimeString(undefined,Object.assign({hour:'numeric',minute:'2-digit'},vz())); }
 function fmtTime(ms){ return new Date(ms).toLocaleTimeString(undefined,Object.assign({hour:'numeric',minute:'2-digit'},vz())); }
 function rel(ms){ const now=Date.now(), diff=ms-now; if(diff<=0) return 'now'; const sameDay=a=>new Date(a).toDateString(); if(sameDay(ms)===sameDay(now)){ const h=Math.floor(diff/3600000), m=Math.round((diff%3600000)/60000); return h?'in '+h+' h '+m+' min':'in '+m+' min'; }
@@ -1696,7 +1732,7 @@ function studentView(){
   let ph='',rows=''; its.forEach(it=>{ if(it.section!==ph){ ph=it.section; rows+=`<div class="phase">${esc(ph||'Sheets')}</div>`; }
     const pp=(D.papers||{})[it.id];
     rows+=`<div class="it"${pp?' style="flex-wrap:wrap"':''}><span class="n mono">${String(it.step).padStart(2,'0')}</span><div class="t"><b>${esc(it.title)}</b><span>${esc(it.type)}</span></div>${it.status==='finished'?'<span class="pill p-gold">Done online</span>':it.status==='in progress'?'<span class="pill p-info">In progress</span>':'<span class="pill p-mute">Open</span>'}${it.status==='finished'?'':`<button class="btn sm" data-open="${esc(it.id)}" type="button">${it.status==='in progress'?'Resume online':pp?'Attempt online':'Start'}</button>`}${pp?paperBtns(it,pp):''}</div>`; });
-  return header('','Student')+`<div class="wrap" style="display:flex;flex-direction:column;gap:22px">${noticesHtml(D.notices)}${accessCard()}
+  return header('','Student')+`<div class="wrap" style="display:flex;flex-direction:column;gap:22px">${noticesHtml(D.notices)}${accessCard()}${qiThanks()}
    <div><span style="font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--goldtx);font-weight:700">${noProg?'Chosen for you by your teacher':progs.length>1?'Your programs':'Your program'}</span>${progs.length>1?`<div class="tabs" style="margin:8px 0 6px">${progs.map(p=>`<button type="button" class="tab ${p.id===stuProg?'on':''}" data-stuprog="${esc(p.id)}">${esc(p.name)}</button>`).join('')}</div>`:''}<h1 style="font-size:34px">${esc(curName)}</h1><span style="color:var(--soft)">${noProg?(D.homework||[]).filter(h=>h.done).length+' of '+(D.homework||[]).length+' done':done+' of '+its.length+' done'} · <b>${esc(s.name)}</b> <span class="mono">${esc(s.id)}</span> · devices ${s.devices} / 3</span></div>
    <div class="card" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;${live?'border:2px solid #2E6B47;background:#F3FAF5':''}"><div><span style="font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:${live?'#1F5A37':'var(--goldtx)'};font-weight:700">${live?'Your class is live':'Live class'}</span><h2 style="font-size:22px;margin-top:4px">${s.meet?'With '+esc(s.teacherName||'your teacher'):'No class link yet'}</h2><span style="color:var(--soft);font-size:14.5px">${s.meet?D.classMinutes+'-minute live one-to-one class'+(s.wb?', with a shared Canva whiteboard':''):'Your teacher will add your class link.'}</span></div><div class="row">${classButtons(s,'student',live)}</div></div>
    ${noProg?'':progressCard()}
@@ -1708,6 +1744,7 @@ function studentView(){
    ${fbClassCard()}
    ${classRecordCard()}
    ${qiMineCard()}
+   ${careerCard()}
    ${doubtsCard()}
    ${friendCard()}
    ${cur?`<div class="card" style="background:var(--navy);color:#F4EFDF;border:none"><span style="font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--goldlt);font-weight:700">${cur.status==='in progress'?'Continue where you stopped':'Next step'}</span><h2 style="color:#F4EFDF;font-size:24px;margin:6px 0">${esc(cur.title)}</h2><div class="row"><span style="color:#CFD7EA">Step ${cur.step} of ${its.length}</span><button class="btn gold" data-open="${esc(cur.id)}" type="button">${cur.status==='in progress'?'Resume':'Start'}</button></div></div>`:''}
@@ -1835,7 +1872,7 @@ const pname=id=>{ const p=P(id); return p?p.name:id; };
 const tname=id=>{ const t=(D.teachers||[]).find(t=>t.id===id); return t?t.name:(id||'—'); };
 function staffView(kind){
   const tabs = kind==='admin'? [['home','Home'],['teachers','Teachers & programs'],['referrals','Enquiries'+newRefs()],['students','All students'],['classview','Class view'],['calendar','Calendar'],['doubts','Doubts'+openDoubts()],['notices','Announcements'],['enrol','Quick enrol'],['addprog','Add program'],['payments','Payments'],['feedback','Feedback'],['issues','Mistake reports'+(qiNew()||'')],['insights','Insights'],['builder','Test builder'],['upload','Upload sheets'],['map','Programs & mapping'],['classes','Class log']]
-    : [['home','Home'],['students','My students'],['classview','Class view'],['calendar','Calendar'],['doubts','Doubts'+openDoubts()],['notices','Announcements'],['enrol','Quick enrol'],['builder','Test builder'],['classes','Class log'],['map','My programs']];
+    : [['home','Home'],['students','My students'],['classview','Class view'],['calendar','Calendar'],['doubts','Doubts'+openDoubts()],['notices','Announcements'],['enrol','Quick enrol'],['builder','Test builder'],['classes','Class log'],['feedback','My feedback'],['map','My programs']];
   if(!view.tab) view.tab=tabs[0][0];
   const body= view.tab==='teachers'?aTeachers(): view.tab==='students'?studentsTab(kind): view.tab==='enrol'?enrolTab(kind): view.tab==='addprog'?addProgTab(): view.tab==='upload'?uploadTab(): view.tab==='builder'?builderTab(): view.tab==='classview'?classViewTab(): view.tab==='payments'?paymentsTab(): view.tab==='feedback'?feedbackTab(): view.tab==='issues'?issuesTab(): view.tab==='insights'?insightsTab(): view.tab==='classes'?classLog(): view.tab==='calendar'?calendarTab(kind): view.tab==='home'?homeTab(kind): view.tab==='referrals'?referralsTab(): view.tab==='doubts'?doubtsTab(): view.tab==='notices'?noticesTab(kind): mapTab();
   return header(kind==='admin'?'Admin':'Teacher panel',kind==='admin'?'Admin':'Teacher'+(D.me&&D.me.name?' · '+esc(D.me.name):''))+`<div class="wrap"><div class="tabs" style="margin-bottom:18px">${tabs.map(([k,l])=>`<button type="button" class="tab ${view.tab===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}<button type="button" class="tab" data-reload style="margin-left:auto">Refresh</button></div>${body}</div>`;
