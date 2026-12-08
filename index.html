@@ -245,6 +245,10 @@ td{padding:12px 14px;border-bottom:1px solid #EFE8D6;vertical-align:middle}
 .fullbox{max-width:620px}.fullq{margin:10px 0;font-size:16.5px;line-height:1.7}
 @media (prefers-reduced-motion:reduce){.mq{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.mqt{animation:none}.mqdup{display:none}}
 @media (max-width:600px){.tcard.mqc{flex-basis:290px;width:290px}.trcard.mqt2{flex-basis:260px;width:260px}}
+.xstrip{background:var(--navy,#16264A);padding:6px 0}.xstrip .mq{padding:6px 0}
+.xchip{flex:0 0 auto;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#F4EFDF;border-radius:99px;padding:9px 16px;font:600 15px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.xchip:hover,.xchip:focus-visible{background:#F4EFDF;color:var(--navy,#16264A)}.xchip.free{border-color:#E0C27A;color:#E0C27A}
+.xstrip .mqt .mqc{margin-right:10px}
 .tq{width:28px;height:28px;fill:none;stroke:var(--gold,#C79A3E);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tcard blockquote{margin:0;font-size:16px;line-height:1.6;color:var(--ink);flex:1}
 .tcard figcaption{display:flex;gap:12px;align-items:center}.tcard figcaption b{display:block;color:var(--navy)}.tcard figcaption span span{font-size:13.5px;color:var(--soft)}
@@ -732,7 +736,7 @@ function tiles(){ return DRAWERS.map(([k,label,sub,c])=>{ const l=progsIn(k);
   if(!l.length) return `<div class="dtile dsoon dt-${k}" style="--ac:${c}">${ico(k,c)}<span class="dtt">${label}</span><span class="dts">${sub}</span><span class="dtm"><span class="pill p-gold">Coming soon</span></span></div>`;
   const sh=sheetsOf(l);
   const tags= k==='math'? BOARDS.filter(([bk])=>l.some(p=>boardOf(p)===bk)).map(([,bl])=>`<span>${bl.replace(' & Pre-calculus','').replace('College, Ontario & more','College & more')}</span>`).join('') : [...new Set(l.map(bLabel))].map(b=>`<span>${esc(b)}</span>`).join('');
-  return `<button type="button" class="dtile dt-${k}" style="--ac:${c}" data-dopen="${k}" aria-haspopup="dialog">${ico(k,c)}<span class="dtt">${label}</span><span class="dts">${sub}</span><span class="dtags">${tags}</span><span class="dtm"><b>${l.length}</b> program${l.length>1?'s':''}${sh?` · <b>${sh}</b> sheets`:''}<span class="dgo">Open<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></span></button>`; }).join(''); }
+  return `<button type="button" class="dtile dt-${k}" style="--ac:${c}" data-dopen="${k}" aria-haspopup="dialog">${ico(k,c)}<span class="dtt">${label}</span><span class="dts">${sub}</span><span class="dtags">${tags}</span><span class="dtm"><b>${l.length}</b> program${l.length>1?'s':''}${sh?` · <b>${sh}</b> sheets`:''}${(()=>{ const pr=l.map(p=>priceOf(p)).filter(x=>x>0); return pr.length?` · from <b>${money(Math.min(...pr),CUR)}</b>`:''; })()}<span class="dgo">Open<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></span></button>`; }).join(''); }
 /* ===== Prices (₹ India / $ abroad) and buying ===== */
 let PAY={upi:false,card:false};
 let PROMO=(()=>{ const m=location.search.match(/[?&]code=([A-Za-z0-9]{3,20})/); try{ if(m) sessionStorage.setItem('sp_code',m[1].toUpperCase()); return sessionStorage.getItem('sp_code')||''; }catch(e){ return m?m[1].toUpperCase():''; } })();
@@ -1157,6 +1161,15 @@ function wirePrices(){ const b=document.getElementById('prbody'); if(!b) return;
   const q=document.getElementById('prq'); if(q) q.oninput=()=>{ PRF.q=q.value; redraw(); };
   redraw(); }
 
+
+/* ===== moving strip of exams and subjects under the hero: each name opens its programs ===== */
+function examStrip(){ if(!(catalog||[]).length) return '';
+  const L=[...BOARDS.filter(([k])=>popOk('b:'+k)).map(([k,t])=>['b:'+k,t.replace('College, Ontario & more','College & Ontario')]),
+    ...[['d:phy','Physics'],['d:chem','Chemistry'],['d:sci','Science'],['d:eng','English'],['d:mind','Logic Ladder · Reasoning']].filter(([k])=>progsIn(k.slice(2)).length),
+    ['f:','Free daily reasoning & puzzles']];
+  if(L.length<4) return '';
+  return `<div class="xstrip" aria-label="Exams and subjects">${mqRow(L.map(([k,t])=>`<button type="button" class="xchip mqc${k[0]==='f'?' free':''}" data-pop="${k}">${esc(t)}</button>`),'Exams and subjects we teach, moving in a loop',2.2)}</div>`; }
+
 /* ===== Popular searches (hero) ===== */
 const POP=[['b:ap','AP Calculus'],['b:ib','IB Math AA & AI'],['b:igcse','IGCSE Maths'],['b:alevel','A Level Maths'],['b:cbse','CBSE Maths'],['b:jee','JEE Main'],['b:sat','SAT, PSAT & ACT'],['f:','Free reasoning test']];
 function popOk(k){ const [t,v]=k.split(':'); if(t==='f') return freeOn(); if(t==='d') return progsIn(v).length>0; return progsIn('math').some(p=>boardOf(p)===v); }
@@ -1378,6 +1391,7 @@ function homeView(){
     <div class="etrust">${ps.length?`<div><b>${ps.length}</b><span>programs</span></div><div><b>${sheets}+</b><span>learning sheets</span></div><div><b>${BOARDS.filter(([k])=>ps.some(p=>boardOf(p)===k)).length}</b><span>boards &amp; exams</span></div>`:''}<div><b>1:1</b><span>live classes</span></div></div>
    </div>
    <div class="ehmock">${heroMock()}</div></div></section>
+  ${examStrip()}
   ${examSec()}
   <section class="wrap psec" id="programs" aria-labelledby="pwo"><div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:18px"><div><span class="kick">Browse by subject</span><h2 id="pwo" class="ph2">${ps.length?ps.length+' programs in '+DRAWERS.filter(([k])=>progsIn(k).length).length+' subjects':'Our programs'}</h2></div><span style="color:var(--soft);font-size:15px">Pick a subject to see every program, board and class.</span></div><div class="dgrid">${ps.length?tiles():loading()}</div></section>
   ${pricesSec()}
