@@ -625,6 +625,7 @@ td{padding:12px 14px;border-bottom:1px solid #EFE8D6;vertical-align:middle}
 .bsn{flex:0 0 28px;height:28px;border-radius:50%;background:#16264A;color:#F4EFDF!important;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px!important}
 .bsecure{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 0;font-size:14px;color:#2E6B47}.bsecure svg{flex:0 0 auto}
 .wabtn{color:#1E7D45!important;border-color:#BFE3CB!important}
+.erband{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:22px;background:linear-gradient(135deg,#2A1416,#5A1F22);color:#F7EEE2;border-radius:22px;padding:28px}.erband .kick{color:#F2C46B}.erband .ph2{color:#FFF7EA}.erhead p{color:#EBD9CF;font-size:16px;margin:10px 0}.erpts{margin:0 0 16px;padding-left:18px;color:#F1E3D6;font-size:15px;line-height:1.7}.ergrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ercard{text-align:left;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:16px;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:background .2s}.ercard:hover,.ercard:focus-visible{background:rgba(255,255,255,.14)}.ercard b{font-size:18px;color:#FFF7EA}.ercard span{font-size:14px;color:#E3CFC4}.ercard em{font-style:normal;font-size:13.5px;color:#F2C46B;font-weight:700;margin-top:auto}@media (max-width:820px){.erband{grid-template-columns:1fr;padding:20px}}@media (max-width:420px){.ergrid{grid-template-columns:1fr}}@media (prefers-reduced-motion:reduce){.ercard{transition:none}}
 .bundle{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;background:#FFF6DD;border:1.5px dashed #D9A23B;border-radius:14px;padding:12px 16px;margin:0 0 14px}.bundle b{display:block;color:#16264A}.bundle span{font-size:14px;color:#5E5747}.bundle>div{flex:1 1 240px}
 .bnew{background:#D9A23B;color:#fff;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .rband{padding:6px 0 4px}.rchip{flex:0 0 auto;display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid #EFE6CF;border-radius:14px;padding:10px 16px;min-width:200px;max-width:300px}.rchip b{color:#16264A;font-size:15px}.rchip span{font-size:13.5px;color:#5E5747}.rband .mqt .mqc{margin-right:12px}
@@ -640,7 +641,9 @@ td{padding:12px 14px;border-bottom:1px solid #EFE8D6;vertical-align:middle}
 /* ====== Paste your Apps Script web app link here (Deploy › Manage deployments › Web app URL, ending in /exec) ====== */
 const API = 'https://script.google.com/macros/s/AKfycbzI7fqI3IJpvMWwmSl2NsjHbw93A9x9nL_Wd-MAPXlBHGv0dmbsA2XQoAZWjqweC4Gh/exec';
 /* ================================================================================================================== */
-const GROUPS=['CBSE','SAT','Calculus','MYP','Other'];
+const GROUPS_BASE=['Exam Ready','CBSE','SAT','PSAT','ACT','Calculus','IB','MYP','AP','A Level','JEE','Physics','Chemistry','US','Mind Lab','Other'];
+let GROUPS=GROUPS_BASE.slice();
+function syncGroups(){ const seen=[...(((typeof D!=='undefined'&&D&&D.programs)||[])),...((typeof catalog!=='undefined'&&catalog)||[])].map(p=>p.group||'Other'); GROUPS=[...GROUPS_BASE,...seen.filter((g,i,a)=>a.indexOf(g)===i&&GROUPS_BASE.indexOf(g)<0)]; }
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 let DEV=LS.get('sopaan-device'); if(!DEV){ DEV='d-'+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4); LS.set('sopaan-device',DEV); }
@@ -665,6 +668,7 @@ function header(nav,badge){ return `<header class="top"><div class="bar"><button
 const loading=()=>`<div class="loading"><span class="spin" aria-hidden="true"></span>Loading…</div>`;
 
 function render(){
+  try{ syncGroups(); }catch(e){}
   const app=document.getElementById('app');
   if(view.page==='refer'){ app.innerHTML=referView(); bindRefer(); return; }
   if(view.page==='home') app.innerHTML=homeView();
@@ -732,6 +736,7 @@ const DRAWERS=[
  ['eng','English','Self-paced: CBSE Classes 6, 9, 11 and 12, US Common Core Grades 6–12 and AP English Language','#3A5BA0'],
  ['mind','Mind Lab','Reasoning & Aptitude for SSC, Banking, Railways, Teaching and CAT · self-paced','#6B3FA0']];
 const BOARDS=[
+ ['exam','Exam Ready · Past-Paper Practice','Timed papers in the real exam format: A Level, IB, CBSE Class 10 sample papers and SAT, PSAT & ACT full-length tests','#9B2C2C'],
  ['sat','SAT, PSAT & ACT','Digital SAT, PSAT/NMSQT and ACT: complete courses and full-length practice tests','#B5532E'],
  ['cbse','CBSE','Classes 6 to 12, from Foundation to Board level','#1F3B6B'],
  ['jee','JEE Main & Boards','Class 11–12 Maths with 20 years of JEE Main questions, and full PCM packs','#16264A'],
@@ -742,6 +747,12 @@ const BOARDS=[
  ['igcse','IGCSE','Cambridge and Edexcel IGCSE Mathematics','#8A5A2B'],
  ['alevel','A Level','Cambridge and Edexcel A Level','#5B6B2E'],
  ['more','College, Ontario & more','College calculus, Ontario, MAT and extra practice','#655D4C']];
+/* Exam Ready: past-paper and full-test programs, shown together as well as under their own board */
+const EXAM_RE=/^(ALEVEL-PP|IBP-|CBSE10-SP|SATT\d|ACT-PREP|PSAT-PREP)/;
+const isExam=p=>EXAM_RE.test((p&&p.id)||'')||/^exam ready$/i.test((p&&p.group)||'');
+const EXAMCATS=['A Level','IB Diploma','CBSE Class 10','SAT, PSAT & ACT'];
+function examCat(p){ const id=p.id||''; if(/^IBP-/.test(id)||/\bIB\b/.test(p.name||'')) return 'IB Diploma'; if(/^CBSE/.test(id)) return 'CBSE Class 10'; if(/^(SAT|ACT|PSAT)/.test(id)) return 'SAT, PSAT & ACT'; return 'A Level'; }
+const inBoard=(p,bk)=>bk==='exam'?isExam(p):boardOf(p)===bk;
 function subjOf(p){ const id=p.id||'', n=(p.name||'')+' '+(p.board||'');
   if(/^(SAT|ACT|PSAT)/.test(id)||['SAT','ACT','PSAT'].includes(p.group)) return 'math';
   if(/^MIND/.test(id)||p.group==='Mind Lab') return 'mind';
@@ -768,13 +779,14 @@ function boardOf(p){ const id=p.id||'', b=p.board||'', n=(p.name||'')+' '+b;
   return 'more'; }
 function subOf(p,k){ const n=p.name;
   if(k==='mind') return 'Reasoning & Aptitude';
+  if(k==='exam') return examCat(p);
   if(k==='jee') return (p.incl||[]).length?'Physics + Chemistry + Maths packs':/Class 12/.test(n)?'Class 12':'Class 11';
   if(k==='phy'||k==='chem'||k==='sci'||k==='eng') return bLabel(p);
   if(k==='cbse'){ const c=cbseClass(p); return c<90?'Classes 6 to 8':c<100?'Class 9':c<110?'Class 10':'Classes 11 and 12'; }
   if(k==='sat') return /^ACT/.test(p.id||'')?'ACT':/^PSAT/.test(p.id||'')?'PSAT/NMSQT':/Plan/i.test(n)?'SAT · Learning plan':'SAT · Full-length tests';
   if(k==='ib') return /\bAA\b/.test(n)?'Analysis & Approaches':'Applications & Interpretation';
   return ''; }
-const SUBORDER=['Physics + Chemistry + Maths packs','Class 11','Class 12','SAT · Learning plan','SAT · Full-length tests','PSAT/NMSQT','ACT','Classes 6 to 8','Class 9','Class 10','Classes 11 and 12','Analysis & Approaches','Applications & Interpretation',''];
+const SUBORDER=[...EXAMCATS,'Physics + Chemistry + Maths packs','Class 11','Class 12','SAT · Learning plan','SAT · Full-length tests','PSAT/NMSQT','ACT','Classes 6 to 8','Class 9','Class 10','Classes 11 and 12','Analysis & Approaches','Applications & Interpretation',''];
 const ico=(k,c)=>`<span class="dic" style="--ac:${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg></span>`;
 function inDrawer(p,k){ const inc=(p.incl||[]).map(id=>(catalog||[]).find(x=>x.id===id)).filter(Boolean); return inc.length? inc.some(x=>subjOf(x)===k) : subjOf(p)===k; }
 function progsIn(k){ const l=(catalog||[]).filter(p=>inDrawer(p,k)); l.sort((x,y)=>(cbseClass(x)+((x.incl||[]).length?1000:0))-(cbseClass(y)+((y.incl||[]).length?1000:0))); return l; }
@@ -782,7 +794,7 @@ const sheetsOf=l=>l.reduce((t,p)=>t+((p.incl||[]).length?0:(+p.count||0)),0);
 function tiles(){ return DRAWERS.map(([k,label,sub,c])=>{ const l=progsIn(k);
   if(!l.length) return `<div class="dtile dsoon dt-${k}" style="--ac:${c}">${ico(k,c)}<span class="dtt">${label}</span><span class="dts">${sub}</span><span class="dtm"><span class="pill p-gold">Coming soon</span></span></div>`;
   const sh=sheetsOf(l);
-  const tags= k==='math'? BOARDS.filter(([bk])=>l.some(p=>boardOf(p)===bk)).map(([,bl])=>`<span>${bl.replace(' & Pre-calculus','').replace('College, Ontario & more','College & more')}</span>`).join('') : [...new Set(l.map(bLabel))].map(b=>`<span>${esc(b)}</span>`).join('');
+  const tags= k==='math'? BOARDS.filter(([bk])=>l.some(p=>inBoard(p,bk))).map(([,bl])=>`<span>${bl.replace(' & Pre-calculus','').replace('College, Ontario & more','College & more')}</span>`).join('') : [...new Set(l.map(bLabel))].map(b=>`<span>${esc(b)}</span>`).join('');
   return `<button type="button" class="dtile dt-${k}" style="--ac:${c}" data-dopen="${k}" aria-haspopup="dialog">${ico(k,c)}<span class="dtt">${label}</span><span class="dts">${sub}</span><span class="dtags">${tags}</span><span class="dtm"><b>${l.length}</b> program${l.length>1?'s':''}${sh?` · <b>${sh}</b> sheets`:''}${(()=>{ const pr=l.map(p=>priceOf(p)).filter(x=>x>0); return pr.length?` · from <b>${money(Math.min(...pr),CUR)}</b>`:''; })()}<span class="dgo">Open<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></span></button>`; }).join(''); }
 /* ===== Prices (₹ India / $ abroad) and buying ===== */
 let PAY={upi:false,card:false};
@@ -816,9 +828,9 @@ function grouped(l,k){ const g={}; l.forEach(p=>{ const s=subOf(p,k); (g[s]=g[s]
   return keys.map(s=>`<div class="dgrp">${s?`<h4>${s}<span class="mono">${g[s].length}</span></h4>`:''}<ul class="dlist">${g[s].map(card).join('')}</ul></div>`).join(''); }
 function drawerBody(k){ const l=progsIn(k);
   if(k!=='math') return curSwitch()+grouped(l,k)+`<p class="dnote">${PAYNOTE}</p>`;
-  return `<p class="dhint">Choose a board to see its programs.</p>`+BOARDS.map(([bk,bl,bs,c])=>{ const bp=l.filter(p=>boardOf(p)===bk); if(!bp.length) return ''; const sh=sheetsOf(bp);
+  return `<p class="dhint">Choose a board to see its programs.</p>`+BOARDS.map(([bk,bl,bs,c])=>{ const bp=l.filter(p=>inBoard(p,bk)); if(!bp.length) return ''; const sh=sheetsOf(bp);
     return `<button type="button" class="dbd" style="--ac:${c}" data-board="${bk}"><span class="dbn">${bl}</span><span class="dbs">${bs}</span><span class="dbc">${bp.length} program${bp.length>1?'s':''}${sh?` · ${sh} sheets`:''}</span><svg class="dchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`; }).join(''); }
-function boardView(bk){ const d=BOARDS.find(x=>x[0]===bk), bp=progsIn('math').filter(p=>boardOf(p)===bk), sh=sheetsOf(bp);
+function boardView(bk){ const d=BOARDS.find(x=>x[0]===bk), bp=progsIn('math').filter(p=>inBoard(p,bk)), sh=sheetsOf(bp);
   return `<button type="button" class="dback" data-back>← Mathematics</button><div class="dbhead" style="--ac:${d[3]}"><h4 class="dbt">${d[1]}</h4><p>${d[2]}</p><span class="dbc">${bp.length} program${bp.length>1?'s':''}${sh?` · ${sh} sheets`:''}</span></div>${curSwitch()}<div class="dbin" style="--ac:${d[3]}">${grouped(bp,bk)}</div><p class="dnote">${PAYNOTE}</p>`; }
 function wireBody(el){ const b=el.querySelector('.dbody');
   b.querySelectorAll('[data-board]').forEach(x=>x.onclick=()=>{ b.innerHTML=boardView(x.dataset.board); b.scrollTop=0; b.classList.remove('slidein','slideback'); void b.offsetWidth; b.classList.add('slidein'); wireBody(el); b.querySelector('[data-back]').focus(); });
@@ -1260,8 +1272,8 @@ function examStrip(){ if(!(catalog||[]).length) return '';
   return `<div class="xstrip" aria-label="Exams and subjects">${mqRow(L.map(([k,t])=>`<button type="button" class="xchip mqc${k[0]==='f'?' free':''}" data-pop="${k}">${esc(t)}</button>`),'Exams and subjects we teach, moving in a loop',2.2)}</div>`; }
 
 /* ===== Popular searches (hero) ===== */
-const POP=[['b:ap','AP Calculus'],['b:ib','IB Math AA & AI'],['b:igcse','IGCSE Maths'],['b:alevel','A Level Maths'],['b:cbse','CBSE Maths'],['b:jee','JEE Main'],['b:sat','SAT, PSAT & ACT'],['f:','Free reasoning test']];
-function popOk(k){ const [t,v]=k.split(':'); if(t==='f') return freeOn(); if(t==='d') return progsIn(v).length>0; return progsIn('math').some(p=>boardOf(p)===v); }
+const POP=[['b:exam','Past papers'],['b:ap','AP Calculus'],['b:ib','IB Math AA & AI'],['b:igcse','IGCSE Maths'],['b:alevel','A Level Maths'],['b:cbse','CBSE Maths'],['b:jee','JEE Main'],['b:sat','SAT, PSAT & ACT'],['f:','Free reasoning test']];
+function popOk(k){ const [t,v]=k.split(':'); if(t==='f') return freeOn(); if(t==='d') return progsIn(v).length>0; return progsIn('math').some(p=>inBoard(p,v)); }
 function popChips(){ if(!(catalog||[]).length) return ''; const l=POP.filter(([k])=>popOk(k)); if(!l.length) return '';
   return `<div class="popc"><span class="popl">Popular:</span>${l.map(([k,t])=>`<button type="button" class="popb${k[0]==='f'?' free':''}" data-pop="${k}">${esc(t)}</button>`).join('')}</div>`; }
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-pop]'); if(!b) return; const [t,v]=b.dataset.pop.split(':'); hit('pop:'+b.dataset.pop);
@@ -1459,9 +1471,16 @@ function heroMock(){ return `<div class="emock" role="img" aria-label="Example o
   <div class="emk-f f1"><b>28</b><span>Estimated<br>ACT Composite</span><em>▲ 3</em></div>
   <div class="emk-f f2">🔥 <b>12-day</b> streak</div>
   <div class="emk-f f3">✓ Weekly report sent to parent</div></div>`; }
-const EXAMICON={sat:'SAT',cbse:'CBSE',jee:'JEE',uscc:'US',ib:'IB',myp:'MYP',ap:'AP',igcse:'IG',alevel:'AL',more:'+'};
+const EXAMICON={exam:'✎',sat:'SAT',cbse:'CBSE',jee:'JEE',uscc:'US',ib:'IB',myp:'MYP',ap:'AP',igcse:'IG',alevel:'AL',more:'+'};
+function examReadySec(){ const L=(catalog||[]).filter(isExam); if(!L.length) return '';
+  const C=EXAMCATS.map(c=>{ const ps=L.filter(p=>examCat(p)===c); return {c,n:ps.length,papers:ps.reduce((t,p)=>t+(+p.count||0),0)}; }).filter(x=>x.n);
+  const D={'A Level':'Edexcel Maths Papers 1 & 2 and Further Maths Core Pure, 2018 to 2025','IB Diploma':'Maths AA and AI practice paper sets, SL and HL','CBSE Class 10':'Board-pattern sample papers, Standard and Basic','SAT, PSAT & ACT':'Full-length timed tests in the real format'};
+  return `<section class="wrap psec" id="examready" aria-labelledby="erh"><div class="erband"><div class="erhead"><span class="kick">New · Exam Ready</span><h2 id="erh" class="ph2">Past-Paper Practice</h2><p>Sit real-format papers on the clock, online or on paper. Every paper is marked, with step-by-step solutions and model answers once you finish.</p>
+   <ul class="erpts"><li>Timed, exam-style papers</li><li>Upload a handwritten attempt for feedback</li><li>Official paper PDF to download</li></ul>
+   <button type="button" class="btn gold" data-pop="b:exam">See all past-paper practice →</button></div>
+   <div class="ergrid">${C.map(x=>`<button type="button" class="ercard" data-pop="b:exam"><b>${esc(x.c)}</b><span>${esc(D[x.c]||'')}</span><em>${x.papers?x.papers+' papers & tests':''}${x.n>1?' · '+x.n+' programs':''}</em></button>`).join('')}</div></div></section>`; }
 function examSec(){ const ps=catalog||[]; if(!ps.length) return '';
-  const L=BOARDS.map(([k,l,d,c])=>({k,l,d,c,n:ps.filter(p=>boardOf(p)===k).length})).filter(x=>x.n);
+  const L=BOARDS.map(([k,l,d,c])=>({k,l,d,c,n:ps.filter(p=>inBoard(p,k)).length})).filter(x=>x.n);
   const subj=DRAWERS.filter(([k])=>k!=='math'&&progsIn(k).length).map(([k,l,d,c])=>({k:'d:'+k,l,d,c,n:progsIn(k).length}));
   return `<section class="ewrap esec" id="exams" aria-labelledby="exh"><div class="ehead"><span class="kick">Explore by exam</span><h2 id="exh" class="ph2">Your exam, your board, your class</h2><p>Every program follows the official syllabus, with chapters, practice and timed tests in the exam's own format.</p></div>
    <div class="exgrid">${L.map(x=>`<button type="button" class="excard" style="--ac:${x.c}" data-pop="b:${x.k}"><span class="exic">${EXAMICON[x.k]||x.l.slice(0,2)}</span><b>${esc(x.l)}</b><span>${esc(x.d)}</span><em>${x.n} program${x.n>1?'s':''} →</em></button>`).join('')}
@@ -1482,6 +1501,7 @@ function homeView(){
    <div class="ehmock">${heroMock()}</div></div></section>
   ${examStrip()}
   ${examSec()}
+  ${examReadySec()}
   <section class="wrap psec" id="programs" aria-labelledby="pwo"><div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:18px"><div><span class="kick">Browse by subject</span><h2 id="pwo" class="ph2">${ps.length?ps.length+' programs in '+DRAWERS.filter(([k])=>progsIn(k).length).length+' subjects':'Our programs'}</h2></div><span style="color:var(--soft);font-size:15px">Pick a subject to see every program, board and class.</span></div><div class="dgrid">${ps.length?tiles():loading()}</div></section>
   ${pricesSec()}
   ${resultsBand()}
@@ -1733,7 +1753,8 @@ function studentView(){
     const pp=(D.papers||{})[it.id];
     rows+=`<div class="it"${pp?' style="flex-wrap:wrap"':''}><span class="n mono">${String(it.step).padStart(2,'0')}</span><div class="t"><b>${esc(it.title)}</b><span>${esc(it.type)}</span></div>${it.status==='finished'?'<span class="pill p-gold">Done online</span>':it.status==='in progress'?'<span class="pill p-info">In progress</span>':'<span class="pill p-mute">Open</span>'}${it.status==='finished'?'':`<button class="btn sm" data-open="${esc(it.id)}" type="button">${it.status==='in progress'?'Resume online':pp?'Attempt online':'Start'}</button>`}${pp?paperBtns(it,pp):''}</div>`; });
   return header('','Student')+`<div class="wrap" style="display:flex;flex-direction:column;gap:22px">${noticesHtml(D.notices)}${accessCard()}${qiThanks()}
-   <div><span style="font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--goldtx);font-weight:700">${noProg?'Chosen for you by your teacher':progs.length>1?'Your programs':'Your program'}</span>${progs.length>1?`<div class="tabs" style="margin:8px 0 6px">${progs.map(p=>`<button type="button" class="tab ${p.id===stuProg?'on':''}" data-stuprog="${esc(p.id)}">${esc(p.name)}</button>`).join('')}</div>`:''}<h1 style="font-size:34px">${esc(curName)}</h1><span style="color:var(--soft)">${noProg?(D.homework||[]).filter(h=>h.done).length+' of '+(D.homework||[]).length+' done':done+' of '+its.length+' done'} · <b>${esc(s.name)}</b> <span class="mono">${esc(s.id)}</span> · devices ${s.devices} / 3</span></div>
+   <div><span style="font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--goldtx);font-weight:700">${noProg?'Chosen for you by your teacher':progs.length>1?'Your programs':'Your program'}</span>${progs.length>1?(()=>{ const tb=l=>l.map(p=>`<button type="button" class="tab ${p.id===stuProg?'on':''}" data-stuprog="${esc(p.id)}">${esc(p.name)}</button>`).join(''), ex=progs.filter(isExam), co=progs.filter(p=>!isExam(p));
+     return co.length&&ex.length?`<div class="tabs" style="margin:8px 0 4px">${tb(co)}</div><span style="display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#9B2C2C;font-weight:700;margin-top:6px">Exam Ready · Past-Paper Practice</span><div class="tabs" style="margin:4px 0 6px">${tb(ex)}</div>`:`<div class="tabs" style="margin:8px 0 6px">${tb(progs)}</div>`; })():''}<h1 style="font-size:34px">${esc(curName)}</h1><span style="color:var(--soft)">${noProg?(D.homework||[]).filter(h=>h.done).length+' of '+(D.homework||[]).length+' done':done+' of '+its.length+' done'} · <b>${esc(s.name)}</b> <span class="mono">${esc(s.id)}</span> · devices ${s.devices} / 3</span></div>
    <div class="card" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;${live?'border:2px solid #2E6B47;background:#F3FAF5':''}"><div><span style="font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:${live?'#1F5A37':'var(--goldtx)'};font-weight:700">${live?'Your class is live':'Live class'}</span><h2 style="font-size:22px;margin-top:4px">${s.meet?'With '+esc(s.teacherName||'your teacher'):'No class link yet'}</h2><span style="color:var(--soft);font-size:14.5px">${s.meet?D.classMinutes+'-minute live one-to-one class'+(s.wb?', with a shared Canva whiteboard':''):'Your teacher will add your class link.'}</span></div><div class="row">${classButtons(s,'student',live)}</div></div>
    ${noProg?'':progressCard()}
    ${noProg?'':testsCard()}
