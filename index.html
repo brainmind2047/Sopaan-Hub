@@ -1475,10 +1475,10 @@ const EXAMICON={exam:'✎',sat:'SAT',cbse:'CBSE',jee:'JEE',uscc:'US',ib:'IB',myp
 function examReadySec(){ const L=(catalog||[]).filter(isExam); if(!L.length) return '';
   const C=EXAMCATS.map(c=>{ const ps=L.filter(p=>examCat(p)===c); return {c,n:ps.length,papers:ps.reduce((t,p)=>t+(+p.count||0),0)}; }).filter(x=>x.n);
   const D={'A Level':'Edexcel Maths Papers 1 & 2 and Further Maths Core Pure, 2018 to 2025','IB Diploma':'Maths AA and AI practice paper sets, SL and HL','CBSE Class 10':'Board-pattern sample papers, Standard and Basic','SAT, PSAT & ACT':'Full-length timed tests in the real format'};
-  return `<section class="wrap psec" id="examready" aria-labelledby="erh"><div class="erband"><div class="erhead"><span class="kick">New · Exam Ready</span><h2 id="erh" class="ph2">Past-Paper Practice</h2><p>Sit real-format papers on the clock, online or on paper. Every paper is marked, with step-by-step solutions and model answers once you finish.</p>
-   <ul class="erpts"><li>Timed, exam-style papers</li><li>Upload a handwritten attempt for feedback</li><li>Official paper PDF to download</li></ul>
+  return `<section class="wrap psec" id="examready" aria-labelledby="erh"><div class="erband"><div class="erhead"><span class="kick">New · Exam Ready</span><h2 id="erh" class="ph2">Past-Paper Practice</h2><p>Sit papers in the real exam format, on the clock, online or on paper. Answers are checked as you go and the worked solutions open once you finish.</p>
+   <ul class="erpts"><li>Timed papers and full-length tests</li><li>Step-by-step solutions after each paper</li><li>A Level: official paper PDFs and our model answers</li></ul>
    <button type="button" class="btn gold" data-pop="b:exam">See all past-paper practice →</button></div>
-   <div class="ergrid">${C.map(x=>`<button type="button" class="ercard" data-pop="b:exam"><b>${esc(x.c)}</b><span>${esc(D[x.c]||'')}</span><em>${x.papers?x.papers+' papers & tests':''}${x.n>1?' · '+x.n+' programs':''}</em></button>`).join('')}</div></div></section>`; }
+   <div class="ergrid">${C.map(x=>`<button type="button" class="ercard" data-pop="b:exam"><b>${esc(x.c)}</b><span>${esc(D[x.c]||'')}</span><em>${x.c==='SAT, PSAT & ACT'?x.n+' programs':(x.papers?x.papers+' papers':'')+(x.n>1?' · '+x.n+' programs':'')}</em></button>`).join('')}</div></div></section>`; }
 function examSec(){ const ps=catalog||[]; if(!ps.length) return '';
   const L=BOARDS.map(([k,l,d,c])=>({k,l,d,c,n:ps.filter(p=>inBoard(p,k)).length})).filter(x=>x.n);
   const subj=DRAWERS.filter(([k])=>k!=='math'&&progsIn(k).length).map(([k,l,d,c])=>({k:'d:'+k,l,d,c,n:progsIn(k).length}));
