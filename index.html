@@ -727,6 +727,7 @@ const IC={
  chem:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/>',
  sci:'<path d="M12 21c-4.5 0-8-3.2-8-8 5 0 8 3 8 8zM12 21c4.5 0 8-3.2 8-8-5 0-8 3-8 8z"/><path d="M12 21V9"/><circle cx="12" cy="6" r="3"/>',
  eng:'<path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M18 20h2V7M8 9h6M8 13h6"/>',
+ exam:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h3"/><circle cx="18.5" cy="18.5" r="3"/><path d="M18.5 17v1.5l1 .8"/>',
  mind:'<path d="M8 21V3M16 21V3M8 7h8M8 12h8M8 17h8"/><path d="M19 3l.8 1.6 1.7.3-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.3z"/>'};
 const DRAWERS=[
  ['math','Mathematics','SAT, PSAT & ACT, CBSE, JEE, US Common Core, IB, MYP, AP, IGCSE, A Level and more','#A87A22'],
@@ -734,9 +735,9 @@ const DRAWERS=[
  ['chem','Chemistry','Class 11–12 Boards + JEE Main, AP, IB Diploma, IGCSE and Ontario Grade 11–12','#8C3A68'],
  ['sci','Science','School science, board by board','#3F7A3A'],
  ['eng','English','Self-paced: CBSE Classes 6, 9, 11 and 12, US Common Core Grades 6–12 and AP English Language','#3A5BA0'],
- ['mind','Mind Lab','Reasoning & Aptitude for SSC, Banking, Railways, Teaching and CAT · self-paced','#6B3FA0']];
+ ['mind','Mind Lab','Reasoning & Aptitude for SSC, Banking, Railways, Teaching and CAT · self-paced','#6B3FA0'],
+ ['exam','Exam Ready · Past-Paper Practice','Timed past papers and full tests: A Level, IB, CBSE Class 10, SAT, PSAT and ACT','#9B2C2C']];
 const BOARDS=[
- ['exam','Exam Ready · Past-Paper Practice','Timed papers in the real exam format: A Level, IB, CBSE Class 10 sample papers and SAT, PSAT and ACT full-length tests, each shown on its own','#9B2C2C'],
  ['sat','SAT, PSAT & ACT','Digital SAT, PSAT/NMSQT and ACT: complete courses and full-length practice tests','#B5532E'],
  ['cbse','CBSE','Classes 6 to 12, from Foundation to Board level','#1F3B6B'],
  ['jee','JEE Main & Boards','Class 11–12 Maths with 20 years of JEE Main questions, and full PCM packs','#16264A'],
@@ -752,7 +753,7 @@ const EXAM_RE=/^(ALEVEL-PP|IBP-|CBSE10-SP|SATT\d|ACT-PREP|PSAT-PREP)/;
 const isExam=p=>EXAM_RE.test((p&&p.id)||'')||/^exam ready$/i.test((p&&p.group)||'');
 const EXAMCATS=['A Level','IB Diploma','CBSE Class 10','SAT','PSAT/NMSQT','ACT'];
 function examCat(p){ const id=p.id||''; if(/^IBP-/.test(id)||/\bIB\b/.test(p.name||'')) return 'IB Diploma'; if(/^CBSE/.test(id)) return 'CBSE Class 10'; if(/^ACT/.test(id)) return 'ACT'; if(/^PSAT/.test(id)) return 'PSAT/NMSQT'; if(/^SAT/.test(id)) return 'SAT'; return 'A Level'; }
-const inBoard=(p,bk)=>bk==='exam'?isExam(p):boardOf(p)===bk;
+const inBoard=(p,bk)=>boardOf(p)===bk;
 function subjOf(p){ const id=p.id||'', n=(p.name||'')+' '+(p.board||'');
   if(/^(SAT|ACT|PSAT)/.test(id)||['SAT','ACT','PSAT'].includes(p.group)) return 'math';
   if(/^MIND/.test(id)||p.group==='Mind Lab') return 'mind';
@@ -788,13 +789,13 @@ function subOf(p,k){ const n=p.name;
   return ''; }
 const SUBORDER=[...EXAMCATS,'Physics + Chemistry + Maths packs','Class 11','Class 12','SAT · Learning plan','SAT · Full-length tests','PSAT/NMSQT','ACT','Classes 6 to 8','Class 9','Class 10','Classes 11 and 12','Analysis & Approaches','Applications & Interpretation',''];
 const ico=(k,c)=>`<span class="dic" style="--ac:${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg></span>`;
-function inDrawer(p,k){ const inc=(p.incl||[]).map(id=>(catalog||[]).find(x=>x.id===id)).filter(Boolean); return inc.length? inc.some(x=>subjOf(x)===k) : subjOf(p)===k; }
+function inDrawer(p,k){ if(k==='exam') return isExam(p); const inc=(p.incl||[]).map(id=>(catalog||[]).find(x=>x.id===id)).filter(Boolean); return inc.length? inc.some(x=>subjOf(x)===k) : subjOf(p)===k; }
 function progsIn(k){ const l=(catalog||[]).filter(p=>inDrawer(p,k)); l.sort((x,y)=>(cbseClass(x)+((x.incl||[]).length?1000:0))-(cbseClass(y)+((y.incl||[]).length?1000:0))); return l; }
 const sheetsOf=l=>l.reduce((t,p)=>t+((p.incl||[]).length?0:(+p.count||0)),0);
 function tiles(){ return DRAWERS.map(([k,label,sub,c])=>{ const l=progsIn(k);
   if(!l.length) return `<div class="dtile dsoon dt-${k}" style="--ac:${c}">${ico(k,c)}<span class="dtt">${label}</span><span class="dts">${sub}</span><span class="dtm"><span class="pill p-gold">Coming soon</span></span></div>`;
   const sh=sheetsOf(l);
-  const tags= k==='math'? BOARDS.filter(([bk])=>l.some(p=>inBoard(p,bk))).map(([,bl])=>`<span>${bl.replace(' & Pre-calculus','').replace('College, Ontario & more','College & more')}</span>`).join('') : [...new Set(l.map(bLabel))].map(b=>`<span>${esc(b)}</span>`).join('');
+  const tags= k==='math'? BOARDS.filter(([bk])=>l.some(p=>inBoard(p,bk))).map(([,bl])=>`<span>${bl.replace(' & Pre-calculus','').replace('College, Ontario & more','College & more')}</span>`).join('') : (k==='exam'?EXAMCATS.filter(c=>l.some(p=>examCat(p)===c)):[...new Set(l.map(bLabel))]).map(b=>`<span>${esc(b)}</span>`).join('');
   return `<button type="button" class="dtile dt-${k}" style="--ac:${c}" data-dopen="${k}" aria-haspopup="dialog">${ico(k,c)}<span class="dtt">${label}</span><span class="dts">${sub}</span><span class="dtags">${tags}</span><span class="dtm"><b>${l.length}</b> program${l.length>1?'s':''}${sh?` · <b>${sh}</b> sheets`:''}${(()=>{ const pr=l.map(p=>priceOf(p)).filter(x=>x>0); return pr.length?` · from <b>${money(Math.min(...pr),CUR)}</b>`:''; })()}<span class="dgo">Open<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></span></button>`; }).join(''); }
 /* ===== Prices (₹ India / $ abroad) and buying ===== */
 let PAY={upi:false,card:false};
@@ -1266,13 +1267,13 @@ function wireCareer(){ document.querySelectorAll('[data-chit]').forEach(a=>a.add
   if(!still) CR_T=setInterval(()=>{ if(!hold&&document.getElementById('cring')) crShow((CR_I+1)%CAREER_STAGES.length); },3800); }
 function examStrip(){ if(!(catalog||[]).length) return '';
   const L=[...BOARDS.filter(([k])=>popOk('b:'+k)).map(([k,t])=>['b:'+k,t.replace('College, Ontario & more','College & Ontario')]),
-    ...[['d:phy','Physics'],['d:chem','Chemistry'],['d:sci','Science'],['d:eng','English'],['d:mind','Logic Ladder · Reasoning']].filter(([k])=>progsIn(k.slice(2)).length),
+    ...[['d:exam','Exam Ready · past papers'],['d:phy','Physics'],['d:chem','Chemistry'],['d:sci','Science'],['d:eng','English'],['d:mind','Logic Ladder · Reasoning']].filter(([k])=>progsIn(k.slice(2)).length),
     ['f:','Free daily reasoning & puzzles']];
   if(L.length<4) return '';
   return `<div class="xstrip" aria-label="Exams and subjects">${mqRow(L.map(([k,t])=>`<button type="button" class="xchip mqc${k[0]==='f'?' free':''}" data-pop="${k}">${esc(t)}</button>`),'Exams and subjects we teach, moving in a loop',2.2)}</div>`; }
 
 /* ===== Popular searches (hero) ===== */
-const POP=[['b:exam','Past papers'],['b:ap','AP Calculus'],['b:ib','IB Math AA & AI'],['b:igcse','IGCSE Maths'],['b:alevel','A Level Maths'],['b:cbse','CBSE Maths'],['b:jee','JEE Main'],['b:sat','SAT, PSAT & ACT'],['f:','Free reasoning test']];
+const POP=[['d:exam','Past papers'],['b:ap','AP Calculus'],['b:ib','IB Math AA & AI'],['b:igcse','IGCSE Maths'],['b:alevel','A Level Maths'],['b:cbse','CBSE Maths'],['b:jee','JEE Main'],['b:sat','SAT, PSAT & ACT'],['f:','Free reasoning test']];
 function popOk(k){ const [t,v]=k.split(':'); if(t==='f') return freeOn(); if(t==='d') return progsIn(v).length>0; return progsIn('math').some(p=>inBoard(p,v)); }
 function popChips(){ if(!(catalog||[]).length) return ''; const l=POP.filter(([k])=>popOk(k)); if(!l.length) return '';
   return `<div class="popc"><span class="popl">Popular:</span>${l.map(([k,t])=>`<button type="button" class="popb${k[0]==='f'?' free':''}" data-pop="${k}">${esc(t)}</button>`).join('')}</div>`; }
@@ -1471,14 +1472,14 @@ function heroMock(){ return `<div class="emock" role="img" aria-label="Example o
   <div class="emk-f f1"><b>28</b><span>Estimated<br>ACT Composite</span><em>▲ 3</em></div>
   <div class="emk-f f2">🔥 <b>12-day</b> streak</div>
   <div class="emk-f f3">✓ Weekly report sent to parent</div></div>`; }
-const EXAMICON={exam:'✎',sat:'SAT',cbse:'CBSE',jee:'JEE',uscc:'US',ib:'IB',myp:'MYP',ap:'AP',igcse:'IG',alevel:'AL',more:'+'};
+const EXAMICON={'d:exam':'✎',sat:'SAT',cbse:'CBSE',jee:'JEE',uscc:'US',ib:'IB',myp:'MYP',ap:'AP',igcse:'IG',alevel:'AL',more:'+'};
 function examReadySec(){ const L=(catalog||[]).filter(isExam); if(!L.length) return '';
   const C=EXAMCATS.map(c=>{ const ps=L.filter(p=>examCat(p)===c); return {c,n:ps.length,papers:ps.reduce((t,p)=>t+(+p.count||0),0)}; }).filter(x=>x.n);
   const D={'A Level':'Edexcel Maths Papers 1 & 2 and Further Maths Core Pure, 2018 to 2025','IB Diploma':'Maths AA and AI practice paper sets, SL and HL','CBSE Class 10':'Board-pattern sample papers, Standard and Basic','SAT':'Digital SAT full-length tests at three levels of difficulty','PSAT/NMSQT':'Complete course with full-length practice tests','ACT':'Complete course with full-length English, Math, Reading & Science tests'};
   return `<section class="wrap psec" id="examready" aria-labelledby="erh"><div class="erband"><div class="erhead"><span class="kick">New · Exam Ready</span><h2 id="erh" class="ph2">Past-Paper Practice</h2><p>Sit papers in the real exam format, on the clock, online or on paper. Answers are checked as you go and the worked solutions open once you finish.</p>
    <ul class="erpts"><li>Timed papers and full-length tests</li><li>Step-by-step solutions after each paper</li><li>A Level: official paper PDFs and our model answers</li></ul>
-   <button type="button" class="btn gold" data-pop="b:exam">See all past-paper practice →</button></div>
-   <div class="ergrid">${C.map(x=>`<button type="button" class="ercard" data-pop="b:exam"><b>${esc(x.c)}</b><span>${esc(D[x.c]||'')}</span><em>${/^(PSAT|ACT)/.test(x.c)?'Full course · tests included':x.c==='SAT'?x.papers+' tests'+(x.n>1?' · '+x.n+' levels':''):(x.papers?x.papers+' papers':'')+(x.n>1?' · '+x.n+' programs':'')}</em></button>`).join('')}</div></div></section>`; }
+   <button type="button" class="btn gold" data-pop="d:exam">See all past-paper practice →</button></div>
+   <div class="ergrid">${C.map(x=>`<button type="button" class="ercard" data-pop="d:exam"><b>${esc(x.c)}</b><span>${esc(D[x.c]||'')}</span><em>${/^(PSAT|ACT)/.test(x.c)?'Full course · tests included':x.c==='SAT'?x.papers+' tests'+(x.n>1?' · '+x.n+' levels':''):(x.papers?x.papers+' papers':'')+(x.n>1?' · '+x.n+' programs':'')}</em></button>`).join('')}</div></div></section>`; }
 function examSec(){ const ps=catalog||[]; if(!ps.length) return '';
   const L=BOARDS.map(([k,l,d,c])=>({k,l,d,c,n:ps.filter(p=>inBoard(p,k)).length})).filter(x=>x.n);
   const subj=DRAWERS.filter(([k])=>k!=='math'&&progsIn(k).length).map(([k,l,d,c])=>({k:'d:'+k,l,d,c,n:progsIn(k).length}));
@@ -1502,7 +1503,7 @@ function homeView(){
   ${examStrip()}
   ${examSec()}
   ${examReadySec()}
-  <section class="wrap psec" id="programs" aria-labelledby="pwo"><div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:18px"><div><span class="kick">Browse by subject</span><h2 id="pwo" class="ph2">${ps.length?ps.length+' programs in '+DRAWERS.filter(([k])=>progsIn(k).length).length+' subjects':'Our programs'}</h2></div><span style="color:var(--soft);font-size:15px">Pick a subject to see every program, board and class.</span></div><div class="dgrid">${ps.length?tiles():loading()}</div></section>
+  <section class="wrap psec" id="programs" aria-labelledby="pwo"><div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:18px"><div><span class="kick">Browse by subject</span><h2 id="pwo" class="ph2">${ps.length?ps.length+' programs in '+DRAWERS.filter(([k])=>k!=='exam'&&progsIn(k).length).length+' subjects':'Our programs'}</h2></div><span style="color:var(--soft);font-size:15px">Pick a subject to see every program, board and class.</span></div><div class="dgrid">${ps.length?tiles():loading()}</div></section>
   ${pricesSec()}
   ${resultsBand()}
   ${careerSec()}
