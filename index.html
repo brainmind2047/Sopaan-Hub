@@ -2339,6 +2339,7 @@ function bind(){
 /* ================= START ================= */
 if('serviceWorker' in navigator && location.protocol==='https:'){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
 render();
+try{ const sm=location.search.match(/[?&]src=([A-Za-z0-9_-]{2,40})/); if(sm){ sessionStorage.setItem('sp_src',sm[1]); hit('exams:src-'+sm[1]); } }catch(e){}
 if(!REF) (async()=>{ const j=await api('catalog'); if(j.ok){ catalog=j.programs; SITE=j.site||SITE; PAY=j.pay||PAY; if(view.page==='home'||view.page==='login') render(); if(view.page==='home') hit('home');
   const rn=location.search.match(/[?&]renew=([\w-]+)/); if(rn){ const sid=(location.search.match(/[?&]sid=([\w-]+)/)||[])[1]||'', n=decodeURIComponent((location.search.match(/[?&]n=([^&]*)/)||[])[1]||''); history.replaceState(null,'',location.pathname+location.hash);
     const p=catalog.find(x=>x.id===decodeURIComponent(rn[1])); if(p&&priceOf(p)) openBuy(p,{sid,n}); else toast('Please contact us to renew this program.'); }
