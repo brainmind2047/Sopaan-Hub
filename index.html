@@ -625,7 +625,7 @@ td{padding:12px 14px;border-bottom:1px solid #EFE8D6;vertical-align:middle}
 .bsn{flex:0 0 28px;height:28px;border-radius:50%;background:#16264A;color:#F4EFDF!important;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px!important}
 .bsecure{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 0;font-size:14px;color:#2E6B47}.bsecure svg{flex:0 0 auto}
 .wabtn{color:#1E7D45!important;border-color:#BFE3CB!important}
-.erband{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:22px;background:linear-gradient(135deg,#2A1416,#5A1F22);color:#F7EEE2;border-radius:22px;padding:28px}.erband .kick{color:#F2C46B}.erband .ph2{color:#FFF7EA}.erhead p{color:#EBD9CF;font-size:16px;margin:10px 0}.erpts{margin:0 0 16px;padding-left:18px;color:#F1E3D6;font-size:15px;line-height:1.7}.ergrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ercard{text-align:left;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:16px;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:background .2s}.ercard:hover,.ercard:focus-visible{background:rgba(255,255,255,.14)}.ercard b{font-size:18px;color:#FFF7EA}.ercard span{font-size:14px;color:#E3CFC4}.ercard em{font-style:normal;font-size:13.5px;color:#F2C46B;font-weight:700;margin-top:auto}@media (max-width:820px){.erband{grid-template-columns:1fr;padding:20px}}@media (max-width:420px){.ergrid{grid-template-columns:1fr}}@media (prefers-reduced-motion:reduce){.ercard{transition:none}}
+.erband{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:22px;background:linear-gradient(135deg,#2A1416,#5A1F22);color:#F7EEE2;border-radius:22px;padding:28px}.erband .kick{color:#F2C46B}.erband .ph2{color:#FFF7EA}.erhead p{color:#EBD9CF;font-size:16px;margin:10px 0}.erpts{margin:0 0 16px;padding-left:18px;color:#F1E3D6;font-size:15px;line-height:1.7}.ergrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media (max-width:1100px){.ergrid{grid-template-columns:repeat(2,minmax(0,1fr))}}.ercard{text-align:left;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:16px;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:background .2s}.ercard:hover,.ercard:focus-visible{background:rgba(255,255,255,.14)}.ercard b{font-size:18px;color:#FFF7EA}.ercard span{font-size:14px;color:#E3CFC4}.ercard em{font-style:normal;font-size:13.5px;color:#F2C46B;font-weight:700;margin-top:auto}@media (max-width:820px){.erband{grid-template-columns:1fr;padding:20px}}@media (max-width:420px){.ergrid{grid-template-columns:1fr}}@media (prefers-reduced-motion:reduce){.ercard{transition:none}}
 .bundle{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;background:#FFF6DD;border:1.5px dashed #D9A23B;border-radius:14px;padding:12px 16px;margin:0 0 14px}.bundle b{display:block;color:#16264A}.bundle span{font-size:14px;color:#5E5747}.bundle>div{flex:1 1 240px}
 .bnew{background:#D9A23B;color:#fff;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .rband{padding:6px 0 4px}.rchip{flex:0 0 auto;display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid #EFE6CF;border-radius:14px;padding:10px 16px;min-width:200px;max-width:300px}.rchip b{color:#16264A;font-size:15px}.rchip span{font-size:13.5px;color:#5E5747}.rband .mqt .mqc{margin-right:12px}
@@ -736,7 +736,7 @@ const DRAWERS=[
  ['eng','English','Self-paced: CBSE Classes 6, 9, 11 and 12, US Common Core Grades 6–12 and AP English Language','#3A5BA0'],
  ['mind','Mind Lab','Reasoning & Aptitude for SSC, Banking, Railways, Teaching and CAT · self-paced','#6B3FA0']];
 const BOARDS=[
- ['exam','Exam Ready · Past-Paper Practice','Timed papers in the real exam format: A Level, IB, CBSE Class 10 sample papers and SAT, PSAT & ACT full-length tests','#9B2C2C'],
+ ['exam','Exam Ready · Past-Paper Practice','Timed papers in the real exam format: A Level, IB, CBSE Class 10 sample papers and SAT, PSAT and ACT full-length tests, each shown on its own','#9B2C2C'],
  ['sat','SAT, PSAT & ACT','Digital SAT, PSAT/NMSQT and ACT: complete courses and full-length practice tests','#B5532E'],
  ['cbse','CBSE','Classes 6 to 12, from Foundation to Board level','#1F3B6B'],
  ['jee','JEE Main & Boards','Class 11–12 Maths with 20 years of JEE Main questions, and full PCM packs','#16264A'],
@@ -750,8 +750,8 @@ const BOARDS=[
 /* Exam Ready: past-paper and full-test programs, shown together as well as under their own board */
 const EXAM_RE=/^(ALEVEL-PP|IBP-|CBSE10-SP|SATT\d|ACT-PREP|PSAT-PREP)/;
 const isExam=p=>EXAM_RE.test((p&&p.id)||'')||/^exam ready$/i.test((p&&p.group)||'');
-const EXAMCATS=['A Level','IB Diploma','CBSE Class 10','SAT, PSAT & ACT'];
-function examCat(p){ const id=p.id||''; if(/^IBP-/.test(id)||/\bIB\b/.test(p.name||'')) return 'IB Diploma'; if(/^CBSE/.test(id)) return 'CBSE Class 10'; if(/^(SAT|ACT|PSAT)/.test(id)) return 'SAT, PSAT & ACT'; return 'A Level'; }
+const EXAMCATS=['A Level','IB Diploma','CBSE Class 10','SAT','PSAT/NMSQT','ACT'];
+function examCat(p){ const id=p.id||''; if(/^IBP-/.test(id)||/\bIB\b/.test(p.name||'')) return 'IB Diploma'; if(/^CBSE/.test(id)) return 'CBSE Class 10'; if(/^ACT/.test(id)) return 'ACT'; if(/^PSAT/.test(id)) return 'PSAT/NMSQT'; if(/^SAT/.test(id)) return 'SAT'; return 'A Level'; }
 const inBoard=(p,bk)=>bk==='exam'?isExam(p):boardOf(p)===bk;
 function subjOf(p){ const id=p.id||'', n=(p.name||'')+' '+(p.board||'');
   if(/^(SAT|ACT|PSAT)/.test(id)||['SAT','ACT','PSAT'].includes(p.group)) return 'math';
@@ -1474,11 +1474,11 @@ function heroMock(){ return `<div class="emock" role="img" aria-label="Example o
 const EXAMICON={exam:'✎',sat:'SAT',cbse:'CBSE',jee:'JEE',uscc:'US',ib:'IB',myp:'MYP',ap:'AP',igcse:'IG',alevel:'AL',more:'+'};
 function examReadySec(){ const L=(catalog||[]).filter(isExam); if(!L.length) return '';
   const C=EXAMCATS.map(c=>{ const ps=L.filter(p=>examCat(p)===c); return {c,n:ps.length,papers:ps.reduce((t,p)=>t+(+p.count||0),0)}; }).filter(x=>x.n);
-  const D={'A Level':'Edexcel Maths Papers 1 & 2 and Further Maths Core Pure, 2018 to 2025','IB Diploma':'Maths AA and AI practice paper sets, SL and HL','CBSE Class 10':'Board-pattern sample papers, Standard and Basic','SAT, PSAT & ACT':'Full-length timed tests in the real format'};
+  const D={'A Level':'Edexcel Maths Papers 1 & 2 and Further Maths Core Pure, 2018 to 2025','IB Diploma':'Maths AA and AI practice paper sets, SL and HL','CBSE Class 10':'Board-pattern sample papers, Standard and Basic','SAT':'Digital SAT full-length tests at three levels of difficulty','PSAT/NMSQT':'Complete course with full-length practice tests','ACT':'Complete course with full-length English, Math, Reading & Science tests'};
   return `<section class="wrap psec" id="examready" aria-labelledby="erh"><div class="erband"><div class="erhead"><span class="kick">New · Exam Ready</span><h2 id="erh" class="ph2">Past-Paper Practice</h2><p>Sit papers in the real exam format, on the clock, online or on paper. Answers are checked as you go and the worked solutions open once you finish.</p>
    <ul class="erpts"><li>Timed papers and full-length tests</li><li>Step-by-step solutions after each paper</li><li>A Level: official paper PDFs and our model answers</li></ul>
    <button type="button" class="btn gold" data-pop="b:exam">See all past-paper practice →</button></div>
-   <div class="ergrid">${C.map(x=>`<button type="button" class="ercard" data-pop="b:exam"><b>${esc(x.c)}</b><span>${esc(D[x.c]||'')}</span><em>${x.c==='SAT, PSAT & ACT'?x.n+' programs':(x.papers?x.papers+' papers':'')+(x.n>1?' · '+x.n+' programs':'')}</em></button>`).join('')}</div></div></section>`; }
+   <div class="ergrid">${C.map(x=>`<button type="button" class="ercard" data-pop="b:exam"><b>${esc(x.c)}</b><span>${esc(D[x.c]||'')}</span><em>${/^(PSAT|ACT)/.test(x.c)?'Full course · tests included':x.c==='SAT'?x.papers+' tests'+(x.n>1?' · '+x.n+' levels':''):(x.papers?x.papers+' papers':'')+(x.n>1?' · '+x.n+' programs':'')}</em></button>`).join('')}</div></div></section>`; }
 function examSec(){ const ps=catalog||[]; if(!ps.length) return '';
   const L=BOARDS.map(([k,l,d,c])=>({k,l,d,c,n:ps.filter(p=>inBoard(p,k)).length})).filter(x=>x.n);
   const subj=DRAWERS.filter(([k])=>k!=='math'&&progsIn(k).length).map(([k,l,d,c])=>({k:'d:'+k,l,d,c,n:progsIn(k).length}));
