@@ -753,7 +753,8 @@ const EXAM_RE=/^(ALEVEL-PP|IBP-|CBSE10-SP|SATT\d|ACT-PREP|PSAT-PREP)/;
 const isExam=p=>EXAM_RE.test((p&&p.id)||'')||/^exam ready$/i.test((p&&p.group)||'');
 const EXAMCATS=['A Level','IB Diploma','CBSE Class 10','SAT','PSAT/NMSQT','ACT'];
 function examCat(p){ const id=p.id||''; if(/^IBP-/.test(id)||/\bIB\b/.test(p.name||'')) return 'IB Diploma'; if(/^CBSE/.test(id)) return 'CBSE Class 10'; if(/^ACT/.test(id)) return 'ACT'; if(/^PSAT/.test(id)) return 'PSAT/NMSQT'; if(/^SAT/.test(id)) return 'SAT'; return 'A Level'; }
-const inBoard=(p,bk)=>boardOf(p)===bk;
+/* Maths Worlds (Grades 3–5) is tagged to Common Core and CBSE, so it shows under both boards */
+const inBoard=(p,bk)=>boardOf(p)===bk||(bk==='cbse'&&/^MW-/.test((p&&p.id)||''));
 function subjOf(p){ const id=p.id||'', n=(p.name||'')+' '+(p.board||'');
   if(/^(SAT|ACT|PSAT)/.test(id)||['SAT','ACT','PSAT'].includes(p.group)) return 'math';
   if(/^MIND/.test(id)||p.group==='Mind Lab') return 'mind';
