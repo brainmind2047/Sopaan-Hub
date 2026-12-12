@@ -601,6 +601,23 @@ td{padding:12px 14px;border-bottom:1px solid #EFE8D6;vertical-align:middle}
 .jric{font-size:34px;line-height:1;background:#fff!important;box-shadow:0 0 0 3px #ffd7b0 inset}
 @media (prefers-reduced-motion:no-preference){.jrdeco i{display:inline-block;animation:jrbob 2.6s ease-in-out infinite}.jrdeco i:nth-child(2){animation-delay:.4s}.jrdeco i:nth-child(3){animation-delay:.8s}@keyframes jrbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}}
 @media (max-width:420px){.jrdeco{display:none}}
+/* Interactive subject tiles: themed icons rise on hover, the icon bounces and a light sweep crosses the card */
+.tdeco{position:absolute;right:16px;bottom:46px;display:flex;gap:6px;font-size:20px;pointer-events:none;opacity:.28;filter:saturate(.6);transition:opacity .25s,filter .25s}
+.tdeco i{display:inline-block;font-style:normal;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.dtile:hover .tdeco,.dtile:focus-visible .tdeco{opacity:1;filter:none}
+.dtile:hover .tdeco i,.dtile:focus-visible .tdeco i{transform:translateY(-7px) rotate(-8deg)}
+.dtile:hover .tdeco i:nth-child(2),.dtile:focus-visible .tdeco i:nth-child(2){transform:translateY(-11px) rotate(6deg);transition-delay:.05s}
+.dtile:hover .tdeco i:nth-child(3),.dtile:focus-visible .tdeco i:nth-child(3){transform:translateY(-7px) rotate(10deg);transition-delay:.1s}
+.dtile .dic{transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .25s}
+.dtile:hover .dic,.dtile:focus-visible .dic{transform:scale(1.1) rotate(-6deg);box-shadow:0 8px 18px -8px var(--ac)}
+.tshine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%)}
+.dtile:hover .tshine,.dtile:focus-visible .tshine{transform:translateX(120%);transition:transform .8s ease}
+.dtile:active{transform:translateY(-1px) scale(.99)}
+.dtile .dtags span{transition:background .2s,color .2s}
+.dtile:hover .dtags span{background:color-mix(in srgb,var(--ac) 16%,#fff);color:var(--ac)}
+@media (hover:none){.tdeco{opacity:.7;filter:none}}
+@media (prefers-reduced-motion:reduce){.tdeco i,.dtile .dic,.tshine{transition:none!important;transform:none!important}}
+@media (max-width:420px){.tdeco{display:none}}
 </style>
 
 <style>
@@ -807,11 +824,12 @@ const ico=(k,c)=>`<span class="dic" style="--ac:${c}"><svg viewBox="0 0 24 24" a
 function inDrawer(p,k){ if(k==='jr') return jrShow(p); if(isJr(p)) return false; if(k==='exam') return isExam(p); const inc=(p.incl||[]).map(id=>(catalog||[]).find(x=>x.id===id)).filter(Boolean); return inc.length? inc.some(x=>subjOf(x)===k) : subjOf(p)===k; }
 function progsIn(k){ const l=(catalog||[]).filter(p=>inDrawer(p,k)); l.sort((x,y)=>(cbseClass(x)+((x.incl||[]).length?1000:0))-(cbseClass(y)+((y.incl||[]).length?1000:0))); return l; }
 const sheetsOf=l=>l.reduce((t,p)=>t+((p.incl||[]).length?0:(+p.count||0)),0);
+const TDECO={math:['➗','📐','∑'],phy:['⚛️','🧲','💡'],chem:['🧪','⚗️','🔬'],sci:['🌱','🔭','🧬'],eng:['📚','✍️','💬'],mind:['🧠','🧩','♟️'],exam:['📝','⏱️','🏆']};
 function tiles(){ return DRAWERS.map(([k,label,sub,c])=>{ const l=progsIn(k);
   if(!l.length) return `<div class="dtile dsoon dt-${k}" style="--ac:${c}">${ico(k,c)}<span class="dtt">${label}</span><span class="dts">${sub}</span><span class="dtm"><span class="pill p-gold">Coming soon</span></span></div>`;
   const sh=sheetsOf(l);
   const tags= k==='math'? BOARDS.filter(([bk])=>l.some(p=>inBoard(p,bk))).map(([,bl])=>`<span>${bl.replace(' & Pre-calculus','').replace('College, Ontario & more','College & more')}</span>`).join('') : (k==='jr'?[...new Set(l.map(p=>subOf(p,'jr').split(' · ')[0]))]:k==='exam'?EXAMCATS.filter(c=>l.some(p=>examCat(p)===c)):[...new Set(l.map(bLabel))]).map(b=>`<span>${esc(b)}</span>`).join('');
-  return `<button type="button" class="dtile dt-${k}" style="--ac:${c}" data-dopen="${k}" aria-haspopup="dialog">${k==='jr'?'<span class="jrbadge">NEW · Ages 8–11</span><span class="jrdeco" aria-hidden="true"><i>🎈</i><i>⭐</i><i>🧩</i></span>':''}${k==='jr'?'<span class="dic jric" aria-hidden="true">🧒</span>':ico(k,c)}<span class="dtt">${label}</span><span class="dts">${sub}</span><span class="dtags">${tags}</span><span class="dtm"><b>${l.length}</b> program${l.length>1?'s':''}${sh?` · <b>${sh}</b> ${k==='jr'?'sheets &amp; games':'sheets'}`:''}${(()=>{ const pr=l.map(p=>priceOf(p)).filter(x=>x>0); return pr.length?` · from <b>${money(Math.min(...pr),CUR)}</b>`:''; })()}<span class="dgo">Open<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></span></button>`; }).join(''); }
+  return `<button type="button" class="dtile dt-${k}" style="--ac:${c}" data-dopen="${k}" aria-haspopup="dialog">${k==='jr'?'<span class="jrbadge">NEW · Ages 8–11</span><span class="jrdeco" aria-hidden="true"><i>🎈</i><i>⭐</i><i>🧩</i></span>':(TDECO[k]?`<span class="tdeco" aria-hidden="true">${TDECO[k].map(e=>`<i>${e}</i>`).join('')}</span>`:'')}<span class="tshine" aria-hidden="true"></span>${k==='jr'?'<span class="dic jric" aria-hidden="true">🧒</span>':ico(k,c)}<span class="dtt">${label}</span><span class="dts">${sub}</span><span class="dtags">${tags}</span><span class="dtm"><b>${l.length}</b> program${l.length>1?'s':''}${sh?` · <b>${sh}</b> ${k==='jr'?'sheets &amp; games':'sheets'}`:''}${(()=>{ const pr=l.map(p=>priceOf(p)).filter(x=>x>0); return pr.length?` · from <b>${money(Math.min(...pr),CUR)}</b>`:''; })()}<span class="dgo">Open<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></span></button>`; }).join(''); }
 /* ===== Prices (₹ India / $ abroad) and buying ===== */
 let PAY={upi:false,card:false};
 let PROMO=(()=>{ const m=location.search.match(/[?&]code=([A-Za-z0-9]{3,20})/); try{ if(m) sessionStorage.setItem('sp_code',m[1].toUpperCase()); return sessionStorage.getItem('sp_code')||''; }catch(e){ return m?m[1].toUpperCase():''; } })();
