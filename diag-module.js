@@ -240,7 +240,7 @@ if(/^#diagnostic/.test(location.hash)) setTimeout(()=>diagOpen((location.hash.sp
 .dgmeta{display:flex;justify-content:space-between;margin:10px 0;font-size:15px}
 #dgclock{font-variant-numeric:tabular-nums;font-weight:700}#dgclock.dglow{color:#A0472A}
 .dgq{background:#fff;border:1px solid #E4DCC8;border-radius:16px;padding:18px 20px}
-.dgstem{font-size:17px;font-weight:600;line-height:1.45}.dgstem .eq{font-size:20px;text-align:center;margin:10px 0;letter-spacing:1px}
+.dgstem{font-size:17px;font-weight:600;line-height:1.45}.dgpass{display:block;background:#FBF9F4;border:1px solid #E4DCC8;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-weight:400;font-size:15.5px;line-height:1.6;max-height:46vh;overflow-y:auto}.dgpass b{display:block;margin-bottom:6px}.dgpass p{margin:6px 0}.dgstem .eq{font-size:20px;text-align:center;margin:10px 0;letter-spacing:1px}
 .dgfig{text-align:center;margin:12px 0;overflow-x:auto}.dgfig svg{max-width:100%;height:auto}
 .dgt{border-collapse:collapse;margin:10px auto}.dgt td,.dgt th{border:1px solid #888;padding:4px 12px}.dgt th{background:#F1EAD8}
 .dgopts{display:grid;gap:8px;margin-top:14px}
