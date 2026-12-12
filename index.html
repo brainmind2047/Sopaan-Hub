@@ -591,6 +591,16 @@ td{padding:12px 14px;border-bottom:1px solid #EFE8D6;vertical-align:middle}
 .cvstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.cvstats div{background:#fff;border:1px solid #E9E1CC;border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--soft)}.cvstats b{display:block;font-size:26px;color:var(--navy);font-family:Fraunces,serif}
 .cvt td{vertical-align:top;font-size:14px}.cvflag{background:#FFF8EA}.cvbar{height:8px;background:#EFE8D6;border-radius:9px;margin:4px 0}.cvbar i{display:block;height:8px;border-radius:9px;background:#2E6B47}
 .cvbad{color:#9A3B1E;font-weight:700}.cvgood{color:#2E6B47;font-weight:700}.cvchip{display:inline-block;font-size:12px;background:#F9ECE7;color:#8A3B1F;border-radius:999px;padding:2px 8px;margin:2px 4px 2px 0}.cvchip.big{font-size:13px;padding:4px 10px}
+.dt-jr{background:linear-gradient(135deg,#fff7e6 0%,#ffeef3 45%,#eaf6ff 100%)!important;border:2px solid #ffb36b!important;box-shadow:0 10px 26px -14px rgba(224,120,43,.55)!important}
+.dt-jr::before{height:6px;background:linear-gradient(90deg,#ff7a45,#ffcc33,#4cc38a,#3b8bff,#a35bff)}
+.dt-jr .dic{background:#fff;box-shadow:0 0 0 3px #ffd7b0 inset}
+.dt-jr .dic svg{stroke:#e0782b;color:#e0782b;width:36px;height:36px}
+.dt-jr .dtt{color:#c2531a}
+.jrbadge{position:absolute;top:12px;right:12px;z-index:2;background:#ff7a45;color:#fff;font-size:11px;font-weight:800;letter-spacing:.04em;padding:4px 10px;border-radius:999px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.jrdeco{position:absolute;right:14px;bottom:44px;display:flex;gap:4px;font-size:20px;opacity:.9;pointer-events:none}
+.jric{font-size:34px;line-height:1;background:#fff!important;box-shadow:0 0 0 3px #ffd7b0 inset}
+@media (prefers-reduced-motion:no-preference){.jrdeco i{display:inline-block;animation:jrbob 2.6s ease-in-out infinite}.jrdeco i:nth-child(2){animation-delay:.4s}.jrdeco i:nth-child(3){animation-delay:.8s}@keyframes jrbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}}
+@media (max-width:420px){.jrdeco{display:none}}
 </style>
 
 <style>
@@ -728,7 +738,7 @@ const IC={
  sci:'<path d="M12 21c-4.5 0-8-3.2-8-8 5 0 8 3 8 8zM12 21c4.5 0 8-3.2 8-8-5 0-8 3-8 8z"/><path d="M12 21V9"/><circle cx="12" cy="6" r="3"/>',
  eng:'<path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M18 20h2V7M8 9h6M8 13h6"/>',
  exam:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h3"/><circle cx="18.5" cy="18.5" r="3"/><path d="M18.5 17v1.5l1 .8"/>',
- jr:'<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>',
+ jr:'<circle cx="12" cy="9" r="5"/><path d="M7.3 7.6c1.3-.9 2.6-1.2 3.6-.4.9-1.4 3.4-1.6 5.8.4"/><circle cx="10.2" cy="9.6" r=".6" fill="currentColor" stroke="none"/><circle cx="13.8" cy="9.6" r=".6" fill="currentColor" stroke="none"/><path d="M10.5 11.6c.9.6 2.1.6 3 0"/><path d="M5.5 21.5c.7-3.6 3.3-5.6 6.5-5.6s5.8 2 6.5 5.6"/>',
  mind:'<path d="M8 21V3M16 21V3M8 7h8M8 12h8M8 17h8"/><path d="M19 3l.8 1.6 1.7.3-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.3z"/>'};
 const DRAWERS=[
  ['math','Mathematics','SAT, PSAT & ACT, CBSE, JEE, US Common Core, IB, MYP, AP, IGCSE, A Level and more','#A87A22'],
@@ -801,7 +811,7 @@ function tiles(){ return DRAWERS.map(([k,label,sub,c])=>{ const l=progsIn(k);
   if(!l.length) return `<div class="dtile dsoon dt-${k}" style="--ac:${c}">${ico(k,c)}<span class="dtt">${label}</span><span class="dts">${sub}</span><span class="dtm"><span class="pill p-gold">Coming soon</span></span></div>`;
   const sh=sheetsOf(l);
   const tags= k==='math'? BOARDS.filter(([bk])=>l.some(p=>inBoard(p,bk))).map(([,bl])=>`<span>${bl.replace(' & Pre-calculus','').replace('College, Ontario & more','College & more')}</span>`).join('') : (k==='jr'?[...new Set(l.map(p=>subOf(p,'jr').split(' · ')[0]))]:k==='exam'?EXAMCATS.filter(c=>l.some(p=>examCat(p)===c)):[...new Set(l.map(bLabel))]).map(b=>`<span>${esc(b)}</span>`).join('');
-  return `<button type="button" class="dtile dt-${k}" style="--ac:${c}" data-dopen="${k}" aria-haspopup="dialog">${ico(k,c)}<span class="dtt">${label}</span><span class="dts">${sub}</span><span class="dtags">${tags}</span><span class="dtm"><b>${l.length}</b> program${l.length>1?'s':''}${sh?` · <b>${sh}</b> ${k==='jr'?'sheets &amp; games':'sheets'}`:''}${(()=>{ const pr=l.map(p=>priceOf(p)).filter(x=>x>0); return pr.length?` · from <b>${money(Math.min(...pr),CUR)}</b>`:''; })()}<span class="dgo">Open<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></span></button>`; }).join(''); }
+  return `<button type="button" class="dtile dt-${k}" style="--ac:${c}" data-dopen="${k}" aria-haspopup="dialog">${k==='jr'?'<span class="jrbadge">NEW · Ages 8–11</span><span class="jrdeco" aria-hidden="true"><i>🎈</i><i>⭐</i><i>🧩</i></span>':''}${k==='jr'?'<span class="dic jric" aria-hidden="true">🧒</span>':ico(k,c)}<span class="dtt">${label}</span><span class="dts">${sub}</span><span class="dtags">${tags}</span><span class="dtm"><b>${l.length}</b> program${l.length>1?'s':''}${sh?` · <b>${sh}</b> ${k==='jr'?'sheets &amp; games':'sheets'}`:''}${(()=>{ const pr=l.map(p=>priceOf(p)).filter(x=>x>0); return pr.length?` · from <b>${money(Math.min(...pr),CUR)}</b>`:''; })()}<span class="dgo">Open<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></span></button>`; }).join(''); }
 /* ===== Prices (₹ India / $ abroad) and buying ===== */
 let PAY={upi:false,card:false};
 let PROMO=(()=>{ const m=location.search.match(/[?&]code=([A-Za-z0-9]{3,20})/); try{ if(m) sessionStorage.setItem('sp_code',m[1].toUpperCase()); return sessionStorage.getItem('sp_code')||''; }catch(e){ return m?m[1].toUpperCase():''; } })();
@@ -1480,7 +1490,7 @@ function heroMock(){ return `<div class="emock" role="img" aria-label="Example o
   <div class="emk-f f1"><b>28</b><span>Estimated<br>ACT Composite</span><em>▲ 3</em></div>
   <div class="emk-f f2">🔥 <b>12-day</b> streak</div>
   <div class="emk-f f3">✓ Weekly report sent to parent</div></div>`; }
-const EXAMICON={'d:exam':'✎','d:jr':'★',sat:'SAT',cbse:'CBSE',jee:'JEE',uscc:'US',ib:'IB',myp:'MYP',ap:'AP',igcse:'IG',alevel:'AL',more:'+'};
+const EXAMICON={'d:exam':'✎','d:jr':'🧒',sat:'SAT',cbse:'CBSE',jee:'JEE',uscc:'US',ib:'IB',myp:'MYP',ap:'AP',igcse:'IG',alevel:'AL',more:'+'};
 function examReadySec(){ const L=(catalog||[]).filter(isExam); if(!L.length) return '';
   const C=EXAMCATS.map(c=>{ const ps=L.filter(p=>examCat(p)===c); return {c,n:ps.length,papers:ps.reduce((t,p)=>t+(+p.count||0),0)}; }).filter(x=>x.n);
   const D={'A Level':'Edexcel Maths Papers 1 & 2 and Further Maths Core Pure, 2018 to 2025','IB Diploma':'Maths AA and AI practice paper sets, SL and HL','CBSE Class 10':'Board-pattern sample papers, Standard and Basic','SAT':'Digital SAT full-length tests at three levels of difficulty','PSAT/NMSQT':'Complete course with full-length practice tests','ACT':'Complete course with full-length English, Math, Reading & Science tests'};
