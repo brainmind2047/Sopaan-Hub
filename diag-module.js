@@ -56,14 +56,19 @@ function dgStart(){
    <button class="btn" type="button" data-dg="begin" ${DG.busy?'disabled':''}>${DG.busy?'Starting…':'Start the test'}</button></div></div>`;
 }
 function dgTable(t){ if(!t) return ''; return `<table class="dgt"><tr>${t[0].map(c=>`<th>${c}</th>`).join('')}</tr>${t.slice(1).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`; }
+function dgPalette(q){ const h=DG.hist||[]; let o=''; for(let i=1;i<=q.total;i++){ const st=i<q.n?(h[i-1]==='s'?'s':'a'):i===q.n?'c':''; o+=`<span class="dgdot ${st}" title="Question ${i}${st==='s'?' (skipped)':st==='a'?' (answered)':''}"></span>`; } return `<div class="dgpal" aria-label="Progress: question ${q.n} of ${q.total}">${o}</div>`; }
 function dgPlay(){
   const q=DG.q, left=Math.max(0,DG.deadline-Date.now()), mm=Math.floor(left/60000), ss=Math.floor(left/1000)%60;
-  return `<div class="dgwrap" style="max-width:760px"><div class="dgprog"><div style="width:${Math.round(100*(q.n-1)/q.total)}%"></div></div>
-   <div class="dgmeta"><span>Question <b>${q.n}</b> of ${q.total}</span><span id="dgclock" class="${left<300000?'dglow':''}">⏱ ${mm}:${String(ss).padStart(2,'0')}</span></div>
-   <div class="dgq"><div class="dgstem">${q.stem}</div>${dgTable(q.table)}${q.fig?`<div class="dgfig">${q.fig}</div>`:''}
-   <div class="dgopts" role="radiogroup">${q.opts.map((o,i)=>`<button type="button" role="radio" aria-checked="${DG.picked==='ABCD'[i]}" class="dgopt${DG.picked==='ABCD'[i]?' on':''}" data-dg="opt" data-a="${'ABCD'[i]}"><span>${'ABCD'[i]}</span>${o}</button>`).join('')}</div></div>
+  const m=String(q.stem).match(/^<div class="dgpass">([\s\S]*?)<\/div>/), pass=m?m[1]:'', stem=m?q.stem.slice(m[0].length):q.stem;
+  const saved=DG.savedAt&&Date.now()-DG.savedAt<1800;
+  const qcard=`<div class="dgq"><div class="dgstem">${stem}</div>${dgTable(q.table)}${q.fig?`<div class="dgfig">${q.fig}</div>`:''}
+   <div class="dgopts" role="radiogroup">${q.opts.map((o,i)=>`<button type="button" role="radio" aria-checked="${DG.picked==='ABCD'[i]}" class="dgopt${DG.picked==='ABCD'[i]?' on':''}" data-dg="opt" data-a="${'ABCD'[i]}"><span>${'ABCD'[i]}</span>${o}</button>`).join('')}</div>
    ${DG.err?`<div class="dgerr">${dgEsc(DG.err)}</div>`:''}
-   <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px"><button class="btn ghost" type="button" data-dg="skip" ${DG.busy?'disabled':''}>Skip</button><button class="btn" type="button" data-dg="next" ${DG.busy||!DG.picked?'disabled':''}>${DG.busy?'Saving…':q.n===q.total?'Finish':'Next →'}</button></div>
+   <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px"><button class="btn ghost" type="button" data-dg="skip" ${DG.busy?'disabled':''}>Skip</button><button class="btn" type="button" data-dg="next" ${DG.busy||!DG.picked?'disabled':''}>${DG.busy?'Saving…':q.n===q.total?'Finish':'Next →'}</button></div></div>`;
+  return `<div class="dgwrap" style="max-width:${pass?1180:760}px">
+   <div class="dgmeta"><span>Question <b>${q.n}</b> of ${q.total} ${saved?'<span class="dgsaved">✓ Answer saved</span>':''}</span><span id="dgclock" class="${left<300000?'dglow':''}">⏱ ${mm}:${String(ss).padStart(2,'0')}</span></div>
+   ${dgPalette(q)}
+   ${pass?`<div class="dgsplit"><div class="dgpassbox">${pass}</div>${qcard}</div>`:qcard}
    <p style="font-size:12.5px;color:var(--soft);text-align:center;margin-top:16px">Answers can't be changed after you move on, just like the real test. Skipped questions count as not answered.</p></div>`;
 }
 
@@ -139,6 +144,39 @@ function dgClass(c){
    <h4 class="dgpb">Most common misconceptions</h4><table class="dgrt"><tr><td><b>Q</b></td><td><b>What the wrong answer shows</b></td><td><b>Students</b></td><td><b>Who</b></td></tr>${mrows||'<tr><td colspan="4">None yet.</td></tr>'}</table>
    ${qp.length?`<h4>Question analysis</h4>${dgQBars(qp)}<p style="font-size:13px">${flagged.length?'<b>Re-teach to everyone:</b> '+flagged.join('; ')+'. Look up the most common wrong option in the marking scheme to see the misconception.':'No question fell below 40%.'}</p>`:'<p class="dgsoft">Online tests are adaptive, so each child saw different questions: use the topic and misconception tables above.</p>'}</div>`;
 }
+
+/* ---------- parent summary (one page, plain language) ---------- */
+function dgParent(rep){
+  const m=rep.meta, res=rep.results, raw=res.filter(r=>r.ok).length, strand=dgAgg(res,'strand');
+  const st=m.strands.filter(k=>strand[k]).map(k=>[k,dgPct(...strand[k])]).sort((a,b)=>b[1]-a[1]);
+  const good=st.filter(x=>x[1]>=50).slice(0,3), work=st.slice().reverse().filter(x=>x[1]<80).slice(0,3);
+  const nm=dgEsc(rep.name), lvl=rep.level;
+  const say={'Above expected level':`${nm} is working above the level expected for ${dgEsc(m.learning)} and is ready for more challenging work.`,
+    'At expected level':`${nm} has a secure grasp of most ${dgEsc(m.learning)} ideas, with a few areas to strengthen.`,
+    'Approaching expected level':`${nm} has the basics in place. Some ${dgEsc(m.learning)} ideas need more practice before new topics build on them.`,
+    'Needs support':`${nm} would benefit from going back over some ${dgEsc(m.learning)} basics, step by step. With the right practice, children catch up quickly.`}[lvl];
+  const seen={}, miss=res.filter(r=>!r.ok&&r.miss&&!seen[r.miss]&&(seen[r.miss]=1)).slice(0,2);
+  const book='https://brainmind2047.github.io/Sopaan-Hub/?src=diagnostic-parent#enquire';
+  return `<div class="dgrep dgpar"><div class="dgrh"><div><span class="dgcrest">S</span> <b>Sopaan Hub</b> · Parent summary</div><div class="dgclsb">CLASS <b>${m.cls}</b></div></div>
+   <h2>${nm}'s ${dgEsc(m.title)} check-up</h2><div class="dgsoft">${dgEsc(m.test)} · checks ${dgEsc(m.learning)} learning${rep.on?' · '+new Date(rep.on).toLocaleDateString():''}</div>
+   <div class="dg2"><div class="dgbox"><div class="dgsoft">Where ${nm} is now</div>${dgStair(lvl)}<p style="margin:6px 0 0">${say}</p></div>
+    <div class="dgbox"><div class="dgsoft">Score</div><div class="dgbig">${raw}<small>/${res.length}</small></div><p class="dgsoft" style="margin:6px 0 0">A diagnostic test shows what a child understands today. It is not a rank or a pass/fail mark.</p></div></div>
+   <div class="dg2"><div><h4>What ${nm} does well</h4><ul>${good.map(([k,p])=>`<li><b>${dgEsc(k)}</b> (${p}%)</li>`).join('')||'<li>Every child has strengths; the next steps below will build them.</li>'}</ul></div>
+    <div><h4>What to practise next</h4><ul>${work.map(([k,p])=>`<li><b>${dgEsc(k)}</b> (${p}%): ${dgEsc((m.next||{})[k]||'Practise the Sopaan sheets for this topic.')}</li>`).join('')||'<li>Keep going with challenge work.</li>'}</ul></div></div>
+   ${miss.length?`<h4>Ideas to clear up</h4><ul>${miss.map(r=>`<li>${dgEsc(r.miss)}</li>`).join('')}</ul>`:''}
+   <h4>How you can help at home</h4><ul><li>Spend 15 minutes a day on one topic from "What to practise next", little and often.</li><li>Ask ${nm} to explain how they solved a question; explaining builds understanding.</li><li>Praise effort and strategies, not just right answers.</li></ul>
+   <div class="dgcta"><div><b>Want a personal plan?</b><br>Book a free 30-minute class with a Sopaan teacher. We will go through this report with you and plan the next steps.</div><a class="btn" href="${book}" target="_blank" rel="noopener">Book a free class</a></div></div>`;
+}
+/* ---------- class report cover page ---------- */
+function dgSchool(){ try{ return JSON.parse(localStorage.getItem('sopaan-diag-school')||'{}'); }catch(e){ return {}; } }
+function dgCover(c){
+  const sc=dgSchool(), m=c.meta;
+  return `<div class="dgcover"><div class="dgcvtop">${sc.logo?`<img src="${sc.logo}" alt="School logo">`:'<span class="dgcrest" style="width:56px;height:56px;font-size:28px">S</span>'}<div><div class="dgsoft">${sc.school?'':'Add your school name below'}</div><h1>${dgEsc(sc.school||'Your school')}</h1></div></div>
+   <div class="dgcvmid"><div class="dgsoft" style="letter-spacing:2px;text-transform:uppercase">Diagnostic test report</div><h2>${dgEsc(m.title)} · Class ${m.cls}</h2>
+   <p>${dgEsc(DG.clsName||'')} · ${c.students.length} students · checks ${dgEsc(m.learning)} learning<br>${new Date().toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})}${sc.teacher?' · Prepared by '+dgEsc(sc.teacher):''}</p></div>
+   <div class="dgcvfoot">Sopaan Hub · Brain &amp; Mind Academy · Paper ${dgEsc(m.test)}-A</div></div>
+   <div class="dgcvedit"><b>Cover page</b> <input class="f" id="dgsch" placeholder="School name" value="${dgEsc(sc.school||'')}"> <input class="f" id="dgtch" placeholder="Teacher's name" value="${dgEsc(sc.teacher||'')}"> <label class="btn ghost sm" style="cursor:pointer">Add logo<input type="file" id="dglogo" accept="image/*" style="display:none"></label> <button class="btn sm" type="button" data-dg="savecover">Save</button></div>`;
+}
 function dgPaper(){
   const opts=(DG.list||[]).map(t=>(t.forms||['A']).map(f=>`<option value="${t.test}-${f}">${t.test}-${f} · Class ${t.cls} ${dgEsc(t.title)}</option>`).join('')).join('');
   return `<div class="dgwrap" style="max-width:760px"><div class="dgcard"><h2 style="margin-top:0">Upload paper answers</h2>
@@ -158,8 +196,8 @@ function dgRender(){
   if(DG.view==='home') body=dgHome();
   else if(DG.view==='start') body=dgStart();
   else if(DG.view==='play') body=dgPlay();
-  else if(DG.view==='rep') body=`<div class="dgwrap"><div class="dgact"><button class="btn" type="button" data-dg="print">Save as PDF / print</button>${DG.fromCls?'<button class="btn ghost" type="button" data-dg="backcls">← Class report</button>':''}</div>${DG.rep?dgStudent(DG.rep):'<p>Loading report…</p>'}</div>`;
-  else if(DG.view==='cls') body=`<div class="dgwrap"><div class="dgact"><button class="btn" type="button" data-dg="print">Save as PDF / print</button></div>${DG.cls?dgClass(DG.cls):'<p>Loading class report…</p>'}</div>`;
+  else if(DG.view==='rep') body=`<div class="dgwrap"><div class="dgact"><div class="dgtabs"><button type="button" class="${DG.repMode==='parent'?'':'on'}" data-dg="mode" data-m="student">Student report</button><button type="button" class="${DG.repMode==='parent'?'on':''}" data-dg="mode" data-m="parent">Parent summary</button></div><span style="flex:1"></span>${DG.fromCls?'<button class="btn ghost" type="button" data-dg="backcls">← Class report</button>':''}<button class="btn" type="button" data-dg="print">Save as PDF / print</button></div>${DG.rep?(DG.repMode==='parent'?dgParent(DG.rep):dgStudent(DG.rep)):'<p>Loading report…</p>'}</div>`;
+  else if(DG.view==='cls') body=`<div class="dgwrap"><div class="dgact"><button class="btn" type="button" data-dg="print">Save as PDF / print</button></div>${DG.cls?dgCover(DG.cls)+dgClass(DG.cls):'<p>Loading class report…</p>'}</div>`;
   else if(DG.view==='paper') body=dgPaper();
   ov.innerHTML=`<div class="dgov">${dgTop(DG.view==='play'&&DG.test?'Class '+DG.test.cls+' '+DG.test.title:'')}${body}</div>`;
   if(DG.view==='paper'){ const f=document.getElementById('dgcsv'), ta=document.getElementById('dgrows'), chk=document.getElementById('dgchk');
@@ -173,7 +211,8 @@ async function dgSend(ans,timeUp){
   if(DG.busy) return; DG.busy=true; DG.err=''; dgRender();
   const j=await api('diagNext',{id:DG.att.id,secret:DG.att.secret,n:DG.q.n,ans,timeUp:!!timeUp}); DG.busy=false;
   if(!j.ok){ DG.err=j.msg||'Could not save. Check your internet and press Next again.'; dgRender(); return; }
-  if(j.done){ clearInterval(DG.timer); DG.view='rep'; DG.rep=null; DG.fromCls=false; dgRender(); const r=await api('diagReport',{id:DG.att.id,secret:DG.att.secret}); DG.rep=r.ok?r:null; if(!r.ok) DG.err=r.msg; dgRender(); return; }
+  if(j.done){ clearInterval(DG.timer); DG.view='rep'; DG.rep=null; DG.fromCls=false; DG.repMode='student'; dgRender(); const r=await api('diagReport',{id:DG.att.id,secret:DG.att.secret}); DG.rep=r.ok?r:null; if(!r.ok) DG.err=r.msg; dgRender(); return; }
+  DG.hist=(DG.hist||[]).concat([ans?'a':'s']); DG.savedAt=Date.now(); setTimeout(()=>{ if(DG.view==='play') dgRender(); },1900);
   DG.q=j.q; DG.picked=null; dgRender(); const ov=document.getElementById('diagov'); if(ov) ov.scrollTop=0;
 }
 document.addEventListener('click',async e=>{
@@ -187,10 +226,12 @@ document.addEventListener('click',async e=>{
     const key='dg-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
     const j=await api('diagStart',{test:DG.test.test,name:nm,key,group:g?g.value:''}); DG.busy=false;
     if(!j.ok){ DG.err=j.msg; dgRender(); return; }
-    DG.att={id:j.id,secret:j.secret}; DG.q=j.q; DG.picked=null; DG.view='play'; DG.deadline=Date.now()+j.minutes*60000;
+    DG.att={id:j.id,secret:j.secret}; DG.q=j.q; DG.picked=null; DG.view='play'; DG.hist=[]; DG.savedAt=0; DG.deadline=Date.now()+j.minutes*60000;
     DG.mine=(DG.mine||[]).concat([{id:j.id,secret:j.secret,name:nm,title:DG.test.title,cls:DG.test.cls}]).slice(-20); dgSave();
     clearInterval(DG.timer); DG.timer=setInterval(dgTick,1000); dgRender(); return; }
   if(a==='opt'){ DG.picked=b.dataset.a; dgRender(); return; }
+  if(a==='mode'){ DG.repMode=b.dataset.m; dgRender(); return; }
+  if(a==='savecover'){ const sc=dgSchool(); sc.school=(document.getElementById('dgsch').value||'').trim().slice(0,80); sc.teacher=(document.getElementById('dgtch').value||'').trim().slice(0,60); try{ localStorage.setItem('sopaan-diag-school',JSON.stringify(sc)); }catch(e){} dgRender(); return; }
   if(a==='next'){ if(DG.picked) dgSend(DG.picked); return; }
   if(a==='skip'){ dgSend(''); return; }
   if(a==='print'){ document.body.classList.add('dgprint'); window.print(); setTimeout(()=>document.body.classList.remove('dgprint'),500); return; }
@@ -210,6 +251,7 @@ document.addEventListener('click',async e=>{
     const bin=atob(j.pdf), u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);
     const url=URL.createObjectURL(new Blob([u],{type:'application/pdf'})), l=document.createElement('a'); l.href=url; l.download=j.name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(()=>URL.revokeObjectURL(url),4000); return; }
 });
+document.addEventListener('change',e=>{ if(e.target&&e.target.id==='dglogo'&&e.target.files[0]){ const f=e.target.files[0]; const img=new Image(), rd=new FileReader(); rd.onload=()=>{ img.onload=()=>{ const c=document.createElement('canvas'), k=Math.min(1,160/Math.max(img.width,img.height)); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k); c.getContext('2d').drawImage(img,0,0,c.width,c.height); const sc=dgSchool(); sc.logo=c.toDataURL('image/png'); try{ localStorage.setItem('sopaan-diag-school',JSON.stringify(sc)); }catch(err){} dgRender(); }; img.src=rd.result; }; rd.readAsDataURL(f); } });
 window.addEventListener('keydown',e=>{ if(DG.view!=='play'||document.getElementById('diagov')?.style.display!=='block') return; const k=e.key.toUpperCase(); if('ABCD'.includes(k)&&k.length===1&&!e.target.closest('input,textarea')){ DG.picked=k; dgRender(); } });
 if(/^#diagnostic/.test(location.hash)) setTimeout(()=>diagOpen((location.hash.split('=')[1]||'')),300);
 
@@ -264,6 +306,23 @@ if(/^#diagnostic/.test(location.hash)) setTimeout(()=>diagOpen((location.hash.sp
 .dgqg{display:grid;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:4px}.dgqg span{border-radius:6px;padding:4px 0;text-align:center;font-weight:700;font-size:12px}
 .dgqg .g{background:#E1F2E7;color:#2E6B47}.dgqg .r{background:#F9ECE7;color:#8A3B1F}.dgqg .n{background:#eee;color:#777}
 .dgheat{border-collapse:collapse;width:100%;font-size:12px}.dgheat th{background:#16264A;color:#fff;padding:5px;font-weight:600}.dgheat td{border:1px solid #fff;padding:4px 5px;text-align:center}.dgheat td.nm{text-align:left;background:#f7f7f7;font-weight:600}
+.dgpal{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 12px}
+.dgdot{width:12px;height:12px;border-radius:50%;background:#E6E1D6;display:inline-block}
+.dgdot.a{background:#1F3B6B}.dgdot.s{background:#fff;border:2px solid #B07D1E;box-sizing:border-box}.dgdot.c{background:#C79A3E;box-shadow:0 0 0 3px #F6EBD3}
+.dgsaved{display:inline-block;margin-left:10px;background:#E1F2E7;color:#2E6B47;border-radius:99px;padding:1px 10px;font-size:13px;font-weight:700}
+.dgsplit{display:block}
+.dgpassbox{background:#FBF9F4;border:1px solid #E4DCC8;border-radius:16px;padding:16px 18px;margin-bottom:14px;font-size:16px;line-height:1.65}
+.dgpassbox b{display:block;font-family:Fraunces,Georgia,serif;font-size:19px;color:#16264A;margin-bottom:6px}
+@media(min-width:900px){.dgsplit{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;align-items:start}.dgpassbox{position:sticky;top:64px;max-height:calc(100vh - 100px);overflow:auto;margin:0}}
+.dgtabs{display:inline-flex;border:1px solid #C9D3E3;border-radius:99px;overflow:hidden}.dgtabs button{background:#fff;border:0;padding:7px 14px;font-size:14px;cursor:pointer;color:#1F3B6B}.dgtabs button.on{background:#1F3B6B;color:#fff}
+.dgact{align-items:center;flex-wrap:wrap}
+.dgcta{display:flex;gap:14px;align-items:center;justify-content:space-between;background:#16264A;color:#F4EFDF;border-radius:14px;padding:14px 18px;margin-top:16px}.dgcta .btn{background:#C79A3E;color:#16264A;white-space:nowrap}
+.dgcover{background:#fff;border:1px solid #E4DCC8;border-radius:16px;padding:28px;margin-bottom:14px;min-height:360px;display:flex;flex-direction:column;gap:24px}
+.dgcvtop{display:flex;gap:16px;align-items:center}.dgcvtop img{max-width:80px;max-height:80px;object-fit:contain}.dgcvtop h1{font-family:Fraunces,Georgia,serif;color:#16264A;margin:0;font-size:28px}
+.dgcvmid{flex:1;display:flex;flex-direction:column;justify-content:center}.dgcvmid h2{font-family:Fraunces,Georgia,serif;color:#16264A;font-size:34px;margin:6px 0}
+.dgcvfoot{border-top:2px solid #C79A3E;padding-top:10px;color:#655D4C;font-size:13px}
+.dgcvedit{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border:1px dashed #C9D3E3;border-radius:12px;padding:10px 12px;margin-bottom:14px}.dgcvedit .f{max-width:220px;margin:0}
+@media print{ body.dgprint .dgcvedit{display:none!important} body.dgprint .dgcover{min-height:250mm;border:0;break-after:page} body.dgprint .dgpal,body.dgprint .dgtabs{display:none!important} body.dgprint .dgcta{-webkit-print-color-adjust:exact;print-color-adjust:exact} }
 @media print{
  body.dgprint>*:not(#diagov){display:none!important}
  body.dgprint #diagov{position:static;display:block!important;overflow:visible;background:#fff}
