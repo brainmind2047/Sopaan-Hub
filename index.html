@@ -1625,8 +1625,9 @@ function goHome(){ if(token) return; view.page='home'; if(location.hash) history
 /* Direct links for the main website: #juniors, #maths, #physics, #chemistry, #science, #english, #mind-lab, #exam-ready, #free, #try, #prices, #enquire (#diagnostic is handled by diag-module.js) */
 const DEEP={juniors:'d:jr','maths-worlds':'d:jr','puzzle-park':'d:jr',maths:'d:math',physics:'d:phy',chemistry:'d:chem',science:'d:sci',english:'d:eng','mind-lab':'d:mind','exam-ready':'d:exam',free:'s:free',try:'s:trysheet',prices:'s:prices',enquire:'s:enquire',programs:'s:programs'};
 function deepLink(){ if(token||REF||view.page!=='home') return; const k=(location.hash||'').slice(1).toLowerCase(), t=DEEP[k]; if(!t) return; let n=0;
-  const go=()=>{ const [m,v]=t.split(':'); if(m==='d'){ if(!catalog){ if(++n<40) return setTimeout(go,250); } openDrawer(v); } else { const el=document.getElementById(v); if(!el){ if(++n<40) return setTimeout(go,250); return; } goSection(v); } hit('deep:'+k); };
-  setTimeout(go,150); }
+  const act=()=>{ const [m,v]=t.split(':'); if(m==='d'){ const d=document.getElementById('pdrawer'); if(!d||!d.classList.contains('open')) openDrawer(v); } else goSection(v); };
+  const go=()=>{ if(!catalog||!document.getElementById(t.split(':')[1]==='trysheet'?'trysheet':'pdrawer')){ if(++n<60) return setTimeout(go,250); return; } setTimeout(act,600); setTimeout(act,1600); hit('deep:'+k); };
+  go(); }
 window.addEventListener('hashchange',deepLink); setTimeout(deepLink,0);
 window.addEventListener('popstate',()=>{ if(token||REF) return; const want=location.hash==='#login'?'login':'home'; if(view.page!==want){ view.page=want; render(); } });
 function bindFinder(){ const fb=document.getElementById('findbody'); if(!fb) return;
