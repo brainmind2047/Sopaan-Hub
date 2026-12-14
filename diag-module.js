@@ -3,6 +3,27 @@ const DG={list:null, view:'home', test:null, att:null, q:null, picked:null, busy
 const DG_LV=['Needs support','Approaching expected level','At expected level','Above expected level'];
 const DG_SHORT=['Needs support','Approaching','At level','Above level'];
 const DG_SK={C:'Concept',P:'Procedure',R:'Reasoning & application',V:'Reading tables, graphs & pictures'};
+function dgSkMap(m){ const s=(m&&m.skills)||{}; const ks=Object.keys(s); if(!ks.length||typeof s[ks[0]]==='string'&&DG_SK[ks[0]]) return Object.fromEntries(Object.entries(DG_SK).map(([k,v])=>[k,{n:v}])); return Object.fromEntries(ks.map(k=>[k,typeof s[k]==='string'?{n:s[k]}:s[k]])); }
+function dgSkName(m,k){ const s=dgSkMap(m)[k]; return s?s.n:(DG_SK[k]||k); }
+const DG_DF={E:'Easy',M:'Medium',H:'Hard'};
+/** A 4-week remedial plan from the weakest skills and topics (15-20 minutes a day, 5 days a week). */
+function dgPlan(m,skill,strand){
+  const SK=dgSkMap(m), sk=Object.keys(SK).filter(k=>skill[k]).map(k=>[k,dgPct(...skill[k])]).sort((a,b)=>a[1]-b[1]);
+  const st=(m.strands||[]).filter(k=>strand[k]).map(k=>[k,dgPct(...strand[k])]).sort((a,b)=>a[1]-b[1]);
+  const wk=sk.filter(x=>x[1]<80), wt=st.filter(x=>x[1]<80), nx=k=>(m.next||{})[k]||'Practise the Sopaan sheets for this topic.';
+  if(!wk.length&&!wt.length) return {stretch:true, weeks:[
+    {h:'Weeks 1–2 · Stretch',items:['Try the Stage 3 (Mastery) and challenge sheets in each topic.','Do one reasoning puzzle a day and explain the key step.']},
+    {h:'Weeks 3–4 · Go beyond',items:['Start the next class\'s first chapter on Sopaan Hub.','Take the next diagnostic test level to find new challenges.']}]};
+  const A=wk[0], B=wk[1]||wk[0], tA=A?SK[A[0]]:null, tB=B?SK[B[0]]:null, tp=(t,i)=>t&&t.tips?t.tips[i%t.tips.length]:'';
+  const T=i=>wt[i]?`<b>${dgEsc(wt[i][0])}</b> (${wt[i][1]}%): ${dgEsc(nx(wt[i][0]))}`:'';
+  const W=[];
+  W.push({h:'Week 1 · '+(tA?dgEsc(tA.n):'Topics'),items:[tA&&dgEsc(tp(tA,0)),tA&&dgEsc(tp(tA,1)),T(0)].filter(Boolean)});
+  W.push({h:'Week 2 · '+(tA?dgEsc(tA.n):'Topics')+' and topics',items:[tA&&dgEsc(tp(tA,2)),T(1)||T(0),tA&&tA.sopaan?'Sopaan: '+dgEsc(tA.sopaan):''].filter(Boolean)});
+  W.push({h:'Week 3 · '+(tB?dgEsc(tB.n):'Topics'),items:[tB&&dgEsc(tp(tB,B===A?1:0)),tB&&dgEsc(tp(tB,B===A?2:1)),T(2)||T(1)||T(0)].filter(Boolean)});
+  W.push({h:'Week 4 · Review and re-check',items:['Mixed review: redo every question you got wrong in the practice sheets of weeks 1–3.',(tB&&tB.sopaan?'Sopaan: '+dgEsc(tB.sopaan):'Take the Sopaan tests for the topics above until you reach 80%.'),'Retake this diagnostic test (it gives new questions) to see how far you have climbed.']});
+  return {weeks:W, skills:wk.slice(0,2).map(x=>x[0])};
+}
+function dgPlanHTML(p){ return `<div class="dgplan">${p.weeks.map(w=>`<div class="dgwk"><b>${w.h}</b><ul>${w.items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('')}</div><div class="dgsoft" style="font-size:12.5px">15–20 minutes a day, 5 days a week. Little and often works better than long sessions.</div>`; }
 const DGC={navy:'#1F3B6B',grid:'#E6E1D6',ink:'#211E1A',soft:'#655D4C',ok:'#2E6B47',warn:'#B07D1E',bad:'#A0472A'};
 function dgEsc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function dgPct(a,b){ return b?Math.round(100*a/b):0; }
@@ -110,16 +131,19 @@ function dgStudent(rep){
   const stars=strands.filter(s=>dgPct(...strand[s])>=80), weak=strands.filter(s=>dgPct(...strand[s])<50), dev=strands.filter(s=>{const p=dgPct(...strand[s]); return p>=50&&p<80;});
   const row=(label,[a,b])=>{ const p=dgPct(a,b), [nm,fg,bg]=dgBand(p); return `<tr><td>${dgEsc(label)}</td><td style="width:30%"><div class="dgbar0"><div style="width:${p}%;background:${fg}"></div></div></td><td>${a}/${b}</td><td><span class="dgtag" style="background:${bg};color:${fg}">${nm}</span></td></tr>`; };
   const seen={}, miss=res.filter(r=>!r.ok&&r.miss&&!seen[r.miss]&&(seen[r.miss]=1)).slice(0,4);
-  const good=raw>=.8*res.length;
+  const good=raw>=.8*res.length, SK=dgSkMap(m), plan=dgPlan(m,skill,strand);
   return `<div class="dgrep"><div class="dgrh"><div><span class="dgcrest">S</span> <b>Sopaan Hub</b> · Diagnostic report</div><div class="dgclsb">CLASS <b>${m.cls}</b></div></div>
    <h2>${good?'Brilliant work':'Well done'}, ${dgEsc(rep.name)}!</h2><div class="dgsoft">${dgEsc(m.title)} · ${dgEsc(m.test)} · checks ${dgEsc(m.learning)} learning${rep.on?' · '+new Date(rep.on).toLocaleDateString():''}${rep.group?' · '+dgEsc(rep.group):''}</div>
    <div class="dg2"><div class="dgbox"><div class="dgsoft">Where you are on the Sopaan staircase</div><div class="dglvl" style="color:${col}">${lvl}</div><div>${sub}</div>${dgStair(lvl)}
      <div class="dgsoft">Your stars</div><div class="dgstars">${stars.map(s=>`<span>★ ${dgEsc(s)}</span>`).join('')||'<i class="dgsoft">Your first star is close!</i>'}</div></div>
     <div class="dgbox"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="dgsoft">Questions right</span><span class="dgbig">${raw}<small>/${res.length}</small></span></div><div class="dgsoft">How you did on easy, medium and hard questions</div>${dgDiffBars(diff)}<div class="dgsoft" style="font-size:12px">This shows what you know today, not how clever you are. Practise and you will grow!</div></div></div>
-   <div class="dg2"><div><h4>My skills</h4><table class="dgrt">${Object.keys(DG_SK).filter(k=>skill[k]).map(k=>row(DG_SK[k],skill[k])).join('')}</table></div><div><h4>My topics</h4><table class="dgrt">${strands.map(s=>row(s,strand[s])).join('')}</table></div></div>
+   <div class="dg2"><div><h4>My skills</h4><table class="dgrt">${Object.keys(SK).filter(k=>skill[k]).map(k=>row(SK[k].n,skill[k])).join('')}</table></div><div><h4>My topics</h4><table class="dgrt">${strands.map(s=>row(s,strand[s])).join('')}</table></div></div>
+   <h4 class="dgpb">My skills explained</h4><div class="dgskx">${Object.keys(SK).filter(k=>skill[k]).map(k=>{ const t=SK[k], p=dgPct(...skill[k]), [nm,fg,bg]=dgBand(p), qn=res.filter(r=>r.skill===k).map(r=>`<span class="${r.ok?'g':r.blank?'n':'r'}">${r.n}</span>`).join('');
+     return `<div class="dgsk"><div class="dgskh"><b>${dgEsc(t.n)}</b><span class="dgtag" style="background:${bg};color:${fg}">${nm} · ${p}%</span></div>${t.d?`<div>${dgEsc(t.d)}</div>`:''}<div class="dgqg dgqs">${qn}</div>${p<80&&t.signs?`<div class="dgsoft"><b>What this usually means:</b> ${dgEsc(t.signs)}</div>`:''}${p<80&&t.why?`<div class="dgsoft"><b>Why it matters:</b> ${dgEsc(t.why)}</div>`:''}</div>`; }).join('')}</div>
    <h4>Things to look at again</h4><ul>${miss.map(r=>`<li>${dgEsc(r.miss)} <span class="dgsoft">(question ${r.n})</span></li>`).join('')||'<li>No common mistakes found. Great work!</li>'}</ul>
-   <h4>My next steps</h4><ul>${weak.concat(dev).slice(0,3).map(s=>`<li><b>${dgEsc(s)}:</b> ${dgEsc((m.next||{})[s]||'Practise the Sopaan sheets for this topic.')}</li>`).join('')||'<li>Try the challenge sheets on Sopaan Hub to stretch yourself.</li>'}</ul>
-   <h4>Question by question <span class="dgsoft" style="font-weight:400">· green right · red wrong · grey not answered</span></h4><div class="dgqg">${res.map(r=>`<span class="${r.ok?'g':r.blank?'n':'r'}">${r.n}</span>`).join('')}</div></div>`;
+   <h4 class="dgpb">My 4-week plan</h4>${dgPlanHTML(plan)}
+   <h4 class="dgpb">Question by question <span class="dgsoft" style="font-weight:400">· ✓ right · ✗ wrong · – not answered</span></h4>
+   <table class="dgrt dgqt"><tr><td><b>Q</b></td><td><b>Topic</b></td><td><b>Skill</b></td><td><b>Level</b></td><td><b>Result</b></td><td><b>What it shows</b></td></tr>${res.map(r=>`<tr class="${r.ok?'g':r.blank?'n':'r'}"><td>${r.n}</td><td>${dgEsc(r.strand)}</td><td>${dgEsc(dgSkName(m,r.skill))}</td><td>${DG_DF[r.diff]||''}</td><td style="text-align:center;font-weight:800">${r.ok?'✓':r.blank?'–':'✗'}</td><td>${r.ok?'Secure on this idea.':r.blank?'Not answered. Try every question: there is no negative marking.':(r.miss?'<b>Likely mistake:</b> '+dgEsc(r.miss):'Review this idea with the topic\'s theory notes.')}</td></tr>`).join('')}</table></div>`;
 }
 function dgClass(c){
   const m=c.meta, S=c.students, N=S.length; if(!N) return '<p>No results yet.</p>';
@@ -131,8 +155,10 @@ function dgClass(c){
   const mc={}; st.forEach(s=>{ const seen={}; s.res.forEach(r=>{ if(!r.ok&&r.miss&&!seen[r.miss]){ seen[r.miss]=1; const k='Q'+r.n+'|'+r.miss; (mc[k]=mc[k]||[]).push(s.name); } }); });
   const mrows=Object.entries(mc).sort((a,b)=>b[1].length-a[1].length).slice(0,8).map(([k,v])=>{ const [q,t]=k.split('|'); return `<tr><td>${q}</td><td>${dgEsc(t)}</td><td style="text-align:center;font-weight:800">${v.length}</td><td style="font-size:12px">${dgEsc(v.join(', '))}</td></tr>`; }).join('');
   const groups={}; st.forEach(s=>strands.forEach(k=>{ if(s.strand[k]&&dgPct(...s.strand[k])<50) (groups[k]=groups[k]||[]).push(s.name); }));
+  const sgroups={}; st.forEach(s=>Object.keys(s.skill).forEach(k=>{ if(dgPct(...s.skill[k])<50) (sgroups[k]=sgroups[k]||[]).push(s.name); }));
+  const sgrows=Object.entries(sgroups).sort((a,b)=>b[1].length-a[1].length).map(([k,v])=>{ const t=dgSkMap(m)[k]||{}; return `<tr><td><b>${dgEsc(dgSkName(m,k))}</b>${t.tips?`<div class="dgsoft" style="font-size:12px">Re-teach idea: ${dgEsc(t.tips[0])}</div>`:''}</td><td style="text-align:center">${v.length}</td><td style="font-size:12px">${dgEsc(v.join(', '))}</td></tr>`; }).join('');
   const grows=Object.entries(groups).sort((a,b)=>b[1].length-a[1].length).map(([k,v])=>`<tr><td><b>${dgEsc(k)}</b></td><td style="text-align:center">${v.length}</td><td style="font-size:12px">${dgEsc(v.join(', '))}</td></tr>`).join('');
-  const skavg=Object.keys(DG_SK).filter(k=>st[0].skill[k]).map(k=>{ const v=Math.round(st.reduce((a,s)=>a+dgPct(...(s.skill[k]||[0,0])),0)/N); const [,fg]=dgBand(v); return `<tr><td>${DG_SK[k]}</td><td style="width:45%"><div class="dgbar0"><div style="width:${v}%;background:${fg}"></div></div></td><td>${v}%</td></tr>`; }).join('');
+  const skavg=Object.keys(dgSkMap(m)).filter(k=>st.some(s=>s.skill[k])).map(k=>{ const v=Math.round(st.reduce((a,s)=>a+dgPct(...(s.skill[k]||[0,0])),0)/N); const [,fg]=dgBand(v); return `<tr><td>${dgEsc(dgSkName(m,k))}</td><td style="width:45%"><div class="dgbar0"><div style="width:${v}%;background:${fg}"></div></div></td><td>${v}%</td></tr>`; }).join('');
   // question analysis only makes sense when everyone had the same paper in the same order (paper mode)
   const same=st.every(s=>s.res.length===nq), qp=same?[...Array(nq)].map((_,i)=>dgPct(st.filter(s=>s.res[i]&&s.res[i].ok).length,N)):[];
   const flagged=qp.map((p,i)=>p<40?`Q${i+1} (${p}% right)`:null).filter(Boolean);
@@ -140,6 +166,7 @@ function dgClass(c){
    <h2>${dgEsc(DG.clsName||'')} · ${dgEsc(m.title)} · ${dgEsc(m.test)}</h2><div class="dgsoft">${N} students · checks ${dgEsc(m.learning)} learning · green 80%+, amber 50–79%, red below 50%</div>
    <div class="dg3"><div class="dgbox"><h4>How the class did</h4>${dgHist(st.map(s=>s.raw),nq)}</div><div class="dgbox"><h4>Levels in the class</h4>${dgLevels(lvCnt,N)}<div class="dgsoft">Average score ${(st.reduce((a,s)=>a+s.raw,0)/N).toFixed(1)} / ${nq}</div></div><div class="dgbox"><h4>Topics, weakest first</h4>${dgTopicBars(avg)}</div></div>
    <div class="dg2"><div><h4>Class skills</h4><table class="dgrt">${skavg}</table></div><div><h4>Re-teach groups (below 50% in a topic)</h4><table class="dgrt">${grows||'<tr><td>No topic below 50% for any student.</td></tr>'}</table></div></div>
+   <h4>Skill groups (below 50% in a skill) and how to re-teach</h4><table class="dgrt">${sgrows||'<tr><td>No skill below 50% for any student.</td></tr>'}</table>
    <h4 class="dgpb">Students by topic <span class="dgsoft" style="font-weight:400">· click a name for that student's report</span></h4><div style="overflow-x:auto">${heat}</div>
    <h4 class="dgpb">Most common misconceptions</h4><table class="dgrt"><tr><td><b>Q</b></td><td><b>What the wrong answer shows</b></td><td><b>Students</b></td><td><b>Who</b></td></tr>${mrows||'<tr><td colspan="4">None yet.</td></tr>'}</table>
    ${qp.length?`<h4>Question analysis</h4>${dgQBars(qp)}<p style="font-size:13px">${flagged.length?'<b>Re-teach to everyone:</b> '+flagged.join('; ')+'. Look up the most common wrong option in the marking scheme to see the misconception.':'No question fell below 40%.'}</p>`:'<p class="dgsoft">Online tests are adaptive, so each child saw different questions: use the topic and misconception tables above.</p>'}</div>`;
@@ -150,7 +177,7 @@ function dgParent(rep){
   const m=rep.meta, res=rep.results, raw=res.filter(r=>r.ok).length, strand=dgAgg(res,'strand');
   const st=m.strands.filter(k=>strand[k]).map(k=>[k,dgPct(...strand[k])]).sort((a,b)=>b[1]-a[1]);
   const good=st.filter(x=>x[1]>=50).slice(0,3), work=st.slice().reverse().filter(x=>x[1]<80).slice(0,3);
-  const nm=dgEsc(rep.name), lvl=rep.level;
+  const nm=dgEsc(rep.name), lvl=rep.level, skp=dgAgg(res,'skill'), SKp=dgSkMap(m), planp=dgPlan(m,skp,strand);
   const say={'Above expected level':`${nm} is working above the level expected for ${dgEsc(m.learning)} and is ready for more challenging work.`,
     'At expected level':`${nm} has a secure grasp of most ${dgEsc(m.learning)} ideas, with a few areas to strengthen.`,
     'Approaching expected level':`${nm} has the basics in place. Some ${dgEsc(m.learning)} ideas need more practice before new topics build on them.`,
@@ -163,8 +190,10 @@ function dgParent(rep){
     <div class="dgbox"><div class="dgsoft">Score</div><div class="dgbig">${raw}<small>/${res.length}</small></div><p class="dgsoft" style="margin:6px 0 0">A diagnostic test shows what a child understands today. It is not a rank or a pass/fail mark.</p></div></div>
    <div class="dg2"><div><h4>What ${nm} does well</h4><ul>${good.map(([k,p])=>`<li><b>${dgEsc(k)}</b> (${p}%)</li>`).join('')||'<li>Every child has strengths; the next steps below will build them.</li>'}</ul></div>
     <div><h4>What to practise next</h4><ul>${work.map(([k,p])=>`<li><b>${dgEsc(k)}</b> (${p}%): ${dgEsc((m.next||{})[k]||'Practise the Sopaan sheets for this topic.')}</li>`).join('')||'<li>Keep going with challenge work.</li>'}</ul></div></div>
+   <h4>Skills at a glance</h4><table class="dgrt">${Object.keys(SKp).filter(k=>skp[k]).map(k=>{ const p=dgPct(...skp[k]), [nm,fg,bg]=dgBand(p); return `<tr><td><b>${dgEsc(SKp[k].n)}</b>${SKp[k].d?`<div class="dgsoft" style="font-size:12px">${dgEsc(SKp[k].d)}</div>`:''}</td><td style="width:26%"><div class="dgbar0"><div style="width:${p}%;background:${fg}"></div></div></td><td><span class="dgtag" style="background:${bg};color:${fg}">${nm}</span></td></tr>`; }).join('')}</table>
+   <h4>${nm}'s 4-week plan</h4>${dgPlanHTML(planp)}
    ${miss.length?`<h4>Ideas to clear up</h4><ul>${miss.map(r=>`<li>${dgEsc(r.miss)}</li>`).join('')}</ul>`:''}
-   <h4>How you can help at home</h4><ul><li>Spend 15 minutes a day on one topic from "What to practise next", little and often.</li><li>Ask ${nm} to explain how they solved a question; explaining builds understanding.</li><li>Praise effort and strategies, not just right answers.</li></ul>
+   <h4>How you can help at home</h4><ul><li>Spend 15 minutes a day on the plan above, little and often.</li>${(planp.skills||[]).map(k=>SKp[k]&&SKp[k].home?`<li>${dgEsc(SKp[k].home)}</li>`:'').join('')}<li>Ask ${nm} to explain how they solved a question; explaining builds understanding.</li><li>Praise effort and strategies, not just right answers.</li></ul>
    <div class="dgcta"><div><b>Want a personal plan?</b><br>Book a free 30-minute class with a Sopaan teacher. We will go through this report with you and plan the next steps.</div><a class="btn" href="${book}" target="_blank" rel="noopener">Book a free class</a></div></div>`;
 }
 /* ---------- class report cover page ---------- */
@@ -304,6 +333,10 @@ if(/^#diagnostic/.test(location.hash)) setTimeout(()=>diagOpen((location.hash.sp
 .dgbar0{height:10px;background:#eee;border-radius:6px;overflow:hidden}.dgbar0 div{height:10px;border-radius:6px}
 .dgtag{border-radius:99px;padding:2px 9px;font-size:11.5px;font-weight:700;white-space:nowrap}
 .dgqg{display:grid;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:4px}.dgqg span{border-radius:6px;padding:4px 0;text-align:center;font-weight:700;font-size:12px}
+.dgskx{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dgsk{border:1px solid #E6E1D6;border-radius:10px;padding:10px 12px;font-size:13.5px}.dgskh{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:4px}.dgqs{margin:6px 0;grid-template-columns:repeat(auto-fill,minmax(26px,1fr))}
+.dgplan{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dgwk{background:#FBF7EE;border:1px solid #EBDDBE;border-radius:10px;padding:10px 12px;font-size:13.5px}.dgwk ul{margin:6px 0 0;padding-left:18px}.dgwk li{margin:3px 0}
+.dgqt td{font-size:12.5px;vertical-align:top}.dgqt tr.r td:nth-child(5){color:#8A3B1F}.dgqt tr.g td:nth-child(5){color:#2E6B47}.dgqt tr.n td:nth-child(5){color:#777}
+@media(max-width:640px){.dgskx,.dgplan{grid-template-columns:1fr}}
 .dgqg .g{background:#E1F2E7;color:#2E6B47}.dgqg .r{background:#F9ECE7;color:#8A3B1F}.dgqg .n{background:#eee;color:#777}
 .dgheat{border-collapse:collapse;width:100%;font-size:12px}.dgheat th{background:#16264A;color:#fff;padding:5px;font-weight:600}.dgheat td{border:1px solid #fff;padding:4px 5px;text-align:center}.dgheat td.nm{text-align:left;background:#f7f7f7;font-weight:600}
 .dgpal{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 12px}
