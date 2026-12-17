@@ -627,6 +627,7 @@ td{padding:12px 14px;border-bottom:1px solid #EFE8D6;vertical-align:middle}
 @media (hover:none){.tdeco{opacity:.7;filter:none}}
 @media (prefers-reduced-motion:reduce){.tdeco i,.dtile .dic,.tshine{transition:none!important;transform:none!important}}
 @media (max-width:420px){.tdeco{display:none}}
+.stugrp{display:flex;flex-direction:column;gap:6px;margin:10px 0 8px}.stugrp .sg{border:1px solid var(--rule,#e3e0d8);border-radius:12px;padding:6px 12px;background:var(--card,#fff)}.stugrp summary{cursor:pointer;display:flex;align-items:center;gap:10px;list-style:none;font-weight:700}.stugrp summary::-webkit-details-marker{display:none}.stugrp summary:before{content:'▸';color:var(--goldtx,#8a6d1d);transition:transform .15s}.stugrp details[open] summary:before{transform:rotate(90deg)}.stugrp .sgl{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--goldtx,#8a6d1d)}.stugrp .sgl.ex{color:#9B2C2C}.stugrp .sgn{font-size:12px;color:var(--soft,#666);background:var(--paper-2,#f4f1ea);border-radius:999px;padding:1px 8px}
 </style>
 
 <style>
@@ -1826,6 +1827,15 @@ function drawClock(){
 
 /* ================= STUDENT ================= */
 let stuProg=LS.get('sopaan-stuprog')||'';
+/* Student programs, grouped by board / exam (Dec 2026). */
+const STU_GORDER=['CBSE','JEE & NEET','SAT, PSAT & ACT','AP','IB Diploma','IB MYP','IGCSE','A Level','US school','Ontario','Reasoning & Aptitude','More','Exam Ready · Past-Paper Practice'];
+function stuGroupOf(p){ if(isExam(p)) return 'Exam Ready · Past-Paper Practice'; if(/^(SAT|ACT|PSAT)/.test(p.id||'')) return 'SAT, PSAT & ACT'; const full=(catalog||[]).find(x=>x.id===p.id)||p; return bLabel(full)||'More'; }
+function stuProgGroups(progs){ const G={}; progs.forEach(p=>{ const k=stuGroupOf(p); (G[k]=G[k]||[]).push(p); });
+  const keys=STU_GORDER.filter(k=>G[k]).concat(Object.keys(G).filter(k=>STU_GORDER.indexOf(k)<0));
+  const tb=l=>l.map(p=>`<button type="button" class="tab ${p.id===stuProg?'on':''}" data-stuprog="${esc(p.id)}">${esc(p.name)}</button>`).join('');
+  if(keys.length<2) return `<div class="tabs" style="margin:8px 0 6px">${tb(progs)}</div>`;
+  return `<div class="stugrp">${keys.map(k=>{ const cur=G[k].some(p=>p.id===stuProg);
+    return `<details class="sg"${cur?' open':''}><summary><span class="sgl${k.indexOf('Exam')===0?' ex':''}">${esc(k)}</span><span class="sgn mono">${G[k].length}</span></summary><div class="tabs" style="margin:6px 0 4px">${tb(G[k])}</div></details>`; }).join('')}</div>`; }
 function studentView(){
   const s=D.student, progs=s.progs||[]; if(!progs.find(p=>p.id===stuProg)) stuProg=(progs[0]||{}).id||'';
   if(!LS.get('sopaan-viewzone')&&s.tz&&ZONES[s.tz]&&VIEWZ!==s.tz) VIEWZ=s.tz;
@@ -1836,8 +1846,7 @@ function studentView(){
     const pp=(D.papers||{})[it.id];
     rows+=`<div class="it"${pp?' style="flex-wrap:wrap"':''}><span class="n mono">${String(it.step).padStart(2,'0')}</span><div class="t"><b>${esc(it.title)}</b><span>${esc(it.type)}</span></div>${it.status==='finished'?'<span class="pill p-gold">Done online</span>':it.status==='in progress'?'<span class="pill p-info">In progress</span>':'<span class="pill p-mute">Open</span>'}${it.status==='finished'?'':`<button class="btn sm" data-open="${esc(it.id)}" type="button">${it.status==='in progress'?'Resume online':pp?'Attempt online':'Start'}</button>`}${pp?paperBtns(it,pp):''}</div>`; });
   return header('','Student')+`<div class="wrap" style="display:flex;flex-direction:column;gap:22px">${noticesHtml(D.notices)}${accessCard()}${qiThanks()}
-   <div><span style="font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--goldtx);font-weight:700">${noProg?'Chosen for you by your teacher':progs.length>1?'Your programs':'Your program'}</span>${progs.length>1?(()=>{ const tb=l=>l.map(p=>`<button type="button" class="tab ${p.id===stuProg?'on':''}" data-stuprog="${esc(p.id)}">${esc(p.name)}</button>`).join(''), ex=progs.filter(isExam), co=progs.filter(p=>!isExam(p));
-     return co.length&&ex.length?`<div class="tabs" style="margin:8px 0 4px">${tb(co)}</div><span style="display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#9B2C2C;font-weight:700;margin-top:6px">Exam Ready · Past-Paper Practice</span><div class="tabs" style="margin:4px 0 6px">${tb(ex)}</div>`:`<div class="tabs" style="margin:8px 0 6px">${tb(progs)}</div>`; })():''}<h1 style="font-size:34px">${esc(curName)}</h1><span style="color:var(--soft)">${noProg?(D.homework||[]).filter(h=>h.done).length+' of '+(D.homework||[]).length+' done':done+' of '+its.length+' done'} · <b>${esc(s.name)}</b> <span class="mono">${esc(s.id)}</span> · devices ${s.devices} / 3</span></div>
+   <div><span style="font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--goldtx);font-weight:700">${noProg?'Chosen for you by your teacher':progs.length>1?'Your programs':'Your program'}</span>${progs.length>1?stuProgGroups(progs):''}<h1 style="font-size:34px">${esc(curName)}</h1><span style="color:var(--soft)">${noProg?(D.homework||[]).filter(h=>h.done).length+' of '+(D.homework||[]).length+' done':done+' of '+its.length+' done'} · <b>${esc(s.name)}</b> <span class="mono">${esc(s.id)}</span> · devices ${s.devices} / 3</span></div>
    <div class="card" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;${live?'border:2px solid #2E6B47;background:#F3FAF5':''}"><div><span style="font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:${live?'#1F5A37':'var(--goldtx)'};font-weight:700">${live?'Your class is live':'Live class'}</span><h2 style="font-size:22px;margin-top:4px">${s.meet?'With '+esc(s.teacherName||'your teacher'):'No class link yet'}</h2><span style="color:var(--soft);font-size:14.5px">${s.meet?D.classMinutes+'-minute live one-to-one class'+(s.wb?', with a shared Canva whiteboard':''):'Your teacher will add your class link.'}</span></div><div class="row">${classButtons(s,'student',live)}</div></div>
    ${noProg?'':progressCard()}
    ${noProg?'':testsCard()}
