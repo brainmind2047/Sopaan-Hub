@@ -58,7 +58,7 @@ function dgHome(){
     <button class="btn" type="button" data-dg="paper">Upload paper answers</button>
     ${(DG.groups||[]).length?`<h4 style="margin:16px 0 6px">Class reports</h4><div class="dgchips">${DG.groups.map(g=>`<button type="button" class="dgchip" data-dg="cls" data-t="${dgEsc(g.test)}" data-g="${dgEsc(g.group)}">${dgEsc(g.test.replace('SDT-',''))} · ${dgEsc(g.group)} · ${g.n} students</button>`).join('')}</div>`:''}</div>`:'';
   return `<div class="dgwrap"><div class="dghero"><h2>Know what your child knows, step by step</h2>
-    <p>A 45–70 minute test in Maths, Science or English for Classes 3 to 10. Like the best school diagnostics, each paper checks the <b>previous</b> class's learning, so it shows what is secure and what needs work before new topics build on it.</p>
+    <p>A 45–70 minute test in Maths, Science or English for Classes 3 to 10, and in Computational Thinking for Classes 3 to 8. Like the best school diagnostics, each paper checks the <b>previous</b> class's learning, so it shows what is secure and what needs work before new topics build on it.</p>
     <ul class="dgul"><li><b>Adaptive online:</b> the next question gets harder after a right answer and easier after a wrong one.</li><li><b>Fresh paper every time:</b> questions and options are drawn and shuffled for each child.</li><li><b>Instant report</b> with skills, topics, the exact misconceptions and next steps, as a PDF.</li><li><b>On paper:</b> download the booklet; teachers upload answers for student and class reports.</li></ul></div>
     ${DG.err?`<div class="dgerr">${dgEsc(DG.err)}</div>`:''}
     ${mine?`<div class="dgcard"><h3>Your reports on this device</h3><div class="dgchips">${mine}</div></div>`:''}
