@@ -1128,7 +1128,7 @@ function openCart(){ hit('cart:open'); const host=document.getElementById('modal
     <label class="l" for="buy_em">Email (the login details are sent here)</label><input class="f" id="buy_em" type="email" autocomplete="email" required>
     <label class="l" for="buy_ph">Phone / WhatsApp</label><input class="f" id="buy_ph" type="tel" autocomplete="tel" placeholder="${cur==='INR'?'+91 98765 43210':'+1 555 123 4567'}">
     <label class="l" for="buy_code">Discount or friend code (optional)</label><input class="f mono" id="buy_code" value="${esc(PROMO||'')}" autocapitalize="characters" autocomplete="off" placeholder="e.g. RIYA3F2A">
-    <p class="buysm" style="margin:4px 0 0">A code is used once per order, on the program where it saves you the most.</p>
+    <p class="buysm" style="margin:4px 0 0">An offer code is taken off every program it covers; a friend code counts once, on the program where it saves you the most.</p>
     <input id="buy_web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
     <p class="buyerr" id="buyerr" role="alert"></p>
     <button class="btn gold" type="submit" style="width:100%;padding:13px">${cur==='INR'?'Next: pay by UPI':'Pay by card'}</button>
