@@ -65,33 +65,85 @@ function dgHome(){
     ${staff}
     ${DG.list.length?cards:'<div class="dgcard">The tests are being added. Please check back soon.</div>'}</div>`;
 }
+function dgYoung(){ return !!DG.test&&Number(DG.test.cls)<=5; }
 function dgStart(){
-  const t=DG.test, nm=DG.name||(token&&role==='student'&&D&&D.name?String(D.name).split(' ')[0]:'');
-  return `<div class="dgwrap" style="max-width:620px"><div class="dgcard"><span class="seclabel">Class ${t.cls} · ${dgEsc(t.title)}</span><h2 style="margin:6px 0">Ready when you are</h2>
-   <p>${t.length} questions · ${t.minutes} minutes · checks ${dgEsc(t.learning)} learning. Each question has four answers and only one is correct. There is no negative marking, so try every question. If time runs out, the test ends and your report is made from what you answered.</p>
-   <p style="background:#FBF9F4;border-radius:10px;padding:10px 12px">This is not an exam. It shows what you already understand and what to learn next. Read slowly, use rough paper, and do your best!</p>
+  const t=DG.test, nm=DG.name||(token&&role==='student'&&D&&D.name?String(D.name).split(' ')[0]:''), v2=(t.v||1)>1, young=dgYoung();
+  return `<div class="dgwrap" style="max-width:620px"><div class="dgcard"><span class="seclabel">Class ${t.cls} · ${dgEsc(t.title)}</span><h2 style="margin:6px 0">${young?'Ready for an adventure?':'Ready when you are'}</h2>
+   <p>${t.length} questions · ${t.minutes} minutes · checks ${dgEsc(t.learning)} learning. ${v2?'Some questions have four answers to choose from. Others ask you to <b>type a number</b>, <b>tap a picture</b>, <b>put things in order</b> or <b>match pairs</b>.':'Each question has four answers and only one is correct.'} There is no negative marking, so try every question. If time runs out, the test ends and your report is made from what you answered.</p>
+   ${v2?`<div class="dgkinds"><span>🔢 Type a number</span><span>👆 Tap a picture</span><span>↕️ Put in order</span><span>🔗 Match pairs</span><span>🔘 Choose one</span></div>`:''}
+   <p style="background:#FBF9F4;border-radius:10px;padding:10px 12px">${young?'Climb the Sopaan steps one question at a time. At the top you get your own badge!':'This is not an exam. It shows what you already understand and what to learn next.'} Read slowly, use rough paper, and do your best!</p>
    <label class="l" for="dgname">First name (shown on the report)</label><input class="f" id="dgname" maxlength="40" value="${dgEsc(nm)}" autocomplete="given-name">
    ${dgStaff()?'<label class="l" for="dggroup">Class / group (optional, for the class report)</label><input class="f" id="dggroup" maxlength="40" placeholder="e.g. 4 Rose">':''}
    <p style="font-size:13px;color:var(--soft);margin-top:10px">We keep only the first name and answers, to make the report. No email or phone is needed.</p>
    ${DG.err?`<div class="dgerr">${dgEsc(DG.err)}</div>`:''}
-   <button class="btn" type="button" data-dg="begin" ${DG.busy?'disabled':''}>${DG.busy?'Starting…':'Start the test'}</button></div></div>`;
+   <button class="btn" type="button" data-dg="begin" ${DG.busy?'disabled':''}>${DG.busy?'Starting…':young?'Start climbing':'Start the test'}</button></div></div>`;
 }
 function dgTable(t){ if(!t) return ''; return `<table class="dgt"><tr>${t[0].map(c=>`<th>${c}</th>`).join('')}</tr>${t.slice(1).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`; }
 function dgPalette(q){ const h=DG.hist||[]; let o=''; for(let i=1;i<=q.total;i++){ const st=i<q.n?(h[i-1]==='s'?'s':'a'):i===q.n?'c':''; o+=`<span class="dgdot ${st}" title="Question ${i}${st==='s'?' (skipped)':st==='a'?' (answered)':''}"></span>`; } return `<div class="dgpal" aria-label="Progress: question ${q.n} of ${q.total}">${o}</div>`; }
-function dgPlay(){
-  const q=DG.q, left=Math.max(0,DG.deadline-Date.now()), mm=Math.floor(left/60000), ss=Math.floor(left/1000)%60;
-  const m=String(q.stem).match(/^<div class="dgpass">([\s\S]*?)<\/div>/), pass=m?m[1]:'', stem=m?q.stem.slice(m[0].length):q.stem;
-  const saved=DG.savedAt&&Date.now()-DG.savedAt<1800;
-  const qcard=`<div class="dgq"><div class="dgstem">${stem}</div>${dgTable(q.table)}${q.fig?`<div class="dgfig">${q.fig}</div>`:''}
-   <div class="dgopts" role="radiogroup">${q.opts.map((o,i)=>`<button type="button" role="radio" aria-checked="${DG.picked==='ABCD'[i]}" class="dgopt${DG.picked==='ABCD'[i]?' on':''}" data-dg="opt" data-a="${'ABCD'[i]}"><span>${'ABCD'[i]}</span>${o}</button>`).join('')}</div>
-   ${DG.err?`<div class="dgerr">${dgEsc(DG.err)}</div>`:''}
-   <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px"><button class="btn ghost" type="button" data-dg="skip" ${DG.busy?'disabled':''}>Skip</button><button class="btn" type="button" data-dg="next" ${DG.busy||!DG.picked?'disabled':''}>${DG.busy?'Saving…':q.n===q.total?'Finish':'Next →'}</button></div></div>`;
-  return `<div class="dgwrap" style="max-width:${pass?1180:760}px">
-   <div class="dgmeta"><span>Question <b>${q.n}</b> of ${q.total} ${saved?'<span class="dgsaved">✓ Answer saved</span>':''}</span><span id="dgclock" class="${left<300000?'dglow':''}">⏱ ${mm}:${String(ss).padStart(2,'0')}</span></div>
-   ${dgPalette(q)}
-   ${pass?`<div class="dgsplit"><div class="dgpassbox">${pass}</div>${qcard}</div>`:qcard}
-   <p style="font-size:12.5px;color:var(--soft);text-align:center;margin-top:16px">Answers can't be changed after you move on, just like the real test. Skipped questions count as not answered.</p></div>`;
+const DG_CAMPS=['Base camp','Mango grove','River bridge','Windy ridge','The summit'];
+/* Progress journey: a path of stepping stones up a hill; the climber stands on the current stone. */
+function dgJourney(q){
+  const n=q.total, W=680, H=96, h=DG.hist||[], pos=i=>[18+(W-36)*i/(n-1||1), H-16-(H-40)*Math.pow(i/(n-1||1),1.15)];
+  let o=`<path d="M0 ${H} ${[...Array(n)].map((_,i)=>'L'+pos(i).map(v=>v.toFixed(1)).join(' ')).join(' ')} L${W} ${H} Z" fill="#E8F1E4"/>`;
+  for(let i=0;i<n;i++){ const [x,y]=pos(i), done=i<q.n-1, cur=i===q.n-1; o+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${cur?8:6}" ry="${cur?4.5:3.5}" fill="${cur?'#1F3B6B':done?(h[i]==='s'?'#fff':'#C79A3E'):'#CFC6B2'}" stroke="${done&&h[i]==='s'?'#B07D1E':'none'}" stroke-width="1.5"/>`; }
+  [1,2,3].forEach(k=>{ const i=Math.round((n-1)*k/4), [x,y]=pos(i), got=q.n-1>=i; o+=`<line x1="${x.toFixed(1)}" y1="${(y-4).toFixed(1)}" x2="${x.toFixed(1)}" y2="${(y-24).toFixed(1)}" stroke="#655D4C" stroke-width="1.5"/><path d="M${x.toFixed(1)} ${(y-24).toFixed(1)} l12 4 l-12 4 z" fill="${got?'#2E6B47':'#B9B09C'}"/>`; });
+  const [tx,ty]=pos(n-1); o+=`<path d="M${(tx-12).toFixed(1)} ${(ty-2).toFixed(1)} l12 -22 l12 22 z" fill="#C79A3E" opacity=".35"/><text x="${(tx).toFixed(1)}" y="${(ty-28).toFixed(1)}" text-anchor="middle" font-size="16">🏆</text>`;
+  const [cx,cy]=pos(q.n-1), hop=DG.hopN!==q.n; DG.hopN=q.n; o+=`<g class="${hop?'dgclimber':''}" transform="translate(${cx.toFixed(1)} ${(cy-5).toFixed(1)})"><circle cy="-21" r="6.5" fill="#F2C9A0" stroke="#7A5230"/><path d="M-6 -13 h12 l2 11 h-16 z" fill="#E0662C"/><path d="M-5 -2 l-2 6 M5 -2 l2 6" stroke="#1F3B6B" stroke-width="3" stroke-linecap="round"/></g>`;
+  const camp=DG_CAMPS[Math.min(4,Math.floor(4*(q.n-1)/(n-1||1)))];
+  return `<div class="dgjour" aria-label="Progress: question ${q.n} of ${n}">${dgSvg(W,H,o)}<div class="dgjl"><span>📍 ${camp}</span><span>${q.total-q.n} to the top</span></div></div>`;
 }
+const DG_PAIRC=['#4C78A8','#E0662C','#2E8B57','#8E5BB5','#C79A3E','#C0392B'];
+function dgSetQ(q){ DG.q=q; DG.picked=null; DG.num=''; DG.tapI=null; DG.ml=null; DG.touched=false; DG.ord=q.items?q.items.map((_,i)=>i):null; DG.pair=q.left?q.left.map(()=>null):null; }
+function dgReady(){ const q=DG.q; if(!q) return false; const t=q.type||'mcq';
+  if(t==='mcq') return !!DG.picked; if(t==='num') return /\d/.test(DG.num||''); if(t==='tap') return DG.tapI!=null;
+  if(t==='order') return DG.touched; if(t==='match') return DG.pair.every(x=>x!=null); return false; }
+function dgAnswer(){ const t=DG.q.type||'mcq'; if(!dgReady()) return '';
+  if(t==='mcq') return DG.picked; if(t==='num') return String(DG.num).trim().slice(0,24); if(t==='tap') return JSON.stringify(DG.tapI);
+  if(t==='order') return JSON.stringify(DG.ord); return JSON.stringify(DG.pair); }
+function dgBody(q){
+  const t=q.type||'mcq';
+  if(t==='num') return `<div class="dghow">🔢 Type your answer</div><div class="dgnum"><input id="dgnum" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Your answer${q.unit?' in '+dgEsc(q.unit):''}" value="${dgEsc(DG.num||'')}" maxlength="16" placeholder="?">${q.unit&&q.unit!=='₹'?`<span class="dgunit">${dgEsc(q.unit)}</span>`:''}</div>`;
+  if(t==='tap') return `<div class="dghow">👆 Tap your answer in the picture${DG.tapI!=null?' · <b>chosen</b>, tap another to change':''}</div>`;
+  if(t==='order'){ const e=q.ends||['First','Last']; return `<div class="dghow">↕️ Use the arrows to put them in order</div><div class="dgend">⬆ ${dgEsc(e[0])}</div><ol class="dgord">${DG.ord.map((k,p)=>`<li><span class="dgordn">${p+1}</span><span class="dgordt">${q.items[k]}</span><button type="button" class="dgmv" data-dg="up" data-p="${p}" aria-label="Move up" ${p?'':'disabled'}>▲</button><button type="button" class="dgmv" data-dg="down" data-p="${p}" aria-label="Move down" ${p<DG.ord.length-1?'':'disabled'}>▼</button></li>`).join('')}</ol><div class="dgend">⬇ ${dgEsc(e[1])}</div>`; }
+  if(t==='match'){ const used={}; DG.pair.forEach((j,i)=>{ if(j!=null) used[j]=i; });
+    return `<div class="dghow">🔗 Tap a box on the left, then its partner on the right</div><div class="dgmatch"><div>${q.left.map((l,i)=>{ const c=DG.pair[i]!=null?DG_PAIRC[i%6]:''; return `<button type="button" class="dgml${DG.ml===i?' sel':''}${c?' done':''}" data-dg="ml" data-i="${i}" style="${c?`border-color:${c};box-shadow:inset 6px 0 0 ${c}`:''}" aria-pressed="${DG.ml===i}">${l}</button>`; }).join('')}</div>
+     <div>${q.right.map((r,j)=>{ const i=used[j], c=i!=null?DG_PAIRC[i%6]:''; return `<button type="button" class="dgmr${c?' done':''}" data-dg="mr" data-j="${j}" style="${c?`border-color:${c};box-shadow:inset -6px 0 0 ${c}`:''}">${r}${c?`<i style="background:${c}">${i+1}</i>`:''}</button>`; }).join('')}</div></div>`; }
+  return `<div class="dgopts" role="radiogroup">${q.opts.map((o,i)=>`<button type="button" role="radio" aria-checked="${DG.picked==='ABCD'[i]}" class="dgopt${DG.picked==='ABCD'[i]?' on':''}" data-dg="opt" data-a="${'ABCD'[i]}"><span>${'ABCD'[i]}</span>${o}</button>`).join('')}</div>`;
+}
+function dgPlay(){
+  const q=DG.q, timed=true, left=timed?Math.max(0,DG.deadline-Date.now()):0, mm=Math.floor(left/60000), ss=Math.floor(left/1000)%60;
+  const m=String(q.stem).match(/^<div class="dgpass">([\s\S]*?)<\/div>/), pass=m?m[1]:'', stem=m?q.stem.slice(m[0].length):q.stem;
+  const saved=DG.savedAt&&Date.now()-DG.savedAt<1800, tap=(q.type||'mcq')==='tap';
+  const fresh=DG.inN!==q.n; DG.inN=q.n; const qcard=`<div class="dgq${fresh?' dgin':''}" data-type="${q.type||'mcq'}"><div class="dgstem">${stem}</div>${dgTable(q.table)}${q.fig?`<div class="dgfig${tap?' dgtapfig':''}">${q.fig}</div>`:''}
+   ${dgBody(q)}
+   ${DG.err?`<div class="dgerr">${dgEsc(DG.err)}</div>`:''}
+   <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px"><button class="btn ghost" type="button" data-dg="skip" ${DG.busy?'disabled':''}>Skip</button><button class="btn" type="button" data-dg="next" id="dgnext" ${DG.busy||!dgReady()?'disabled':''}>${DG.busy?'Saving…':q.n===q.total?'Finish':'Next →'}</button></div></div>`;
+  return `<div class="dgwrap" style="max-width:${pass?1180:780}px">
+   <div class="dgmeta"><span>Question <b>${q.n}</b> of ${q.total} ${saved?'<span class="dgsaved">✓ Answer saved</span>':''}</span>${timed?`<span id="dgclock" class="${left<300000?'dglow':''}">⏱ ${mm}:${String(ss).padStart(2,'0')}</span>`:'<span class="dgnotime">🌱 No timer<span class="dgwide"> · take your time</span></span>'}</div>
+   ${dgJourney(q)}
+   ${DG.cheer?`<div class="dgcheer" role="status">${DG.cheer}</div>`:''}
+   ${pass?`<div class="dgsplit"><div class="dgpassbox">${pass}</div>${qcard}</div>`:qcard}
+   <p style="font-size:12.5px;color:var(--soft);text-align:center;margin-top:16px">Answers can't be changed after you move on. Skipped questions count as not answered.</p></div>`;
+}
+/* ---------- badge at the end ---------- */
+function dgBadgeSvg(){ const b=DG.badge||{}, i=Math.max(0,DG_LV.indexOf(b.level)), stars=[...Array(4)].map((_,k)=>`<text x="${160+(k-1.5)*34}" y="214" text-anchor="middle" font-size="30" fill="${k<=i?'#F5C84B':'#D9D2C0'}">★</text>`).join('');
+  const nm=dgEsc(b.name||''), tt=dgEsc(b.title||'');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 330" width="320" height="330" font-family="Inter,Arial"><defs><linearGradient id="dgbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22407A"/><stop offset="1" stop-color="#16264A"/></linearGradient></defs>
+   <path d="M120 250 l-22 70 l30 -16 l18 26 l14 -80 z M200 250 l22 70 l-30 -16 l-18 26 l-14 -80 z" fill="#C0392B"/>
+   <circle cx="160" cy="150" r="128" fill="#C79A3E"/><circle cx="160" cy="150" r="116" fill="url(#dgbg)"/><circle cx="160" cy="150" r="108" fill="none" stroke="#E0C27F" stroke-dasharray="3 5"/>
+   <path d="M88 168 h28 v-18 h28 v-18 h28 v-18 h28 v-18 h28" stroke="#E0C27F" stroke-width="7" fill="none" stroke-linejoin="round"/><text x="232" y="92" font-size="26" text-anchor="middle">🚩</text>
+   <text x="160" y="66" text-anchor="middle" fill="#E0C27F" font-size="12" font-weight="700" letter-spacing="3">SOPAAN CLIMBER</text>
+   <text x="160" y="190" text-anchor="middle" fill="#fff" font-size="${nm.length>12?18:24}" font-weight="800">${nm}</text>
+   ${stars}<text x="160" y="240" text-anchor="middle" fill="#F4EFDF" font-size="11">Class ${dgEsc(b.cls||'')} ${tt} · ${dgEsc(b.date||'')}</text></svg>`; }
+function dgBadge(){ const b=DG.badge||{}, i=Math.max(0,DG_LV.indexOf(b.level));
+  const msg=['You climbed all the way! Your report shows the steps to practise next.','Great climbing! A few more steps and you will be at your level.','Brilliant! You are right where you should be.','Amazing! You climbed above the expected level.'][i];
+  return `<div class="dgwrap" style="max-width:560px;text-align:center"><div class="dgcard dgbadgecard"><div class="dgconf" aria-hidden="true">${[...Array(18)].map((_,k)=>`<i style="left:${(k*53)%100}%;animation-delay:${(k%6)*.18}s;background:${DG_PAIRC[k%6]}"></i>`).join('')}</div>
+   <h2 style="margin:4px 0 2px;font-family:Fraunces,Georgia,serif;color:#16264A">You reached the top, ${dgEsc(b.name||'')}!</h2><p class="dgsoft" style="font-size:15px">${msg}</p>
+   <div class="dgbadge">${dgBadgeSvg()}</div>
+   <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px"><button class="btn" type="button" data-dg="seerep" ${DG.rep?'':'disabled'}>${DG.rep?'See my report →':'Making your report…'}</button><button class="btn ghost" type="button" data-dg="badgepng">Save my badge</button></div></div></div>`; }
+function dgBadgePng(){ const img=new Image(), svg=dgBadgeSvg(); img.onload=()=>{ const c=document.createElement('canvas'); c.width=640; c.height=660; const x=c.getContext('2d'); x.fillStyle='#FBF9F4'; x.fillRect(0,0,640,660); x.drawImage(img,0,0,640,660);
+  const a=document.createElement('a'); a.href=c.toDataURL('image/png'); a.download='Sopaan-badge-'+String((DG.badge||{}).name||'me').replace(/[^\w-]+/g,'')+'.png'; document.body.appendChild(a); a.click(); a.remove(); };
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg); }
 
 /* ---------- charts (SVG, print-friendly; status colours always come with a label) ---------- */
 function dgSvg(w,h,b){ return `<svg viewBox="0 0 ${w} ${h}" width="100%" style="max-width:${w}px" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial">${b}</svg>`; }
@@ -124,6 +176,41 @@ function dgQBars(p){ const n=p.length, w=900, x0=30, y0=134, ph=104, bw=(w-x0-6)
 
 /* ---------- report maths (same rules as the server and the printed reports) ---------- */
 function dgAgg(res,key){ const d={}; res.forEach(r=>{ const k=r[key]; d[k]=d[k]||[0,0]; d[k][1]++; if(r.ok) d[k][0]++; }); return d; }
+/* ---------- v2 report parts: skill map, comparison, progress, programs ---------- */
+function dgStarN(p){ return p>=80?3:p>=50?2:p>0?1:0; }
+function dgStarsTxt(n){ return '<span class="dgst" aria-label="'+n+' of 3 stars">'+'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i></span>'; }
+function dgSkillMap(rep){ const m=rep.meta, strand=dgAgg(rep.results,'strand');
+  return `<div class="dgmap">${m.strands.filter(s=>strand[s]).map(s=>{ const p=dgPct(...strand[s]), n=dgStarN(p), [nm,fg,bg]=dgBand(p); return `<div class="dgtile" style="border-color:${bg}"><b>${dgEsc(s)}</b>${dgStarsTxt(n)}<span style="color:${fg}">${nm} · ${strand[s][0]}/${strand[s][1]}</span></div>`; }).join('')}</div>`; }
+function dgPeersHTML(rep,parent){ const pe=rep.peers, nm=dgEsc(rep.name);
+  if(rep.points==null) return '';
+  const head=`<div style="display:flex;justify-content:space-between;align-items:baseline"><span class="dgsoft">Sopaan points</span><span class="dgbig">${rep.points}<small>/100</small></span></div><div class="dgsoft" style="font-size:12px">Harder questions earn more points, so points are fair even though every child gets a different paper.</div>`;
+  if(!pe) return `<div class="dgbox">${head}<p class="dgsoft" style="margin:8px 0 0">A comparison with other children appears here once enough children have taken this test.</p></div>`;
+  const mx=Math.max(...pe.bands,1), yb=Math.min(4,Math.floor(rep.points/20)), W=300, bw=52;
+  const bars=pe.bands.map((v,i)=>{ const h=Math.round(70*v/mx), x=10+i*(bw+6), on=i===yb; return `<rect x="${x}" y="${84-h}" width="${bw}" height="${Math.max(h,2)}" rx="4" fill="${on?DGC.navy:'#CFD7E6'}"/><text x="${x+bw/2}" y="100" text-anchor="middle" font-size="10" fill="${DGC.soft}">${i*20}–${i===4?100:i*20+19}</text>${on?`<text x="${x+bw/2}" y="${78-h}" text-anchor="middle" font-size="11" font-weight="800" fill="${DGC.navy}">${parent?nm:'You'}</text>`:''}`; }).join('');
+  const mode=pe.bands.indexOf(Math.max(...pe.bands)), who=parent?nm:'you';
+  const line=pe.pct>=50?`${parent?nm+' scored':'You scored'} higher than about <b>${pe.pct}%</b> of the ${pe.n} children who took this test online.`
+    :pe.pct>=25&&parent?`${nm} scored higher than about <b>${pe.pct}%</b> of the ${pe.n} children who took this test online. The plan below shows the quickest gains.`
+    :`${pe.n} children have taken this test online; most scored ${mode*20}–${mode===4?100:mode*20+19} points. ${parent?'The plan below shows where '+nm+' can gain the most points quickly.':'Every step you practise moves you up!'}`;
+  return `<div class="dgbox">${head}<p style="margin:8px 0 4px">${line}</p>${dgSvg(W,106,bars)}<div class="dgsoft" style="font-size:12px">Children who took this test, grouped by points (the dark bar is ${who}).</div></div>`; }
+function dgProgressHTML(rep,parent){ const pv=(rep.prev||[]); if(!pv.length) return '';
+  const all=pv.concat([{on:rep.on,points:rep.points,level:rep.level,strands:dgAgg(rep.results,'strand'),score:rep.results.filter(r=>r.ok).length,total:rep.results.length}]);
+  const W=420, H=130, x0=34, bw=Math.min(60,(W-x0-10)/all.length-10); let o=`<line x1="${x0}" y1="104" x2="${W-6}" y2="104" stroke="#bbb"/>`;
+  all.forEach((a,i)=>{ const x=x0+i*(bw+10)+5, h=Math.round(84*(a.points||0)/100), last=i===all.length-1; o+=`<rect x="${x}" y="${104-h}" width="${bw}" height="${Math.max(2,h)}" rx="4" fill="${last?DGC.navy:'#B8C4DA'}"/><text x="${x+bw/2}" y="${98-h}" text-anchor="middle" font-size="11" font-weight="700" fill="${DGC.ink}">${a.points}</text><text x="${x+bw/2}" y="118" text-anchor="middle" font-size="10" fill="${DGC.soft}">${a.on?new Date(a.on).toLocaleDateString(undefined,{day:'numeric',month:'short'}):''}</text>`; });
+  const before=pv[pv.length-1], now=all[all.length-1], ks=rep.meta.strands.filter(k=>now.strands[k]&&before.strands[k]);
+  const rows=ks.map(k=>{ const a=dgPct(...before.strands[k]), b=dgPct(...now.strands[k]), d=b-a; return `<tr><td>${dgEsc(k)}</td><td>${a}%</td><td>${b}%</td><td style="font-weight:800;color:${d>=10?DGC.ok:d<=-10?DGC.bad:DGC.soft}">${d>=10?'▲ up':d<=-10?'▼ down':'● steady'}</td></tr>`; }).join('');
+  const up=ks.filter(k=>dgPct(...now.strands[k])-dgPct(...before.strands[k])>=10), dp=(now.points||0)-(before.points||0);
+  return `<h4>${parent?'Progress since the last test':'My progress'}</h4><div class="dg2"><div class="dgbox">${dgSvg(W,H,o)}<div class="dgsoft">Sopaan points on each attempt of this test</div></div>
+   <div class="dgbox"><p style="margin:0 0 6px">${dp>0?`<b>Up ${dp} points</b> since ${new Date(before.on).toLocaleDateString()}.`:dp<0?`${dp} points since ${new Date(before.on).toLocaleDateString()}. A dip is normal; each paper is different.`:'The same points as last time.'} ${up.length?'Biggest gains: '+up.map(dgEsc).join(', ')+'.':''}</p><table class="dgrt"><tr><td><b>Topic</b></td><td><b>Before</b></td><td><b>Now</b></td><td></td></tr>${rows}</table></div></div>`; }
+function dgProgramsHTML(rep,parent){ const P=rep.meta.programs||{}, strand=dgAgg(rep.results,'strand'); if(!P.catchup&&!P.ahead) return '';
+  const weak=rep.meta.strands.filter(k=>strand[k]&&dgPct(...strand[k])<60), good=/At|Above/.test(rep.level), pick=[], why={};
+  weak.forEach(k=>{ const id=(P.strand||{})[k]; if(id){ if(!pick.includes(id)) pick.push(id); (why[id]=why[id]||[]).push(k); } });
+  (good?(P.ahead||[]):(P.catchup||[])).forEach(id=>{ if(!pick.includes(id)) pick.push(id); });
+  if(good) (P.ahead||[]).slice(0,1).forEach(id=>{ if(!why[id]) why[id]=['next']; });
+  const cat=(typeof catalog!=='undefined'&&catalog)||[], card=id=>{ const p=cat.find(x=>x.id===id); if(!p) return ''; const pr=typeof priceOf==='function'?priceOf(p):0, w=why[id];
+    const reason=w&&w[0]!=='next'?'Builds '+w.map(dgEsc).join(', ')+' step by step.':good?'Ready for the next class: keeps the momentum going.':'Fills the gaps from the class before, with short daily sheets.';
+    return `<div class="dgprog2"><b>${dgEsc(p.name)}</b><span>${reason}</span><div class="dgbtns">${!token&&p.demo?`<button type="button" class="btn ghost sm" data-sample="${dgEsc(p.demo)}">Try a free sheet</button>`:''}${!token&&pr?`<button type="button" class="btn sm" data-buy="${dgEsc(p.id)}">Add to cart · ${typeof money==='function'?money(pr,CUR):pr}</button>`:''}</div></div>`; };
+  const cards=pick.slice(0,3).map(card).filter(Boolean).join(''); if(!cards) return '';
+  return `<h4>${parent?'Recommended Sopaan practice':'Sopaan programs for my next steps'}</h4><div class="dg3">${cards}</div>`; }
 function dgStudent(rep){
   const m=rep.meta, res=rep.results, raw=res.filter(r=>r.ok).length, strand=dgAgg(res,'strand'), skill=dgAgg(res,'skill'), diff=dgAgg(res,'diff');
   const strands=m.strands.filter(s=>strand[s]), lvl=rep.level, col=/At|Above/.test(lvl)?DGC.ok:/Approaching/.test(lvl)?'#8A661F':'#8A3B1F';
@@ -137,13 +224,14 @@ function dgStudent(rep){
    <div class="dg2"><div class="dgbox"><div class="dgsoft">Where you are on the Sopaan staircase</div><div class="dglvl" style="color:${col}">${lvl}</div><div>${sub}</div>${dgStair(lvl)}
      <div class="dgsoft">Your stars</div><div class="dgstars">${stars.map(s=>`<span>★ ${dgEsc(s)}</span>`).join('')||'<i class="dgsoft">Your first star is close!</i>'}</div></div>
     <div class="dgbox"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="dgsoft">Questions right</span><span class="dgbig">${raw}<small>/${res.length}</small></span></div><div class="dgsoft">How you did on easy, medium and hard questions</div>${dgDiffBars(diff)}<div class="dgsoft" style="font-size:12px">This shows what you know today, not how clever you are. Practise and you will grow!</div></div></div>
+   ${rep.points!=null?`<h4>My skill map</h4>${dgSkillMap(rep)}<div class="dg2">${dgPeersHTML(rep,false)}</div>${dgProgressHTML(rep,false)}`:''}
    <div class="dg2"><div><h4>My skills</h4><table class="dgrt">${Object.keys(SK).filter(k=>skill[k]).map(k=>row(SK[k].n,skill[k])).join('')}</table></div><div><h4>My topics</h4><table class="dgrt">${strands.map(s=>row(s,strand[s])).join('')}</table></div></div>
    <h4 class="dgpb">My skills explained</h4><div class="dgskx">${Object.keys(SK).filter(k=>skill[k]).map(k=>{ const t=SK[k], p=dgPct(...skill[k]), [nm,fg,bg]=dgBand(p), qn=res.filter(r=>r.skill===k).map(r=>`<span class="${r.ok?'g':r.blank?'n':'r'}">${r.n}</span>`).join('');
      return `<div class="dgsk"><div class="dgskh"><b>${dgEsc(t.n)}</b><span class="dgtag" style="background:${bg};color:${fg}">${nm} · ${p}%</span></div>${t.d?`<div>${dgEsc(t.d)}</div>`:''}<div class="dgqg dgqs">${qn}</div>${p<80&&t.signs?`<div class="dgsoft"><b>What this usually means:</b> ${dgEsc(t.signs)}</div>`:''}${p<80&&t.why?`<div class="dgsoft"><b>Why it matters:</b> ${dgEsc(t.why)}</div>`:''}</div>`; }).join('')}</div>
    <h4>Things to look at again</h4><ul>${miss.map(r=>`<li>${dgEsc(r.miss)} <span class="dgsoft">(question ${r.n})</span></li>`).join('')||'<li>No common mistakes found. Great work!</li>'}</ul>
-   <h4 class="dgpb">My 4-week plan</h4>${dgPlanHTML(plan)}
+   <h4 class="dgpb">My 4-week plan</h4>${dgPlanHTML(plan)}${dgProgramsHTML(rep,false)}
    <h4 class="dgpb">Question by question <span class="dgsoft" style="font-weight:400">· ✓ right · ✗ wrong · – not answered</span></h4>
-   <table class="dgrt dgqt"><tr><td><b>Q</b></td><td><b>Topic</b></td><td><b>Skill</b></td><td><b>Level</b></td><td><b>Result</b></td><td><b>What it shows</b></td></tr>${res.map(r=>`<tr class="${r.ok?'g':r.blank?'n':'r'}"><td>${r.n}</td><td>${dgEsc(r.strand)}</td><td>${dgEsc(dgSkName(m,r.skill))}</td><td>${DG_DF[r.diff]||''}</td><td style="text-align:center;font-weight:800">${r.ok?'✓':r.blank?'–':'✗'}</td><td>${r.ok?'Secure on this idea.':r.blank?'Not answered. Try every question: there is no negative marking.':(r.miss?'<b>Likely mistake:</b> '+dgEsc(r.miss):'Review this idea with the topic\'s theory notes.')}</td></tr>`).join('')}</table></div>`;
+   <div style="overflow-x:auto"><table class="dgrt dgqt"><tr><td><b>Q</b></td><td><b>Topic</b></td><td><b>Skill</b></td><td><b>Level</b></td><td><b>Result</b></td><td><b>What it shows</b></td></tr>${res.map(r=>`<tr class="${r.ok?'g':r.blank?'n':'r'}"><td>${r.n}</td><td>${dgEsc(r.strand)}</td><td>${dgEsc(dgSkName(m,r.skill))}</td><td>${DG_DF[r.diff]||''}</td><td style="text-align:center;font-weight:800">${r.ok?'✓':r.blank?'–':'✗'}</td><td>${r.ok?'Secure on this idea.':r.blank?'Not answered. Try every question: there is no negative marking.':(r.miss?'<b>Likely mistake:</b> '+dgEsc(r.miss):'Review this idea with the topic\'s theory notes.')}</td></tr>`).join('')}</table></div></div>`;
 }
 function dgClass(c){
   const m=c.meta, S=c.students, N=S.length; if(!N) return '<p>No results yet.</p>';
@@ -188,10 +276,11 @@ function dgParent(rep){
    <h2>${nm}'s ${dgEsc(m.title)} check-up</h2><div class="dgsoft">${dgEsc(m.test)} · checks ${dgEsc(m.learning)} learning${rep.on?' · '+new Date(rep.on).toLocaleDateString():''}</div>
    <div class="dg2"><div class="dgbox"><div class="dgsoft">Where ${nm} is now</div>${dgStair(lvl)}<p style="margin:6px 0 0">${say}</p></div>
     <div class="dgbox"><div class="dgsoft">Score</div><div class="dgbig">${raw}<small>/${res.length}</small></div><p class="dgsoft" style="margin:6px 0 0">A diagnostic test shows what a child understands today. It is not a rank or a pass/fail mark.</p></div></div>
+   ${rep.points!=null?`<h4>Skill map</h4>${dgSkillMap(rep)}<div class="dg2">${dgPeersHTML(rep,true)}</div>${dgProgressHTML(rep,true)}`:''}
    <div class="dg2"><div><h4>What ${nm} does well</h4><ul>${good.map(([k,p])=>`<li><b>${dgEsc(k)}</b> (${p}%)</li>`).join('')||'<li>Every child has strengths; the next steps below will build them.</li>'}</ul></div>
     <div><h4>What to practise next</h4><ul>${work.map(([k,p])=>`<li><b>${dgEsc(k)}</b> (${p}%): ${dgEsc((m.next||{})[k]||'Practise the Sopaan sheets for this topic.')}</li>`).join('')||'<li>Keep going with challenge work.</li>'}</ul></div></div>
    <h4>Skills at a glance</h4><table class="dgrt">${Object.keys(SKp).filter(k=>skp[k]).map(k=>{ const p=dgPct(...skp[k]), [nm,fg,bg]=dgBand(p); return `<tr><td><b>${dgEsc(SKp[k].n)}</b>${SKp[k].d?`<div class="dgsoft" style="font-size:12px">${dgEsc(SKp[k].d)}</div>`:''}</td><td style="width:26%"><div class="dgbar0"><div style="width:${p}%;background:${fg}"></div></div></td><td><span class="dgtag" style="background:${bg};color:${fg}">${nm}</span></td></tr>`; }).join('')}</table>
-   <h4>${nm}'s 4-week plan</h4>${dgPlanHTML(planp)}
+   <h4>${nm}'s 4-week plan</h4>${dgPlanHTML(planp)}${dgProgramsHTML(rep,true)}
    ${miss.length?`<h4>Ideas to clear up</h4><ul>${miss.map(r=>`<li>${dgEsc(r.miss)}</li>`).join('')}</ul>`:''}
    <h4>How you can help at home</h4><ul><li>Spend 15 minutes a day on the plan above, little and often.</li>${(planp.skills||[]).map(k=>SKp[k]&&SKp[k].home?`<li>${dgEsc(SKp[k].home)}</li>`:'').join('')}<li>Ask ${nm} to explain how they solved a question; explaining builds understanding.</li><li>Praise effort and strategies, not just right answers.</li></ul>
    <div class="dgcta"><div><b>Want a personal plan?</b><br>Book a free 30-minute class with a Sopaan teacher. We will go through this report with you and plan the next steps.</div><a class="btn" href="${book}" target="_blank" rel="noopener">Book a free class</a></div></div>`;
@@ -225,10 +314,14 @@ function dgRender(){
   if(DG.view==='home') body=dgHome();
   else if(DG.view==='start') body=dgStart();
   else if(DG.view==='play') body=dgPlay();
+  else if(DG.view==='badge') body=dgBadge();
   else if(DG.view==='rep') body=`<div class="dgwrap"><div class="dgact"><div class="dgtabs"><button type="button" class="${DG.repMode==='parent'?'':'on'}" data-dg="mode" data-m="student">Student report</button><button type="button" class="${DG.repMode==='parent'?'on':''}" data-dg="mode" data-m="parent">Parent summary</button></div><span style="flex:1"></span>${DG.fromCls?'<button class="btn ghost" type="button" data-dg="backcls">← Class report</button>':''}<button class="btn" type="button" data-dg="print">Save as PDF / print</button></div>${DG.rep?(DG.repMode==='parent'?dgParent(DG.rep):dgStudent(DG.rep)):'<p>Loading report…</p>'}</div>`;
   else if(DG.view==='cls') body=`<div class="dgwrap"><div class="dgact"><button class="btn" type="button" data-dg="print">Save as PDF / print</button></div>${DG.cls?dgCover(DG.cls)+dgClass(DG.cls):'<p>Loading class report…</p>'}</div>`;
   else if(DG.view==='paper') body=dgPaper();
   ov.innerHTML=`<div class="dgov">${dgTop(DG.view==='play'&&DG.test?'Class '+DG.test.cls+' '+DG.test.title:'')}${body}</div>`;
+  if(DG.view==='play'&&DG.q){ ov.querySelectorAll('[data-hot]').forEach(g=>{ g.classList.toggle('on',Number(g.dataset.hot)===DG.tapI); g.setAttribute('aria-pressed',Number(g.dataset.hot)===DG.tapI); });
+    const ni=document.getElementById('dgnum'); if(ni){ ni.oninput=()=>{ DG.num=ni.value.replace(/[^\d.,\-−\/ ]/g,''); if(ni.value!==DG.num) ni.value=DG.num; const nb=document.getElementById('dgnext'); if(nb) nb.disabled=DG.busy||!dgReady(); };
+      ni.onkeydown=e=>{ if(e.key==='Enter'&&dgReady()){ e.preventDefault(); dgSend(dgAnswer()); } }; if(!DG.busy&&DG.focusNum!==DG.q.n){ DG.focusNum=DG.q.n; setTimeout(()=>{ try{ ni.focus({preventScroll:true}); }catch(e){} },30); } } }
   if(DG.view==='paper'){ const f=document.getElementById('dgcsv'), ta=document.getElementById('dgrows'), chk=document.getElementById('dgchk');
     const upd=()=>{ const rows=dgParseRows(ta.value), t=(DG.list||[]).find(x=>(document.getElementById('dgform').value||'').startsWith(x.test+'-')), L=t?t.length:0;
       chk.textContent=rows.length?`${rows.length} students found. `+rows.filter(r=>L&&r.ans.length!==L).map(r=>`${r.name} has ${r.ans.length} answers (expected ${L})`).join('; '):''; };
@@ -236,16 +329,24 @@ function dgRender(){
     if(f) f.onchange=()=>{ const r=new FileReader(); r.onload=()=>{ ta.value=String(r.result||''); upd(); }; if(f.files[0]) r.readAsText(f.files[0]); }; }
 }
 function dgTick(){ const el=document.getElementById('dgclock'); if(!el||DG.view!=='play') return; const left=Math.max(0,DG.deadline-Date.now()); el.textContent='⏱ '+Math.floor(left/60000)+':'+String(Math.floor(left/1000)%60).padStart(2,'0'); el.className=left<300000?'dglow':''; if(left<=0){ clearInterval(DG.timer); dgSend(DG.picked||'',true); } }
+/* The report, with earlier attempts of the same test on this device for the progress section. */
+function dgFetchRep(m){ const me=(DG.mine||[]).find(x=>x.id===m.id)||m, prev=(DG.mine||[]).filter(x=>x.id!==m.id&&(x.test&&me.test?x.test===me.test:(x.title===me.title&&String(x.cls)===String(me.cls)))&&String(x.name||'').toLowerCase()===String(me.name||'').toLowerCase()).slice(-5).map(x=>({id:x.id,secret:x.secret}));
+  return api('diagReport',{id:m.id,secret:m.secret,prev}); }
 async function dgSend(ans,timeUp){
   if(DG.busy) return; DG.busy=true; DG.err=''; dgRender();
   const j=await api('diagNext',{id:DG.att.id,secret:DG.att.secret,n:DG.q.n,ans,timeUp:!!timeUp}); DG.busy=false;
   if(!j.ok){ DG.err=j.msg||'Could not save. Check your internet and press Next again.'; dgRender(); return; }
-  if(j.done){ clearInterval(DG.timer); DG.view='rep'; DG.rep=null; DG.fromCls=false; DG.repMode='student'; dgRender(); const r=await api('diagReport',{id:DG.att.id,secret:DG.att.secret}); DG.rep=r.ok?r:null; if(!r.ok) DG.err=r.msg; dgRender(); return; }
-  DG.hist=(DG.hist||[]).concat([ans?'a':'s']); DG.savedAt=Date.now(); setTimeout(()=>{ if(DG.view==='play') dgRender(); },1900);
-  DG.q=j.q; DG.picked=null; dgRender(); const ov=document.getElementById('diagov'); if(ov) ov.scrollTop=0;
+  if(j.done){ clearInterval(DG.timer); DG.rep=null; DG.fromCls=false; DG.repMode='student'; DG.cheer='';
+    DG.badge={name:DG.name,cls:DG.test.cls,title:DG.test.title,date:new Date().toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}),level:''}; DG.view='badge'; dgRender();
+    const r=await dgFetchRep(DG.att); DG.rep=r.ok?r:null; if(!r.ok){ DG.err=r.msg; DG.view='rep'; } else DG.badge.level=r.level; dgRender(); return; }
+  DG.hist=(DG.hist||[]).concat([ans?'a':'s']); DG.savedAt=Date.now(); setTimeout(()=>{ if(DG.view==='play'){ DG.cheer=''; dgRender(); } },1900);
+  const tot=j.q.total, k=[1,2,3].find(k=>j.q.n-1===Math.round((tot-1)*k/4)); DG.cheer=k?(dgYoung()?['🌳 You reached the Mango grove! Keep climbing.','🌉 Half way! You crossed the River bridge.','🏔 Windy ridge! The summit is close.'][k-1]:['A quarter done. Steady and careful!','Half way there. Keep going!','Three quarters done. Nearly at the top!'][k-1]):'';
+  dgSetQ(j.q); dgRender(); const ov=document.getElementById('diagov'); if(ov) ov.scrollTop=0;
 }
 document.addEventListener('click',async e=>{
   const open=e.target.closest('[data-diag]'); if(open){ e.preventDefault(); diagOpen(open.getAttribute('data-diag')||''); return; }
+  if(e.target.closest('#diagov [data-buy],#diagov [data-sample]')){ diagClose(); return; }
+  const hh=e.target.closest('#diagov [data-hot]'); if(hh&&DG.view==='play'){ DG.tapI=Number(hh.dataset.hot); dgRender(); return; }
   const b=e.target.closest('#diagov [data-dg]'); if(!b) return; const a=b.dataset.dg;
   if(a==='close'){ diagClose(); return; }
   if(a==='home'){ DG.view='home'; DG.err=''; dgRender(); return; }
@@ -255,16 +356,21 @@ document.addEventListener('click',async e=>{
     const key='dg-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
     const j=await api('diagStart',{test:DG.test.test,name:nm,key,group:g?g.value:''}); DG.busy=false;
     if(!j.ok){ DG.err=j.msg; dgRender(); return; }
-    DG.att={id:j.id,secret:j.secret}; DG.q=j.q; DG.picked=null; DG.view='play'; DG.hist=[]; DG.savedAt=0; DG.deadline=Date.now()+j.minutes*60000;
-    DG.mine=(DG.mine||[]).concat([{id:j.id,secret:j.secret,name:nm,title:DG.test.title,cls:DG.test.cls}]).slice(-20); dgSave();
+    DG.att={id:j.id,secret:j.secret}; dgSetQ(j.q); DG.view='play'; DG.hist=[]; DG.savedAt=0; DG.cheer=''; DG.focusNum=0; DG.deadline=Date.now()+j.minutes*60000;
+    if(!j.resume) DG.mine=(DG.mine||[]).concat([{id:j.id,secret:j.secret,name:nm,title:DG.test.title,cls:DG.test.cls,test:DG.test.test}]).slice(-20); dgSave();
     clearInterval(DG.timer); DG.timer=setInterval(dgTick,1000); dgRender(); return; }
   if(a==='opt'){ DG.picked=b.dataset.a; dgRender(); return; }
   if(a==='mode'){ DG.repMode=b.dataset.m; dgRender(); return; }
   if(a==='savecover'){ const sc=dgSchool(); sc.school=(document.getElementById('dgsch').value||'').trim().slice(0,80); sc.teacher=(document.getElementById('dgtch').value||'').trim().slice(0,60); try{ localStorage.setItem('sopaan-diag-school',JSON.stringify(sc)); }catch(e){} dgRender(); return; }
-  if(a==='next'){ if(DG.picked) dgSend(DG.picked); return; }
+  if(a==='next'){ if(dgReady()) dgSend(dgAnswer()); return; }
+  if(a==='up'||a==='down'){ const p=Number(b.dataset.p), t=a==='up'?p-1:p+1; if(t<0||t>=DG.ord.length) return; [DG.ord[p],DG.ord[t]]=[DG.ord[t],DG.ord[p]]; DG.touched=true; dgRender(); const nb=document.querySelector(`#diagov [data-dg="${a}"][data-p="${t}"]`)||document.querySelector(`#diagov [data-p="${t}"]`); if(nb) nb.focus(); return; }
+  if(a==='ml'){ const i=Number(b.dataset.i); DG.ml=DG.ml===i?null:i; dgRender(); return; }
+  if(a==='mr'){ const j=Number(b.dataset.j); let i=DG.ml; if(i==null){ i=DG.pair.findIndex(x=>x==null); if(i<0) return; } DG.pair=DG.pair.map(x=>x===j?null:x); DG.pair[i]=j; DG.ml=DG.pair.findIndex(x=>x==null); if(DG.ml<0) DG.ml=null; dgRender(); return; }
+  if(a==='seerep'){ if(DG.rep){ DG.view='rep'; dgRender(); const ov=document.getElementById('diagov'); if(ov) ov.scrollTop=0; } return; }
+  if(a==='badgepng'){ dgBadgePng(); return; }
   if(a==='skip'){ dgSend(''); return; }
   if(a==='print'){ document.body.classList.add('dgprint'); window.print(); setTimeout(()=>document.body.classList.remove('dgprint'),500); return; }
-  if(a==='myrep'){ const m=(DG.mine||[]).find(x=>x.id===b.dataset.id); DG.view='rep'; DG.rep=null; DG.fromCls=false; dgRender(); const r=await api('diagReport',{id:m.id,secret:m.secret}); if(r.ok) DG.rep=r; else { DG.view='home'; DG.err=r.msg; } dgRender(); return; }
+  if(a==='myrep'){ const m=(DG.mine||[]).find(x=>x.id===b.dataset.id); DG.view='rep'; DG.rep=null; DG.fromCls=false; dgRender(); const r=await dgFetchRep(m); if(r.ok) DG.rep=r; else { DG.view='home'; DG.err=r.msg; } dgRender(); return; }
   if(a==='cls'){ DG.view='cls'; DG.cls=null; DG.clsName=b.dataset.g; DG.clsKey={test:b.dataset.t,group:b.dataset.g}; dgRender(); const r=await api('diagClass',DG.clsKey); if(r.ok) DG.cls=r; else { DG.view='home'; DG.err=r.msg; } dgRender(); return; }
   if(a==='srep'){ e.preventDefault(); const r=await api('diagReport',{id:b.dataset.id}); if(r.ok){ DG.rep=r; DG.view='rep'; DG.fromCls=true; dgRender(); } return; }
   if(a==='backcls'){ DG.view='cls'; dgRender(); return; }
@@ -281,7 +387,8 @@ document.addEventListener('click',async e=>{
     const url=URL.createObjectURL(new Blob([u],{type:'application/pdf'})), l=document.createElement('a'); l.href=url; l.download=j.name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(()=>URL.revokeObjectURL(url),4000); return; }
 });
 document.addEventListener('change',e=>{ if(e.target&&e.target.id==='dglogo'&&e.target.files[0]){ const f=e.target.files[0]; const img=new Image(), rd=new FileReader(); rd.onload=()=>{ img.onload=()=>{ const c=document.createElement('canvas'), k=Math.min(1,160/Math.max(img.width,img.height)); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k); c.getContext('2d').drawImage(img,0,0,c.width,c.height); const sc=dgSchool(); sc.logo=c.toDataURL('image/png'); try{ localStorage.setItem('sopaan-diag-school',JSON.stringify(sc)); }catch(err){} dgRender(); }; img.src=rd.result; }; rd.readAsDataURL(f); } });
-window.addEventListener('keydown',e=>{ if(DG.view!=='play'||document.getElementById('diagov')?.style.display!=='block') return; const k=e.key.toUpperCase(); if('ABCD'.includes(k)&&k.length===1&&!e.target.closest('input,textarea')){ DG.picked=k; dgRender(); } });
+window.addEventListener('keydown',e=>{ if(DG.view!=='play'||document.getElementById('diagov')?.style.display!=='block') return; const hh=e.target.closest&&e.target.closest('[data-hot]'); if(hh&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); DG.tapI=Number(hh.dataset.hot); dgRender(); const g=document.querySelector(`#diagov [data-hot="${DG.tapI}"]`); if(g) g.focus(); return; }
+  if(DG.q&&(DG.q.type||'mcq')!=='mcq') return; const k=e.key.toUpperCase(); if('ABCD'.includes(k)&&k.length===1&&!e.target.closest('input,textarea')){ DG.picked=k; dgRender(); } });
 if(/^#diagnostic/.test(location.hash)) setTimeout(()=>diagOpen((location.hash.split('=')[1]||'')),300);
 
 (function(){ const st=document.createElement('style'); st.textContent=`
@@ -324,8 +431,8 @@ if(/^#diagnostic/.test(location.hash)) setTimeout(()=>diagOpen((location.hash.sp
 .dgrh{display:flex;justify-content:space-between;align-items:center;background:#16264A;color:#F4EFDF;border-radius:12px;padding:10px 14px}
 .dgclsb{background:#C79A3E;color:#16264A;border-radius:8px;padding:4px 10px;font-size:11px;font-weight:800}.dgclsb b{font-size:20px}
 .dgsoft{color:#655D4C;font-size:13px}
-.dg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:10px}
-.dg3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:10px}
+.dg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px;margin-top:10px}
+.dg3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px;margin-top:10px}
 .dgbox{border:1.5px solid #E4DCC8;border-radius:12px;padding:12px 14px}.dgbox h4{margin-top:0}
 .dglvl{font-size:19px;font-weight:800}.dgbig{font-size:30px;font-weight:800;color:#16264A}.dgbig small{font-size:15px;color:#999}
 .dgstars{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.dgstars span{background:#E1F2E7;color:#2E6B47;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:700}
@@ -335,7 +442,7 @@ if(/^#diagnostic/.test(location.hash)) setTimeout(()=>diagOpen((location.hash.sp
 .dgqg{display:grid;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:4px}.dgqg span{border-radius:6px;padding:4px 0;text-align:center;font-weight:700;font-size:12px}
 .dgskx{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dgsk{border:1px solid #E6E1D6;border-radius:10px;padding:10px 12px;font-size:13.5px}.dgskh{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:4px}.dgqs{margin:6px 0;grid-template-columns:repeat(auto-fill,minmax(26px,1fr))}
 .dgplan{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dgwk{background:#FBF7EE;border:1px solid #EBDDBE;border-radius:10px;padding:10px 12px;font-size:13.5px}.dgwk ul{margin:6px 0 0;padding-left:18px}.dgwk li{margin:3px 0}
-.dgqt td{font-size:12.5px;vertical-align:top}.dgqt tr.r td:nth-child(5){color:#8A3B1F}.dgqt tr.g td:nth-child(5){color:#2E6B47}.dgqt tr.n td:nth-child(5){color:#777}
+.dgqt td{font-size:12.5px;vertical-align:top}.dgqt{min-width:520px}.dgqt tr.r td:nth-child(5){color:#8A3B1F}.dgqt tr.g td:nth-child(5){color:#2E6B47}.dgqt tr.n td:nth-child(5){color:#777}
 @media(max-width:640px){.dgskx,.dgplan{grid-template-columns:1fr}}
 .dgqg .g{background:#E1F2E7;color:#2E6B47}.dgqg .r{background:#F9ECE7;color:#8A3B1F}.dgqg .n{background:#eee;color:#777}
 .dgheat{border-collapse:collapse;width:100%;font-size:12px}.dgheat th{background:#16264A;color:#fff;padding:5px;font-weight:600}.dgheat td{border:1px solid #fff;padding:4px 5px;text-align:center}.dgheat td.nm{text-align:left;background:#f7f7f7;font-weight:600}
@@ -344,6 +451,33 @@ if(/^#diagnostic/.test(location.hash)) setTimeout(()=>diagOpen((location.hash.sp
 .dgdot.a{background:#1F3B6B}.dgdot.s{background:#fff;border:2px solid #B07D1E;box-sizing:border-box}.dgdot.c{background:#C79A3E;box-shadow:0 0 0 3px #F6EBD3}
 .dgsaved{display:inline-block;margin-left:10px;background:#E1F2E7;color:#2E6B47;border-radius:99px;padding:1px 10px;font-size:13px;font-weight:700}
 .dgsplit{display:block}
+.dgkinds{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.dgkinds span{background:#E7F1FB;color:#1F3B6B;border-radius:99px;padding:4px 10px;font-size:13px;font-weight:600}
+.dgnotime{background:#E1F2E7;color:#2E6B47;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700}
+.dgjour{background:#fff;border:1px solid #E4DCC8;border-radius:14px;padding:6px 10px 6px;margin:4px 0 12px}.dgjour svg{display:block;width:100%;height:auto}
+.dgjl{display:flex;justify-content:space-between;font-size:12.5px;color:#655D4C;font-weight:600}
+.dgclimber{animation:dghop .5s ease-out}@keyframes dghop{0%{translate:0 -12px}60%{translate:0 2px}100%{translate:0 0}}
+.dgcheer{background:linear-gradient(90deg,#FFF3D6,#E8F1E4);border:1px solid #E8D29C;color:#5A4410;border-radius:12px;padding:10px 14px;margin:0 0 12px;font-weight:700;animation:dgpop .4s ease-out}
+@keyframes dgpop{0%{transform:scale(.92);opacity:0}100%{transform:scale(1);opacity:1}}
+.dgin{animation:dgslide .28s ease-out}@keyframes dgslide{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
+.dghow{font-size:13.5px;color:#1F3B6B;font-weight:700;margin:14px 0 8px}
+.dgnum{display:flex;align-items:center;gap:10px}.dgnum input{font-size:24px;font-weight:700;width:min(240px,70%);padding:10px 14px;border:2px solid #9AA6BD;border-radius:12px;color:#16264A;font-variant-numeric:tabular-nums}.dgnum input:focus{outline:3px solid #C79A3E;border-color:#1F3B6B}.dgunit{font-size:18px;font-weight:700;color:#655D4C}
+.dgtapfig .dghot{cursor:pointer;outline:none}.dgtapfig .dghot .hb{transition:fill .15s,stroke .15s}.dgtapfig .dghot:hover .hb{fill:#F3F7FC}.dgtapfig .dghot:focus-visible .hb{stroke:#C79A3E;stroke-width:3}
+.dgtapfig .dghot.on .hb{fill:#FFF3D6!important;stroke:#1F3B6B!important;stroke-width:4!important}
+.dgord{list-style:none;margin:0;padding:0;display:grid;gap:8px}.dgord li{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #E4DCC8;border-radius:12px;padding:8px 10px;min-height:48px}
+.dgordn{flex:none;width:28px;height:28px;border-radius:50%;background:#1F3B6B;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}.dgordt{flex:1;font-size:16px;font-weight:600}
+.dgmv{flex:none;width:44px;height:40px;border:1.5px solid #C9D3E3;background:#E7F1FB;color:#1F3B6B;border-radius:10px;font-size:15px;cursor:pointer}.dgmv:disabled{opacity:.3;cursor:default}
+.dgend{font-size:12.5px;color:#655D4C;font-weight:700;margin:6px 2px;text-transform:uppercase;letter-spacing:.06em}
+.dgmatch{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dgmatch>div{display:grid;gap:8px;align-content:start}
+.dgml,.dgmr{position:relative;text-align:left;border:2px solid #E4DCC8;background:#fff;border-radius:12px;padding:10px 12px;min-height:48px;font-size:15.5px;cursor:pointer;color:#211E1A}
+.dgml.sel{border-color:#C79A3E;background:#FFF8E5;box-shadow:0 0 0 3px #F6EBD3}.dgmr i{position:absolute;top:-8px;right:-8px;color:#fff;font-style:normal;font-weight:800;font-size:12px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.dgtally{text-decoration:line-through;text-decoration-thickness:2px;letter-spacing:1px}
+.dgbadgecard{position:relative;overflow:hidden}.dgbadge svg{width:min(300px,80vw);height:auto;animation:dgpop .6s ease-out}
+.dgconf i{position:absolute;top:-12px;width:8px;height:14px;border-radius:2px;animation:dgfall 2.4s ease-in 1 forwards;opacity:.9}@keyframes dgfall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(520px) rotate(540deg);opacity:0}}
+.dgmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.dgtile{border:2px solid;border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;font-size:13px}.dgtile b{font-size:13.5px}
+.dgst{color:#E0A800;font-size:20px;letter-spacing:2px}.dgst i{color:#DDD6C6;font-style:normal}
+.dgprog2{border:1.5px solid #C9D3E3;background:#F5F8FD;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:13.5px}.dgprog2 b{color:#16264A;font-size:14.5px}
+@media(prefers-reduced-motion:reduce){.dgclimber,.dgcheer,.dgin,.dgbadge svg{animation:none}.dgconf{display:none}}
+@media(max-width:520px){.dgwide{display:none}.dgmatch{gap:6px}.dgml,.dgmr{font-size:14px;padding:8px}.dgq{padding:14px}}
 .dgpassbox{background:#FBF9F4;border:1px solid #E4DCC8;border-radius:16px;padding:16px 18px;margin-bottom:14px;font-size:16px;line-height:1.65}
 .dgpassbox b{display:block;font-family:Fraunces,Georgia,serif;font-size:19px;color:#16264A;margin-bottom:6px}
 @media(min-width:900px){.dgsplit{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;align-items:start}.dgpassbox{position:sticky;top:64px;max-height:calc(100vh - 100px);overflow:auto;margin:0}}
