@@ -1664,8 +1664,8 @@ function examSec(){ const ps=catalog||[]; if(!ps.length) return '';
    <div class="exgrid">${L.map(x=>`<button type="button" class="excard" style="--ac:${x.c}" data-pop="b:${x.k}"><span class="exic">${EXAMICON[x.k]||x.l.slice(0,2)}</span><b>${esc(x.l)}</b><span>${esc(x.d)}</span><em>${x.n} program${x.n>1?'s':''} →</em></button>`).join('')}
 </div></section>`; }
 function diagSec(){ return `<section class="wrap psec" id="diagnostic" aria-labelledby="dgh"><div style="background:#16264A;color:#F4EFDF;border-radius:20px;padding:clamp(20px,4vw,34px);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;align-items:center">
- <div><span class="kick" style="color:#E0C27F">Free diagnostic test · Classes 3 to 10</span><h2 id="dgh" class="ph2" style="color:#F4EFDF;margin:6px 0 10px">Find out exactly where your child stands</h2>
- <p style="color:#E8E1CF;margin:0 0 14px">Maths, Science and English. The test adapts to your child, shows what is secure and what needs work, and names the exact misconceptions behind wrong answers. Get an instant report with charts and next steps, or download the paper booklet.</p>
+ <div><span class="kick" style="color:#E0C27F">Free diagnostic test · Classes 3 to 10 and CUET</span><h2 id="dgh" class="ph2" style="color:#F4EFDF;margin:6px 0 10px">Find out exactly where your child stands</h2>
+ <p style="color:#E8E1CF;margin:0 0 14px">Maths, Science, English and Computational Thinking, plus a CUET (UG) readiness test in English and the General Test. The test adapts to your child, shows what is secure and what needs work, and names the exact misconceptions behind wrong answers. Get an instant report with charts and next steps, or download the paper booklet.</p>
  <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn sgold" type="button" data-diag="">Take the free test</button><button class="btn ghost" type="button" data-diag="" style="color:#F4EFDF;border-color:#E0C27F">Booklets for schools</button></div></div>
  <ul style="margin:0;padding-left:18px;line-height:1.7;color:#F4EFDF"><li>Adaptive: harder after a right answer, easier after a wrong one</li><li>A fresh paper every time</li><li>Skills, topics, levels and misconceptions</li><li>Student and class reports as PDF</li><li>Teachers: upload paper answers, get class reports</li></ul></div></section>`; }
 function homeView(){
@@ -2636,6 +2636,6 @@ if(!REF) (async()=>{ const j=await api('catalog'); if(j.ok){ catalog=j.programs;
   deepLink(); } })();
 if(token&&!REF){ refresh().then(startPolling); }
 </script>
-<script src="diag-module.js?v=6"></script>
+<script src="diag-module.js?v=7"></script>
 </body>
 </html>
