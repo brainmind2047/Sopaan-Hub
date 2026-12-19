@@ -496,6 +496,22 @@ td{padding:12px 14px;border-bottom:1px solid #EFE8D6;vertical-align:middle}
 .snav .crest{background:linear-gradient(135deg,#4F46E5,#7C3AED);color:#fff;font-family:var(--ejak)}
 .snav .slinks a{color:#334155!important;font-family:var(--ejak);font-weight:600;font-size:15px;border-radius:8px;padding:8px 10px}
 .snav .slinks a:hover{background:var(--epl);color:var(--ep)!important}
+.parthd+section.psec{padding-top:16px}
+#how .howtop{grid-template-columns:1fr;margin-bottom:18px;max-width:820px}
+#how .hows li{padding:16px}
+#how .vgal{max-width:none;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:12px 22px;align-items:start;margin-top:28px}
+#how .vgtop{grid-column:1/-1;text-align:left}
+#how .vgal .vidbox{grid-column:1;grid-row:2;margin:0;max-width:none}
+#how .vgnow{grid-column:1;grid-row:3;text-align:left;margin:0}
+#how .vgrow{grid-column:2;grid-row:2/4;display:flex;flex-direction:column;gap:6px;margin:0;max-height:440px;overflow-y:auto;padding-right:4px}
+#how .vgclip{flex-direction:row;align-items:center;gap:10px;padding:5px}
+#how .vgth{flex:none;width:112px}
+#how .vgpl{width:26px;height:26px;font-size:11px}
+#how .vgnote{display:none}
+#how .vfollow{grid-column:1/-1;margin-top:6px}
+@media (max-width:640px){#how .hows{grid-template-columns:1fr 1fr;gap:10px}#how .hows li{padding:12px;gap:4px}#how .hows .hn{width:32px;height:32px;font-size:16px;margin-bottom:2px}#how .hows b{font-size:15.5px}#how .hows li>span:last-child{font-size:13px;line-height:1.4}#how .plead{font-size:15.5px}}
+@media (max-width:900px){#how .vgal{grid-template-columns:1fr}#how .vgrow{grid-column:1;grid-row:auto;flex-direction:row;max-height:none;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory}#how .vgrow li{flex:0 0 min(70%,260px);scroll-snap-align:start}#how .vgclip{flex-direction:column;align-items:stretch}#how .vgth{width:auto}}
+
 .partnav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:22px;margin-bottom:4px}
 .partnav a{display:flex;align-items:center;gap:10px;text-decoration:none;background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:12px 14px;color:#1E293B;font-weight:700;font-size:14.5px;line-height:1.25;transition:border-color .15s,transform .15s}
 .partnav a:hover,.partnav a:focus-visible{border-color:#6D28D9;transform:translateY(-2px);outline:none}
@@ -1716,7 +1732,7 @@ function homeView(){
   <section class="wrap psec" id="programs" aria-labelledby="pwo"><div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:18px"><div><span class="kick">Browse by subject</span><h2 id="pwo" class="ph2">${ps.length?ps.length+' programs in '+DRAWERS.filter(([k])=>k!=='exam'&&progsIn(k).length).length+' subjects':'Our programs'}</h2></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px"><span style="color:var(--soft);font-size:15px">Pick a subject to see every program, board and class.</span>${vlink('our-programs','Watch: all our programs')}</div></div><div class="dgrid">${ps.length?tiles():loading()}</div></section>
   ${examReadySec()}
   ${partHead(2)}
-  <section class="wrap psec" id="how" aria-labelledby="hiw"><div class="howtop"><div><span class="kick">How Sopaan works</span><h2 id="hiw" class="ph2">Every chapter, the same four steps</h2><p class="plead" style="margin-top:14px;color:var(--soft)">From the first idea to the final report, each chapter climbs the same staircase, so students always know where they are and what comes next.</p></div><div class="pimg wide"><img src="img/learn-board.jpg" alt="A young student at a chalkboard full of maths and physics formulas" loading="lazy"></div></div><ol class="hows">${how.map(([t,d],i)=>`<li><span class="hn">${i+1}</span><b>${t}</b><span>${d}</span></li>`).join('')}</ol>${videoBlock()}</section>
+  <section class="wrap psec" id="how" aria-labelledby="hiw"><div class="howtop"><div><h2 id="hiw" class="ph2">Every chapter, the same four steps</h2><p class="plead" style="margin-top:14px;color:var(--soft)">From the first idea to the final report, each chapter climbs the same staircase, so students always know where they are and what comes next.</p></div></div><ol class="hows">${how.map(([t,d],i)=>`<li><span class="hn">${i+1}</span><b>${t}</b><span>${d}</span></li>`).join('')}</ol>${videoBlock()}</section>
   ${hubSec()}${reportSec()}
   ${partHead(3)}
   <section class="pband" id="ways" aria-labelledby="wtl"><div class="wrap psec"><div style="text-align:center;max-width:640px;margin:0 auto 28px"><span class="kick">Two ways to learn</span><h2 id="wtl" class="ph2">Choose how you want to learn</h2><p style="color:var(--soft);font-size:16.5px">Both include the full course for your program. Live classes add a teacher who plans, teaches and follows up.</p></div><div class="vfeat"><div class="vfcopy"><span class="kick">See a live class</span><h3 class="vgh" style="text-align:left">One-to-one, with a teacher who follows up</h3><p>Join in one tap with a shared whiteboard. Your timetable, homework, doubts, class notes and parent reports all live in one place.</p></div><div class="vidbox vfvid"><video src="video/live-classes.mp4" poster="video/live-classes-poster.jpg" controls playsinline preload="none" aria-label="Live classes video, 43 seconds"></video></div></div>
