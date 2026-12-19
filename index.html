@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brain &amp; Mind Academy · Sopaan · SAT, ACT, IB, AP, IGCSE, A Level, CBSE, JEE, NEET, CUET and Olympiads</title>
 <meta name="description" content="Online courses and live one-to-one classes for SAT, PSAT, ACT, IB Maths (AA and AI, SL and HL), AP, IGCSE, A Level, CBSE, JEE, NEET, CUET and Olympiads (Senior KG to Class 10): theory, practice, timed tests with score estimates, homework and parent reports. Try a free demo lesson. Brain &amp; Mind Academy · Sopaan.">
-<meta name="keywords" content="SAT prep, PSAT prep, ACT prep, IB Maths AA, IB Maths AI, IB Math HL, IB Math SL, AP Calculus, AP Statistics, IGCSE Maths, A Level Maths, CBSE Maths, JEE Main, online tutor, live classes">
+<meta name="keywords" content="SAT prep, PSAT prep, ACT prep, IB Maths AA, IB Maths AI, IB Math HL, IB Math SL, AP Calculus, AP Statistics, IGCSE Maths, A Level Maths, CBSE Maths, JEE Main, JEE Advanced, online tutor, live classes">
 <link rel="canonical" href="https://brainmind2047.github.io/Sopaan-Hub/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Brain &amp; Mind Academy · Sopaan">
 <meta property="og:title" content="One complete learning hub, one step at a time">
@@ -811,7 +811,7 @@ const IC={
  mind:'<path d="M8 21V3M16 21V3M8 7h8M8 12h8M8 17h8"/><path d="M19 3l.8 1.6 1.7.3-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.3z"/>'};
 const DRAWERS=[
  ['math','Mathematics','SAT, PSAT & ACT, CBSE, JEE, US Common Core, IB, MYP, AP, IGCSE, A Level and more','#A87A22'],
- ['jee','JEE Main (IIT, NIT, IIIT)','Class 11–12 Physics, Chemistry and Maths for JEE Main and Boards: 20 years of JEE Main questions, chapter practice and full PCM packs. JEE Main is the exam for NITs and IIITs and the first stage for IITs','#1D4ED8'],
+ ['jee','JEE Main & Advanced (IIT, NIT, IIIT)','JEE Advanced for IITs (both papers, all three question types, partial marking), plus Class 11–12 Physics, Chemistry and Maths for JEE Main and Boards: 20 years of JEE Main questions, chapter practice and full PCM packs','#1D4ED8'],
  ['neet','NEET (UG)','Physics, Chemistry and Biology: 33 NCERT units with notes, NEET-style practice and unit tests, plus 10 full 720-mark mock tests','#2F7D5B'],
  ['oly','Olympiads','Senior KG to Class 10: Maths, Science, English, Reasoning and Cyber, with chapter practice in three levels and 10 mock tests per class, plus IOQM for Classes 8–12','#C2410C'],
  ['jr','Juniors','Grades 3–5 (Class 3–5): Maths Worlds games, practice sheets for every chapter and Puzzle Park · US Common Core and CBSE','#E0782B'],
@@ -872,7 +872,7 @@ function boardOf(p){ const id=p.id||'', b=p.board||'', n=(p.name||'')+' '+b;
   return 'more'; }
 function subOf(p,k){ const n=p.name;
   if(k==='mind') return 'Reasoning & Aptitude';
-  if(k==='jee') return /PCM/.test(p.id||'')?'PCM packs':((p.board||'').match(/Class 1[12]/)||['Class 11–12'])[0];
+  if(k==='jee') return p.id==='JEE-ADV'?'JEE Advanced':/PCM/.test(p.id||'')?'PCM packs':((p.board||'').match(/Class 1[12]/)||['Class 11–12'])[0];
   if(k==='oly') return /IOQM/.test(p.id||'')?'IOQM · Classes 8–12':((p.board||'').split(' · ')[1]||'Olympiads');
   if(k==='neet') return {'Subjects':'Subjects','Mock tests':'Full mock tests','Bundle':'Complete pack'}[(p.board||'').split(' · ')[1]]||'Subjects';
   if(k==='exam') return examCat(p);
@@ -883,7 +883,7 @@ function subOf(p,k){ const n=p.name;
   if(k==='sat') return /^ACT/.test(p.id||'')?'ACT':/^PSAT/.test(p.id||'')?'PSAT/NMSQT':/Plan/i.test(n)?'SAT · Learning plan':'SAT · Full-length tests';
   if(k==='ib') return /\bAA\b/.test(n)?'Analysis & Approaches':'Applications & Interpretation';
   return ''; }
-const SUBORDER=['PCM packs','Senior KG','Class 1','Class 2','Class 3','Class 4','Class 5','Class 6','Class 7','Class 8','IOQM · Classes 8–12','Complete pack','Subjects','Full mock tests','Core papers','Science','Commerce','Humanities','Stream bundles','PG subjects','Grade 3 · Class 3','Grade 4 · Class 4','Grade 5 · Class 5',...EXAMCATS,'Physics + Chemistry + Maths packs','Class 11','Class 12','SAT · Learning plan','SAT · Full-length tests','PSAT/NMSQT','ACT','Classes 6 to 8','Class 9','Class 10','Classes 11 and 12','Analysis & Approaches','Applications & Interpretation',''];
+const SUBORDER=['JEE Advanced','PCM packs','Senior KG','Class 1','Class 2','Class 3','Class 4','Class 5','Class 6','Class 7','Class 8','IOQM · Classes 8–12','Complete pack','Subjects','Full mock tests','Core papers','Science','Commerce','Humanities','Stream bundles','PG subjects','Grade 3 · Class 3','Grade 4 · Class 4','Grade 5 · Class 5',...EXAMCATS,'Physics + Chemistry + Maths packs','Class 11','Class 12','SAT · Learning plan','SAT · Full-length tests','PSAT/NMSQT','ACT','Classes 6 to 8','Class 9','Class 10','Classes 11 and 12','Analysis & Approaches','Applications & Interpretation',''];
 const ico=(k,c)=>`<span class="dic" style="--ac:${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg></span>`;
 function inDrawer(p,k){ if(k==='jr') return jrShow(p); if(isJr(p)) return false; if(k==='exam') return isExam(p); const inc=(p.incl||[]).map(id=>(catalog||[]).find(x=>x.id===id)).filter(Boolean); return inc.length? inc.some(x=>subjOf(x)===k) : subjOf(p)===k; }
 function progsIn(k){ const l=(catalog||[]).filter(p=>inDrawer(p,k)); l.sort((x,y)=>(cbseClass(x)+((x.incl||[]).length?1000:0))-(cbseClass(y)+((y.incl||[]).length?1000:0))); return l; }
@@ -892,7 +892,7 @@ const TDECO={jee:['⚙️','🧲','∫'],neet:['🩺','🧬','⚗️'],oly:['�
 function tiles(){ return DRAWERS.map(([k,label,sub,c])=>{ const l=progsIn(k);
   if(!l.length) return `<div class="dtile dsoon dt-${k}" style="--ac:${c}">${ico(k,c)}<span class="dtt">${label}</span><span class="dts">${sub}</span><span class="dtm"><span class="pill p-gold">Coming soon</span></span></div>`;
   const sh=sheetsOf(l);
-  const tags= k==='math'? BOARDS.filter(([bk])=>l.some(p=>inBoard(p,bk))).map(([,bl])=>`<span>${bl.replace(' & Pre-calculus','').replace('College, Ontario & more','College & more')}</span>`).join('') : (k==='jr'?[...new Set(l.map(p=>subOf(p,'jr').split(' · ')[0]))]:k==='oly'?['Senior KG–Class 2','Classes 3–10','IOQM']:k==='neet'?['Physics','Chemistry','Biology','Full mocks']:k==='jee'?['Class 11','Class 12','PCM packs']:k==='mind'?['SSC','Banking','Railways','CAT']:k==='exam'?EXAMCATS.filter(c=>l.some(p=>examCat(p)===c)):[...new Set(l.map(bLabel))]).map(b=>`<span>${esc(b)}</span>`).join('');
+  const tags= k==='math'? BOARDS.filter(([bk])=>l.some(p=>inBoard(p,bk))).map(([,bl])=>`<span>${bl.replace(' & Pre-calculus','').replace('College, Ontario & more','College & more')}</span>`).join('') : (k==='jr'?[...new Set(l.map(p=>subOf(p,'jr').split(' · ')[0]))]:k==='oly'?['Senior KG–Class 2','Classes 3–10','IOQM']:k==='neet'?['Physics','Chemistry','Biology','Full mocks']:k==='jee'?['JEE Advanced','Class 11','Class 12','PCM packs']:k==='mind'?['SSC','Banking','Railways','CAT']:k==='exam'?EXAMCATS.filter(c=>l.some(p=>examCat(p)===c)):[...new Set(l.map(bLabel))]).map(b=>`<span>${esc(b)}</span>`).join('');
   return `<button type="button" class="dtile dt-${k}" style="--ac:${c}" data-dopen="${k}" aria-haspopup="dialog">${k==='jr'?'<span class="jrbadge">NEW · Ages 8–11</span><span class="jrdeco" aria-hidden="true"><i>🎈</i><i>⭐</i><i>🧩</i></span>':(TDECO[k]?`<span class="tdeco" aria-hidden="true">${TDECO[k].map(e=>`<i>${e}</i>`).join('')}</span>`:'')}<span class="tshine" aria-hidden="true"></span>${k==='jr'?'<span class="dic jric" aria-hidden="true">🧒</span>':ico(k,c)}<span class="dtt">${label}</span><span class="dts">${sub}</span><span class="dtags">${tags}</span><span class="dtm"><b>${l.length}</b> program${l.length>1?'s':''}${sh?` · <b>${sh}</b> ${k==='jr'?'sheets &amp; games':'sheets'}`:''}${(()=>{ const pr=l.map(p=>priceOf(p)).filter(x=>x>0); return pr.length?` · from <b>${money(Math.min(...pr),CUR)}</b>`:''; })()}<span class="dgo">Open<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></span></button>`; }).join(''); }
 /* ===== Prices (₹ India / $ abroad) and buying ===== */
 let PAY={upi:false,card:false};
@@ -1487,7 +1487,7 @@ function wireCareer(){ document.querySelectorAll('[data-chit]').forEach(a=>a.add
   if(!still) CR_T=setInterval(()=>{ if(!hold&&document.getElementById('cring')) crShow((CR_I+1)%CAREER_STAGES.length); },3800); }
 function examStrip(){ if(!(catalog||[]).length) return '';
   const L=[...BOARDS.filter(([k])=>popOk('b:'+k)).map(([k,t])=>['b:'+k,t.replace('College, Ontario & more','College & Ontario')]),
-    ...[['d:jee','JEE Main (IIT, NIT, IIIT)'],['d:neet','NEET (UG)'],['d:oly','Olympiads · KG to Class 10'],['d:cuet','CUET UG & PG'],['d:exam','Exam Ready · past papers'],['d:jr','Juniors · Maths Worlds'],['d:phy','Physics'],['d:chem','Chemistry'],['d:sci','Science'],['d:eng','English'],['d:mind','Logic Ladder · Reasoning']].filter(([k])=>progsIn(k.slice(2)).length),
+    ...[['d:jee','JEE Main & Advanced (IIT, NIT, IIIT)'],['d:neet','NEET (UG)'],['d:oly','Olympiads · KG to Class 10'],['d:cuet','CUET UG & PG'],['d:exam','Exam Ready · past papers'],['d:jr','Juniors · Maths Worlds'],['d:phy','Physics'],['d:chem','Chemistry'],['d:sci','Science'],['d:eng','English'],['d:mind','Logic Ladder · Reasoning']].filter(([k])=>progsIn(k.slice(2)).length),
     ['f:','Free daily reasoning & puzzles']];
   if(L.length<4) return '';
   return `<div class="xstrip" aria-label="Exams and subjects">${mqRow(L.map(([k,t])=>`<button type="button" class="xchip mqc${k[0]==='f'?' free':''}" data-pop="${k}">${esc(t)}</button>`),'Exams and subjects we teach, moving in a loop',2.2)}</div>`; }
