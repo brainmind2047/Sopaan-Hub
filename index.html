@@ -872,7 +872,7 @@ function boardOf(p){ const id=p.id||'', b=p.board||'', n=(p.name||'')+' '+b;
   return 'more'; }
 function subOf(p,k){ const n=p.name;
   if(k==='mind') return 'Reasoning & Aptitude';
-  if(k==='jee') return p.id==='JEE-ADV'?'JEE Advanced':/PCM/.test(p.id||'')?'PCM packs':((p.board||'').match(/Class 1[12]/)||['Class 11–12'])[0];
+  if(k==='jee') return /^JEE-(ADV|MA)$/.test(p.id)?'JEE Advanced':/PCM/.test(p.id||'')?'PCM packs':((p.board||'').match(/Class 1[12]/)||['Class 11–12'])[0];
   if(k==='oly') return /IOQM/.test(p.id||'')?'IOQM · Classes 8–12':((p.board||'').split(' · ')[1]||'Olympiads');
   if(k==='neet') return {'Subjects':'Subjects','Mock tests':'Full mock tests','Bundle':'Complete pack'}[(p.board||'').split(' · ')[1]]||'Subjects';
   if(k==='exam') return examCat(p);
