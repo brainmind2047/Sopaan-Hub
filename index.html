@@ -685,7 +685,7 @@ td{padding:12px 14px;border-bottom:1px solid #EFE8D6;vertical-align:middle}
 /* ====== Paste your Apps Script web app link here (Deploy › Manage deployments › Web app URL, ending in /exec) ====== */
 const API = 'https://script.google.com/macros/s/AKfycbzI7fqI3IJpvMWwmSl2NsjHbw93A9x9nL_Wd-MAPXlBHGv0dmbsA2XQoAZWjqweC4Gh/exec';
 /* ================================================================================================================== */
-const GROUPS_BASE=['Exam Ready','Competitive preparation','CBSE','SAT','PSAT','ACT','Calculus','IB','MYP','AP','A Level','JEE','Physics','Chemistry','US','Mind Lab','Other'];
+const GROUPS_BASE=['Exam Ready','Competitive preparation','Olympiads','CBSE','SAT','PSAT','ACT','Calculus','IB','MYP','AP','A Level','JEE','Physics','Chemistry','US','Mind Lab','Other'];
 let GROUPS=GROUPS_BASE.slice();
 function syncGroups(){ const seen=[...(((typeof D!=='undefined'&&D&&D.programs)||[])),...((typeof catalog!=='undefined'&&catalog)||[])].map(p=>p.group||'Other'); GROUPS=[...GROUPS_BASE,...seen.filter((g,i,a)=>a.indexOf(g)===i&&GROUPS_BASE.indexOf(g)<0)]; }
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
