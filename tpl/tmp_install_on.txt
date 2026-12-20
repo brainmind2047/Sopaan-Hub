@@ -1,4 +1,4 @@
-/** TEMPORARY (Dec 2026): installs A Level Chemistry 9701 sheets with the MCR3U-X1 sheet engine. Run install_all, then delete this block. */
+/** TEMPORARY (Dec 2026): installs Ontario Biology and Physics sheets with the MCR3U-X1 sheet engine. Run install_all, then delete this block. */
 function onInst_(TAG, KEY, SHA) {
   var SRC = 'https://raw.githubusercontent.com/brainmind2047/Sopaan-Hub/main/tpl/' + TAG + '.bin';
   var enc = UrlFetchApp.fetch(SRC + '?v=' + Date.now()).getContent(), out = new Array(enc.length), block = null, bi = -1;
