@@ -21,9 +21,9 @@ function erInst_(TAG, KEY, SHA) {
     if (!left) ['Functions 11', 'MCR3U', 'Grade 11', 'Equivalent Algebraic', 'pp. '].forEach(function (w) { var k = h.split(w).length - 1; if (k) left += w + '×' + k + ' '; });
     var it = f.getFilesByName(id + '.html'); if (it.hasNext()) it.next().setContent(h); else f.createFile(id + '.html', h, MimeType.HTML);
     sc.remove('c_' + id); sc.remove('c_' + id + '_n'); wrote.push(id + ' ' + Math.round(h.length / 1024) + 'KB'); });
-  var sh = tab_('Content Map'), have = {}, maxStep = 0, added = [];
-  values_('Content Map').forEach(function (v, i) { have[String(v[C.ID])] = i + 2; if (String(v[C.PROG]) === PROG) maxStep = Math.max(maxStep, Number(v[C.STEP]) || 0); });
-  B.rows.forEach(function (r) { if (have[r[0]]) { sh.getRange(have[r[0]], C.TITLE + 1).setValue(r[2]); return; } var row = new Array(10).fill(''); maxStep++; row[C.ID] = r[0]; row[C.PROG] = r[1]; row[C.SECTION] = r[3]; row[C.STEP] = maxStep; row[C.TITLE] = r[2]; row[C.TYPE] = r[4]; row[C.DRIVE] = 'Yes'; sh.appendRow(row); added.push(r[0]); });
+  var sh = tab_('Content Map'), have = {}, mx = {}, added = [];
+  values_('Content Map').forEach(function (v, i) { have[String(v[C.ID])] = i + 2; var pg = String(v[C.PROG]); mx[pg] = Math.max(mx[pg] || 0, Number(v[C.STEP]) || 0); });
+  B.rows.forEach(function (r) { if (have[r[0]]) { sh.getRange(have[r[0]], C.TITLE + 1).setValue(r[2]); return; } var row = new Array(10).fill(''); mx[r[1]] = (mx[r[1]] || 0) + 1; row[C.ID] = r[0]; row[C.PROG] = r[1]; row[C.SECTION] = r[3]; row[C.STEP] = mx[r[1]]; row[C.TITLE] = r[2]; row[C.TYPE] = r[4]; row[C.DRIVE] = 'Yes'; sh.appendRow(row); added.push(r[0]); });
   try { sc.remove('catalog'); } catch (e) {}
   try { tourMetaFor_(Object.keys(files)); } catch (e) {}
   var msg = TAG + ': rows added ' + added.length + ' | files ' + wrote.join(', ') + ' | template words left: ' + (left || 'none'); Logger.log(msg); return msg;
