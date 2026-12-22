@@ -829,7 +829,7 @@ const DRAWERS=[
 const BOARDS=[
  ['sat','SAT, PSAT & ACT','Digital SAT, PSAT/NMSQT and ACT: complete courses and full-length practice tests','#B5532E'],
  ['cbse','CBSE','Classes 6 to 12, from Foundation to Board level','#1F3B6B'],
- ['icse','ICSE','Classes 6 to 10 as per the latest CISCE syllabus, with Exam Ready quizzes','#7A2E3B'],
+ ['icse','ICSE & ISC','ICSE Classes 6 to 10 and ISC Classes 11 and 12 as per the latest CISCE syllabus, with Exam Ready quizzes','#7A2E3B'],
  ['jee','JEE Main & Boards','Class 11–12 Maths with 20 years of JEE Main questions, and full PCM packs','#16264A'],
  ['uscc','US Common Core','Grade 8, Algebra 1, Geometry and Algebra 2','#2D6496'],
  ['ib','IB Diploma','Maths AA and AI, at SL and HL','#2E6B47'],
@@ -872,7 +872,7 @@ const BORDER=['CBSE','ICSE','Cambridge','JEE & NEET','IB MYP','IB Diploma','IGCS
 function boardOf(p){ const id=p.id||'', b=p.board||'', n=(p.name||'')+' '+b;
   if(/^JEE-/.test(id)) return 'jee';
   if(p.group==='SAT'||p.group==='ACT'||p.group==='PSAT'||/^(SAT|ACT|PSAT)/.test(id)) return 'sat';
-  if(p.group==='ICSE'||/^ICSE\d/.test(id)) return 'icse';
+  if(p.group==='ICSE'||/^(ICSE|ISC)\d/.test(id)) return 'icse';
   if(p.group==='CBSE'||/^CBSE|^CALC-CBSE/.test(id)) return 'cbse';
   if(p.group==='MYP'||/^MYP/.test(id)) return 'myp';
   if(/^CALC-IB/.test(id)||/\bIB\b/.test(n)) return 'ib';
@@ -894,7 +894,7 @@ function subOf(p,k){ const n=p.name;
   if(k==='jee') return (p.incl||[]).length?'Physics + Chemistry + Maths packs':/Class 12/.test(n)?'Class 12':'Class 11';
   if(k==='phy'||k==='chem'||k==='sci'||k==='eng'||k==='cuet') return bLabel(p);
   if(k==='cambridge'){ const n=(p.name||'')+' '+(p.board||''); return /Lower Secondary|Checkpoint|Stage/i.test(n)?'Lower Secondary':/IGCSE/i.test(n)?'IGCSE':/A Level|AS /i.test(n)?'AS & A Level':''; }
-  if(k==='icse'){ const m=(p.id||'').match(/^ICSE(\d+)/); return m?'Class '+m[1]:''; }
+  if(k==='icse'){ const m=(p.id||'').match(/^(ICSE|ISC)(\d+)/); return m?(m[1]==='ISC'?'ISC Class ':'Class ')+m[2]:''; }
   if(k==='cbse'){ const c=cbseClass(p); return c<90?'Classes 6 to 8':c<100?'Class 9':c<110?'Class 10':'Classes 11 and 12'; }
   if(k==='sat') return /^ACT/.test(p.id||'')?'ACT':/^PSAT/.test(p.id||'')?'PSAT/NMSQT':/Plan/i.test(n)?'SAT · Learning plan':'SAT · Full-length tests';
   if(k==='ib') return /\bAA\b/.test(n)?'Analysis & Approaches':'Applications & Interpretation';
