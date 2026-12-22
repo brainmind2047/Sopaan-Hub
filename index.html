@@ -812,7 +812,7 @@ const IC={
  nda:'<path d="M12 2l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 15.4 6.8 18.1l1-5.8L3.5 8.2l5.9-.9z"/><path d="M8 22h8"/>',
  mind:'<path d="M8 21V3M16 21V3M8 7h8M8 12h8M8 17h8"/><path d="M19 3l.8 1.6 1.7.3-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.3z"/>'};
 const DRAWERS=[
- ['math','Mathematics','SAT, PSAT & ACT, CBSE, JEE, US Common Core, IB, MYP, AP, IGCSE, A Level and more','#A87A22'],
+ ['math','Mathematics','SAT, PSAT & ACT, CBSE, ICSE, Cambridge, JEE, US Common Core, IB, MYP, AP, IGCSE, A Level and more','#A87A22'],
  ['jee','Engineering: JEE Main, Advanced & BITSAT','JEE Advanced for IITs (both papers, all three question types, partial marking), BITSAT (130-question papers with English and Logical Reasoning), plus Class 11–12 Physics, Chemistry and Maths for JEE Main and Boards: 20 years of JEE Main questions, chapter practice and full PCM packs','#1D4ED8'],
  ['neet','NEET (UG)','Physics, Chemistry and Biology: 33 NCERT units with notes, NEET-style practice and unit tests, plus 10 full 720-mark mock tests','#2F7D5B'],
  ['oly','Olympiads & talent search','Senior KG to Class 10: Maths, Science, English, Reasoning and Cyber, with chapter practice in three levels and 10 mock tests per class, plus IOQM for Classes 8–12 and a Class 10 talent-search course (MAT + SAT, NTSE pattern)','#C2410C'],
@@ -835,8 +835,9 @@ const BOARDS=[
  ['ib','IB Diploma','Maths AA and AI, at SL and HL','#2E6B47'],
  ['myp','IB MYP','MYP Mathematics 1, 2 and 3','#4B3A7A'],
  ['ap','AP Maths','AP Precalculus, AP Calculus AB and BC, AP Statistics, Honors','#A87A22'],
- ['igcse','IGCSE','Cambridge and Edexcel IGCSE Mathematics','#8A5A2B'],
- ['alevel','A Level','Cambridge and Edexcel A Level','#5B6B2E'],
+ ['cambridge','Cambridge','Cambridge IGCSE 0580, 0606 and 0607, and AS & A Level 9709','#0F5C63'],
+ ['igcse','IGCSE','Edexcel IGCSE Mathematics','#8A5A2B'],
+ ['alevel','A Level','Edexcel A Level and International A Level','#5B6B2E'],
  ['more','College, Ontario & more','College calculus, Ontario, MAT and extra practice','#655D4C']];
 /* Exam Ready: past-paper and full-test programs, shown together as well as under their own board */
 const EXAM_RE=/^(ALEVEL-PP|IBP-|CBSE10-SP|SATT\d|ACT-PREP|PSAT-PREP)/;
@@ -866,8 +867,8 @@ function bLabel(p){ const n=(p.name||'')+' '+(p.board||'');
   if(/^CUET/.test(p.id||'')) return (p.board||'').split(' · ')[1]||'CUET UG';
   if(p.group==='Mind Lab'||/^MIND/.test(p.id||'')) return 'Reasoning & Aptitude';
   if(/JEE|NEET|Verma/i.test(n)) return 'JEE & NEET'; if(/Ontario/i.test(n)) return 'Ontario';
-  return {sat:'SAT, PSAT & ACT',cbse:'CBSE',icse:'ICSE',uscc:'US school',ib:'IB Diploma',myp:'IB MYP',ap:'AP',igcse:'IGCSE',alevel:'A Level',more:'More'}[boardOf(p)]||'More'; }
-const BORDER=['CBSE','ICSE','JEE & NEET','IB MYP','IB Diploma','IGCSE','A Level','AP','US school','Ontario','SAT','More'];
+  return {sat:'SAT, PSAT & ACT',cbse:'CBSE',icse:'ICSE',cambridge:'Cambridge',uscc:'US school',ib:'IB Diploma',myp:'IB MYP',ap:'AP',igcse:'IGCSE',alevel:'A Level',more:'More'}[boardOf(p)]||'More'; }
+const BORDER=['CBSE','ICSE','Cambridge','JEE & NEET','IB MYP','IB Diploma','IGCSE','A Level','AP','US school','Ontario','SAT','More'];
 function boardOf(p){ const id=p.id||'', b=p.board||'', n=(p.name||'')+' '+b;
   if(/^JEE-/.test(id)) return 'jee';
   if(p.group==='SAT'||p.group==='ACT'||p.group==='PSAT'||/^(SAT|ACT|PSAT)/.test(id)) return 'sat';
@@ -876,6 +877,7 @@ function boardOf(p){ const id=p.id||'', b=p.board||'', n=(p.name||'')+' '+b;
   if(p.group==='MYP'||/^MYP/.test(id)) return 'myp';
   if(/^CALC-IB/.test(id)||/\bIB\b/.test(n)) return 'ib';
   if(/^(ALG1|ALG2|GEOM|USCC)$/.test(id)||/Common Core/i.test(n)||/(^|\s)US ·/.test(b)) return 'uscc';
+  if((/Cambridge/i.test(n)||/^CIE/.test(id))&&subjOf(p)==='math') return 'cambridge';
   if(/IGCSE/i.test(n)||id==='IG') return 'igcse';
   if(/A Level|IAL|Pure Year/i.test(n)) return 'alevel';
   if(/^AP|Honors/.test(b)||/^CALC-(APPRE|APAB|APBC|PRE)$/.test(id)) return 'ap';
@@ -891,6 +893,7 @@ function subOf(p,k){ const n=p.name;
   if(k==='jr'){ const g=(p.id||'').match(/G(\d)$/); return g?'Grade '+g[1]+' · Class '+g[1]:''; }
   if(k==='jee') return (p.incl||[]).length?'Physics + Chemistry + Maths packs':/Class 12/.test(n)?'Class 12':'Class 11';
   if(k==='phy'||k==='chem'||k==='sci'||k==='eng'||k==='cuet') return bLabel(p);
+  if(k==='cambridge'){ const n=(p.name||'')+' '+(p.board||''); return /Lower Secondary|Checkpoint|Stage/i.test(n)?'Lower Secondary':/IGCSE/i.test(n)?'IGCSE':/A Level|AS /i.test(n)?'AS & A Level':''; }
   if(k==='icse'){ const m=(p.id||'').match(/^ICSE(\d+)/); return m?'Class '+m[1]:''; }
   if(k==='cbse'){ const c=cbseClass(p); return c<90?'Classes 6 to 8':c<100?'Class 9':c<110?'Class 10':'Classes 11 and 12'; }
   if(k==='sat') return /^ACT/.test(p.id||'')?'ACT':/^PSAT/.test(p.id||'')?'PSAT/NMSQT':/Plan/i.test(n)?'SAT · Learning plan':'SAT · Full-length tests';
