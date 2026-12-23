@@ -1299,6 +1299,11 @@ async function openPreview(id,part){ const host=document.getElementById('modal')
   document.getElementById('sframe').srcdoc=linkable(j.html);
   document.getElementById('pvclose').onclick=()=>{ host.innerHTML=''; }; }
 function openSample(id){ gate('demo',()=>openSample0(id)); }
+/* Program tour: count chapters, Exam Ready quizzes and papers separately. */
+function tourKind(c){ const t=(c.section||'')+' '+(c.title||''); if(/-ER$/.test(c.id||'')||/^Exam Ready/i.test(c.section||'')) return 'quiz'; return /\bpapers?\b|\bmock\b|practice exam|full-length/i.test(t)?'paper':'chapter'; }
+function tourCount(groups){ const all=groups.flatMap(g=>g.chapters), k={quiz:0,paper:0,chapter:0}; all.forEach(c=>k[tourKind(c)]++);
+  const isCh=c=>/-CH\d+$/.test(c.id||'')||/^(ch|chapter|unit)\b/i.test(c.title||''), word=all.filter(c=>tourKind(c)==='chapter').every(isCh)?'chapter':'lesson', f=(n,w,p)=>n?[n+' '+(n===1?w:p)]:[];
+  return {...k,text:[...f(k.chapter,word,word+'s'),...f(k.quiz,'Exam Ready quiz','Exam Ready quizzes'),...f(k.paper,'practice paper','practice papers')].join(' · ')}; }
 async function openSample0(id){ const sp=(catalog||[]).find(p=>p.demo===id); if(sp) hit('demo:'+sp.id); const host=document.getElementById('modal'); host.innerHTML=`<div class="sheetwrap">${loading()}</div>`;
   const j=await api('sample',{item:id}); if(!j.ok){ host.innerHTML=''; toast(j.msg); return; }
   const prog=(sp&&sp.id)||j.item.prog||'';
@@ -1310,10 +1315,11 @@ async function openSample0(id){ const sp=(catalog||[]).find(p=>p.demo===id); if(
   const show=on=>{ panel.hidden=!on; tb.setAttribute('aria-expanded',on?'true':'false'); tb.textContent=on?'Hide tour':'Program tour'; };
   tb.onclick=()=>show(panel.hidden); if(matchMedia('(min-width: 900px)').matches) show(true);
   const tr=await api('tour',{prog}); const box=panel.querySelector('.dtin'); if(!tr||!tr.ok){ box.innerHTML='<p style="padding:14px">The program tour is not available right now.</p>'; return; }
-  const nCh=tr.groups.reduce((n,g)=>n+g.chapters.length,0), nLo=tr.groups.reduce((n,g)=>n+g.chapters.reduce((m,c)=>m+c.los.length,0),0), nQ=tr.groups.reduce((n,g)=>n+g.chapters.reduce((m,c)=>m+(c.q||0),0),0);
-  box.innerHTML=`<div class="dthead"><span class="seclabel">Program tour</span><b>${esc(tr.name)}</b><span>${nCh} chapters${nLo?' · '+nLo+' learning objectives':''}${nQ?' · '+nQ.toLocaleString()+' questions':''}</span></div>
+  tr.groups.forEach(g=>g.chapters.forEach(c=>{ c.title=String(c.title||'').replace(/\s*路\s*/g,' · '); }));
+  const cnt=tourCount(tr.groups), nLo=tr.groups.reduce((n,g)=>n+g.chapters.reduce((m,c)=>m+c.los.length,0),0), nQ=tr.groups.reduce((n,g)=>n+g.chapters.reduce((m,c)=>m+(c.q||0),0),0);
+  box.innerHTML=`<div class="dthead"><span class="seclabel">Program tour</span><b>${esc(tr.name)}</b><span>${cnt.text}${nLo?' · '+nLo+' learning objectives':''}${nQ?' · '+nQ.toLocaleString()+' questions':''}</span></div>
    <div class="dtkey"><span class="dtfree">Open in this demo</span><span class="dtlock">🔒 In the full program</span></div>
-   ${tr.groups.map(g=>`${tr.groups.length>1?`<div class="dtgrp">${esc(g.name)}</div>`:''}${g.chapters.map(c=>`<details class="dtch${c.demo?' on':''}"${c.demo?' open':''}><summary><span class="dtt">${esc(c.title)}</span>${c.demo?'<span class="dtfree">Free demo</span>':'<span class="dtlk" aria-label="locked">🔒</span>'}</summary>${c.los.length?`<ol>${c.los.map((o,i)=>`<li class="${c.demo&&i===0?'free':''}">${esc(o)}${c.demo&&i===0?' <em>open</em>':c.demo?' <em>🔒</em>':''}</li>`).join('')}</ol>`:'<p class="dtnone">Theory, practice and tests</p>'}${c.demo?'<p class="dtnote">Theory for the whole chapter is open, with the first learning objective (learning sheet, practice and test).</p>':''}</details>`).join('')}`).join('')}
+   ${tr.groups.map(g=>`${tr.groups.length>1?`<div class="dtgrp">${esc(g.name)}</div>`:''}${g.chapters.map(c=>`<details class="dtch${c.demo?' on':''}"${c.demo?' open':''}><summary><span class="dtt">${esc(c.title)}</span>${c.demo?'<span class="dtfree">Free demo</span>':'<span class="dtlk" aria-label="locked">🔒</span>'}</summary>${c.los.length?`<ol>${c.los.map((o,i)=>`<li class="${c.demo&&i===0?'free':''}">${esc(o)}${c.demo&&i===0?' <em>open</em>':c.demo?' <em>🔒</em>':''}</li>`).join('')}</ol>`:`<p class="dtnone">${({quiz:'Timed quiz on the whole chapter, with a score report',paper:'Full practice paper'})[tourKind(c)]||'Theory, practice and tests'}</p>`}${c.demo?'<p class="dtnote">Theory for the whole chapter is open, with the first learning objective (learning sheet, practice and test).</p>':''}</details>`).join('')}`).join('')}
    <div class="dtcta"><p>Like what you see? Get every chapter, timed tests, progress reports and a teacher.</p><button class="btn gold sm" type="button" id="dtenq">${ctaText()}</button></div>`;
   document.getElementById('dtenq').onclick=()=>{ host.innerHTML=''; goSection('enquire'); }; }
 /* ---------- IB Maths course finder (client side only) ---------- */
