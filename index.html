@@ -821,12 +821,12 @@ const DRAWERS=[
  ['usca','US & Canada math contests','Grades 3–12: original practice and full papers in the style of Math Kangaroo, spring contests, AMC 8, AMC 10/12, AIME, MATHCOUNTS Sprint and the CEMC Gauss, Pascal, Cayley and Fermat contests, with blank credit, typed answers and PDF papers','#B91C1C'],
  ['nda','NDA & NA (Defence)','UPSC NDA and Naval Academy: Mathematics and the General Ability Test (English and General Knowledge), chapter practice, 10 full Maths papers and 10 full GAT papers with UPSC marking','#4B5D2A'],
  ['jr','Juniors','Grades 3–5 (Class 3–5): Maths Worlds games, practice sheets for every chapter and Puzzle Park · US Common Core and CBSE','#E0782B'],
- ['phy','Physics','Class 11–12 Boards + JEE Main, Physics Mastery for JEE & NEET, and AP Physics 1, 2 and C','#17707C'],
- ['chem','Chemistry','Class 11–12 Boards + JEE Main, AP, IB Diploma, IGCSE and Ontario Grade 11–12','#8C3A68'],
- ['bio','Biology','ISC, CBSE, IB Diploma (SL and HL), Cambridge IGCSE 0610, A Level 9700, AP and Ontario Grade 11–12','#2E7D5B'],
+ ['phy','Physics','ICSE Classes 9 and 10, ISC Classes 11 and 12, IB Diploma, Cambridge IGCSE 0625, A Level, AP, Ontario Grade 11–12, and Physics Mastery for JEE & NEET','#17707C'],
+ ['chem','Chemistry','ICSE Classes 9 and 10, ISC Classes 11 and 12, IB Diploma, Cambridge IGCSE, A Level 9701, AP and Ontario Grade 11–12','#8C3A68'],
+ ['bio','Biology','ICSE Classes 9 and 10, ISC and CBSE Classes 11 and 12, IB Diploma (SL and HL), Cambridge IGCSE 0610, A Level 9700, AP and Ontario Grade 11–12','#2E7D5B'],
  ['sci','Science','School science, board by board','#3F7A3A'],
  ['com','Commerce','CBSE and ISC, Classes 11 and 12: Accountancy, Economics, Commerce and Business Studies, as per the updated syllabus','#0F6B6B'],
- ['eng','English','Self-paced: CBSE Classes 6, 9, 11 and 12, US Common Core Grades 6–12 and AP English Language','#3A5BA0'],
+ ['eng','English','Self-paced: CBSE Classes 6 to 12, US Common Core Grades 6–12, AP English Language and SAT Reading & Writing','#3A5BA0'],
  ['mind','SSC, Banking, Railways & CAT','SSC Quantitative Aptitude (CGL Tier 1 and Tier 2 mocks), and Mind Lab: reasoning and aptitude for SSC, Banking, Railways, Teaching exams and CAT, plus Puzzle Lab · self-paced','#6B3FA0'],
  ['cuet','CUET UG & PG','Entrance to central universities. UG: 14 subjects across the core papers, Science, Commerce and Humanities, plus 5-subject stream bundles. PG: subject papers in the 75-question pattern. Chapter practice and full mock tests','#7A2E5C'],
  ['exam','Exam Ready · Past-Paper Practice','Timed past papers and full tests: A Level, IB, CBSE Class 10, SAT, PSAT and ACT','#9B2C2C']];
@@ -903,12 +903,12 @@ function subOf(p,k){ const n=p.name;
   if(k==='cambridge'){ const n=(p.name||'')+' '+(p.board||''); return /Lower Secondary|Checkpoint|Stage/i.test(n)?'Lower Secondary':/IGCSE/i.test(n)?'IGCSE':/A Level|AS /i.test(n)?'AS & A Level':''; }
   if(k==='icse'){ const m=(p.id||'').match(/^(ICSE|ISC)(\d+)/); return m?(m[1]==='ISC'?'ISC Class ':'Class ')+m[2]:''; }
   if(k==='cbse'){ const c=cbseClass(p); return c<90?'Classes 6 to 8':c<100?'Class 9':c<110?'Class 10':'Classes 11 and 12'; }
-  if(k==='sat') return /^ACT/.test(p.id||'')?'ACT':/^PSAT/.test(p.id||'')?'PSAT/NMSQT':/Plan/i.test(n)?'SAT · Learning plan':'SAT · Full-length tests';
+  if(k==='sat') return /^ACT/.test(p.id||'')?'ACT':/^PSAT/.test(p.id||'')?'PSAT/NMSQT':/^SATRW/.test(p.id||'')?'SAT · Reading & Writing':/Plan/i.test(n)?'SAT · Learning plan':'SAT · Full-length tests';
   if(k==='ib') return /\bAA\b/.test(n)?'Analysis & Approaches':'Applications & Interpretation';
   return ''; }
 const SUBORDER=['Grades 3–5','Grades 6–8','Grades 9–10','Grades 11–12','JEE Advanced','JEE Main mock tests','BITSAT','PCM packs','SSC Quantitative Aptitude','Senior KG','Class 1','Class 2','Class 3','Class 4','Class 5','Class 6','Class 7','Class 8','IOQM · Classes 8–12','Talent search · Class 10','Talent search · Class 8 (NMMS)','Complete pack','Subjects','Full mock tests','Core papers','Science','Commerce','Humanities','Stream bundles','PG subjects','Grade 3 · Class 3','Grade 4 · Class 4','Grade 5 · Class 5',...EXAMCATS,'Physics + Chemistry + Maths packs','Class 11','Class 12','SAT · Learning plan','SAT · Full-length tests','PSAT/NMSQT','ACT','Classes 6 to 8','Class 9','Class 10','Classes 11 and 12','Analysis & Approaches','Applications & Interpretation','','CBSE Class 11','CBSE Class 12','ISC Class 11','ISC Class 12'];
 const ico=(k,c)=>`<span class="dic" style="--ac:${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg></span>`;
-function inDrawer(p,k){ if(k==='jr') return jrShow(p); if(isJr(p)) return false; if(k==='exam') return isExam(p); const inc=(p.incl||[]).map(id=>(catalog||[]).find(x=>x.id===id)).filter(Boolean); return inc.length? inc.some(x=>subjOf(x)===k) : subjOf(p)===k; }
+function inDrawer(p,k){ if(k==='jr') return jrShow(p); if(isJr(p)) return false; if(k==='exam') return isExam(p); if(k==='eng'&&p.id==='SATRW') return true; const inc=(p.incl||[]).map(id=>(catalog||[]).find(x=>x.id===id)).filter(Boolean); return inc.length? inc.some(x=>subjOf(x)===k) : subjOf(p)===k; }
 function progsIn(k){ const l=(catalog||[]).filter(p=>inDrawer(p,k)); l.sort((x,y)=>(cbseClass(x)+((x.incl||[]).length?1000:0))-(cbseClass(y)+((y.incl||[]).length?1000:0))); return l; }
 const sheetsOf=l=>l.reduce((t,p)=>t+((p.incl||[]).length?0:(+p.count||0)),0);
 const TDECO={jee:['⚙️','🧲','∫'],neet:['🩺','🧬','⚗️'],oly:['🏅','🧠','🔢'],math:['➗','📐','∑'],phy:['⚛️','🧲','💡'],chem:['🧪','⚗️','🔬'],bio:['🧬','🌿','🫀'],sci:['🌱','🔭','🧪'],com:['📒','📈','💼'],eng:['📚','✍️','💬'],mind:['🧠','🧩','♟️'],nda:['🎖️','✈️','⚓'],usca:['🏆','🍁','➗'],exam:['📝','⏱️','🏆'],cuet:['🎓','📝','🏛️']};
