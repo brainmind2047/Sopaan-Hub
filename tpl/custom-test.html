@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
+  .katex-html{display:none;} .katex-mathml math{font-size:1.08em;} .qtext table,.opt-t table,.solution table{border-collapse:collapse;margin:6px 0;} .qtext td,.qtext th,.opt-t td,.solution td,.solution th{border:1px solid var(--rule);padding:3px 8px;} .qtext svg,.opt-t svg,.solution svg{max-width:100%;height:auto;} .gx2.sm{display:inline-block;width:190px;max-width:100%;} .gx2{max-width:360px;} .ctpass{border:1px solid var(--rule);border-radius:10px;padding:8px 12px;margin:0 0 10px;max-height:260px;overflow:auto;} .ctopts{list-style:upper-alpha;margin:8px 0 0;padding-left:26px;}
   html,body{margin:0;} img{max-width:100%;} [hidden]{display:none !important;}
   :root{
     --navy:#16264A; --navy-2:#1F3B6B; --gold:#C79A3E; --gold-soft:#F3E7C9;
@@ -899,7 +900,7 @@ function exprEqual(input,answer){
 function wordsNorm(s){ return String(s||'').toLowerCase().replace(/\band\b/g,' ').replace(/[^a-z]/g,''); }
 function listNorm(s){ return (String(s||'').replace(/[−–—]/g,'-').replace(/(\d) (?=\d{3}\b)/g,'$1').match(/-?\d+(\.\d+)?/g)||[]).join(','); }
 function powNorm(s){ return String(s||'').toLowerCase().replace(/\s+/g,'').replace(/[×∗*·.]/g,'x').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,function(m){ return '^'+m.split('').map(function(c){ return '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c); }).join(''); }).replace(/\^1(?!\d)/g,''); }
-function fr(s){ return String(s).replace(/\{(\d+) (\d+)\/(\d+)\}/g,'<span class="mx">$1<span class="fq"><span>$2</span><span>$3</span></span></span>').replace(/\{(\d+)\/(\d+)\}/g,'<span class="fq"><span>$1</span><span>$2</span></span>'); }
+function fr(s){ if(String(s).charAt(0)==='\u2060') return String(s); return String(s).replace(/\{(\d+) (\d+)\/(\d+)\}/g,'<span class="mx">$1<span class="fq"><span>$2</span><span>$3</span></span></span>').replace(/\{(\d+)\/(\d+)\}/g,'<span class="fq"><span>$1</span><span>$2</span></span>'); }
 function gcdI(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ var t=a%b; a=b; b=t; } return a; }
 function fracParse(s){ s=String(s===undefined||s===null?'':s).trim().replace(/[\u2044\u2215\u00f7]/g,'/').replace(/\s+/g,' ').replace(/\s*\/\s*/g,'/'); var m;
   if((m=s.match(/^(-?\d+)$/))) return {v:+m[1],form:'int',n:+m[1],d:1};
@@ -922,6 +923,8 @@ function fracOK(mode,input,answer){
 function answerMatches(input,answer,accept,expr){
   if(expr==='dec'||expr==='fv'||expr==='fe'||expr==='fl'||expr==='fm'||expr==='fi'||expr==='flist'){ if(input===undefined||input===null||String(input).trim()==='') return false; return fracOK(expr,input,answer); }
   if(input===undefined||input===null||String(input).trim()==='') return false;
+  if(expr==='letters'){ var ln=function(x){ return String(x).toUpperCase().replace(/[^A-H]/g,'').split('').sort().join(''); }; return ln(answer)===ln(input); }
+  if(expr==='tol'){ var ta=parseNum(input), tb=Number(answer), tt=Number((accept||[0])[0])||0; return ta!==null && Math.abs(ta-tb)<=tt+1e-9; }
   if(expr==='words'){ return [answer].concat(accept||[]).some(function(a){ if(/\d/.test(a)) return norm(a)===norm(input); var w=wordsNorm(a); return w!=='' && w===wordsNorm(input); }); }
   if(expr==='list'){ return [answer].concat(accept||[]).some(function(a){ return listNorm(a)===listNorm(input); }); }
   if(expr==='pow'){ return [answer].concat(accept||[]).some(function(a){ return powNorm(a)===powNorm(input); }); }
@@ -947,7 +950,7 @@ function answerMatches(input,answer,accept,expr){
   for(var i=0;i<cands.length;i++){ if(norm(cands[i])===ni) return true; }
   return false;
 }
-function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function esc(s){ s=String(s); if(s.charAt(0)==='\u2060') return s; return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
 
 /* ================= DATA ================= */
 var AR_OPTIONS = ["Both A and R are true, and R is the correct explanation of A","Both A and R are true, but R is NOT the correct explanation of A","A is true but R is false","A is false but R is true"];
@@ -1524,7 +1527,7 @@ function isSlideAttempted(tabId,i){
 }
 function slideLabel(slide){
   var t = slide.kind==='case' ? slide.title : (slide.kind==='ar' ? slide.a : (slide.p||slide.text||''));
-  t = String(t);
+  t = String(t); if(t.charAt(0)==='\u2060') t=t.slice(1).replace(/<span class="katex-html"[\s\S]*$/,' … ').replace(/<annotation[\s\S]*?<\/annotation>/g,'').replace(/<[^>]+>/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
   return t.length>90 ? t.slice(0,90)+'…' : t;
 }
 function slideAnswerText(slide, item, correctSide){
@@ -3194,5 +3197,7 @@ renderLogin();
 </script>
 <!-- /SOPAAN-SKIN-V2 -->
 
+<script>/* a custom test is always taken as a test: skip the learning/quiz choice */
+(function(){ function go(){ var c=document.querySelector('.mode-card[data-pick="quiz"]'); if(c&&!c.__a){ c.__a=1; c.click(); } } new MutationObserver(go).observe(document.documentElement,{childList:true,subtree:true}); go(); })();</script>
 </body>
 </html>
