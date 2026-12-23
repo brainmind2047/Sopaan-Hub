@@ -825,7 +825,7 @@ const DRAWERS=[
  ['chem','Chemistry','ICSE Classes 9 and 10, ISC Classes 11 and 12, IB Diploma, Cambridge IGCSE, A Level 9701 with an Advanced Extension, AP and Ontario Grade 11–12','#8C3A68'],
  ['bio','Biology','ICSE Classes 9 and 10, ISC and CBSE Classes 11 and 12, IB Diploma (SL and HL), Cambridge IGCSE 0610, A Level 9700, AP and Ontario Grade 11–12','#2E7D5B'],
  ['sci','Science','School science, board by board','#3F7A3A'],
- ['com','Commerce','CBSE and ISC, Classes 11 and 12: Accountancy, Economics, Commerce and Business Studies, as per the updated syllabus · Cambridge IGCSE Business 0264 and Economics 0455','#0F6B6B'],
+ ['com','Commerce','CBSE and ISC, Classes 11 and 12: Accountancy, Economics, Commerce and Business Studies, as per the updated syllabus · Cambridge IGCSE Business 0264, Economics 0455 and Accounting 0452','#0F6B6B'],
  ['eng','English','Self-paced: CBSE Classes 6 to 12, US Common Core Grades 6–12, AP English Language and SAT Reading & Writing','#3A5BA0'],
  ['mind','SSC, Banking, Railways & CAT','SSC Quantitative Aptitude (CGL Tier 1 and Tier 2 mocks), and Mind Lab: reasoning and aptitude for SSC, Banking, Railways, Teaching exams and CAT, plus Puzzle Lab · self-paced','#6B3FA0'],
  ['cuet','CUET UG & PG','Entrance to central universities. UG: 14 subjects across the core papers, Science, Commerce and Humanities, plus 5-subject stream bundles. PG: subject papers in the 75-question pattern. Chapter practice and full mock tests','#7A2E5C'],
@@ -853,7 +853,7 @@ const isJr=p=>/^(MW|JR)-/.test((p&&p.id)||''), jrShow=p=>/^(MW|JR)-G\d$/.test((p
 const inBoard=(p,bk)=>!isJr(p)&&boardOf(p)===bk&&(bk!=='more'||subjOf(p)==='math');
 function subjOf(p){ const id=p.id||'', n=(p.name||'')+' '+(p.board||'');
   if(/^CUET/.test(id)) return 'cuet';
-  if(/^ISC1[12](A|E|CM|BS)$|^CB(ACC|BST|ECO)1[12]$|^CIE0(264|455)$/.test(id)) return 'com';
+  if(/^ISC1[12](A|E|CM|BS)$|^CB(ACC|BST|ECO)1[12]$|^CIE0(264|452|455)$/.test(id)) return 'com';
   if(/^OLY-/.test(id)) return 'oly';
   if(/^NEET-/.test(id)) return 'neet';
   if(/^JEE-/.test(id)||/^BITSAT/.test(id)) return 'jee';
