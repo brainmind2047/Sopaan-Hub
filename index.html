@@ -802,6 +802,7 @@ const IC={
  chem:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/>',
  sci:'<path d="M12 21c-4.5 0-8-3.2-8-8 5 0 8 3 8 8zM12 21c4.5 0 8-3.2 8-8-5 0-8 3-8 8z"/><path d="M12 21V9"/><circle cx="12" cy="6" r="3"/>',
  eng:'<path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M18 20h2V7M8 9h6M8 13h6"/>',
+ bio:'<path d="M7 3c0 6 10 6 10 12s-10 6-10 6M17 3c0 6-10 6-10 12s10 6 10 6"/><path d="M8.5 6h7M8.5 18h7M9.5 10.5h5"/>',
  com:'<path d="M4 20h16M6 20v-7h3v7M11 20V8h3v12M16 20V4h3v16"/>',
  exam:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h3"/><circle cx="18.5" cy="18.5" r="3"/><path d="M18.5 17v1.5l1 .8"/>',
  jr:'<circle cx="12" cy="9" r="5"/><path d="M7.3 7.6c1.3-.9 2.6-1.2 3.6-.4.9-1.4 3.4-1.6 5.8.4"/><circle cx="10.2" cy="9.6" r=".6" fill="currentColor" stroke="none"/><circle cx="13.8" cy="9.6" r=".6" fill="currentColor" stroke="none"/><path d="M10.5 11.6c.9.6 2.1.6 3 0"/><path d="M5.5 21.5c.7-3.6 3.3-5.6 6.5-5.6s5.8 2 6.5 5.6"/>',
@@ -822,6 +823,7 @@ const DRAWERS=[
  ['jr','Juniors','Grades 3–5 (Class 3–5): Maths Worlds games, practice sheets for every chapter and Puzzle Park · US Common Core and CBSE','#E0782B'],
  ['phy','Physics','Class 11–12 Boards + JEE Main, Physics Mastery for JEE & NEET, and AP Physics 1, 2 and C','#17707C'],
  ['chem','Chemistry','Class 11–12 Boards + JEE Main, AP, IB Diploma, IGCSE and Ontario Grade 11–12','#8C3A68'],
+ ['bio','Biology','ISC, CBSE, IB Diploma (SL and HL), Cambridge IGCSE 0610, A Level 9700, AP and Ontario Grade 11–12','#2E7D5B'],
  ['sci','Science','School science, board by board','#3F7A3A'],
  ['com','Commerce','ISC Classes 11 and 12: Accounts, Economics, Commerce and Business Studies, as per the latest CISCE syllabus','#0F6B6B'],
  ['eng','English','Self-paced: CBSE Classes 6, 9, 11 and 12, US Common Core Grades 6–12 and AP English Language','#3A5BA0'],
@@ -864,7 +866,8 @@ function subjOf(p){ const id=p.id||'', n=(p.name||'')+' '+(p.board||'');
   if(/english/i.test(n)||/^ENG/.test(id)) return 'eng';
   if(/physics/i.test(n)||/^APPHY/.test(id)) return 'phy';
   if(/chemistry/i.test(n)||/^APCHEM/.test(id)) return 'chem';
-  if(/science|biology/i.test(n)||/^SCI/.test(id)) return 'sci';
+  if(/biology/i.test(n)) return 'bio';
+  if(/science/i.test(n)||/^SCI/.test(id)) return 'sci';
   return 'math'; }
 function bLabel(p){ const n=(p.name||'')+' '+(p.board||'');
   if(/^CUET/.test(p.id||'')) return (p.board||'').split(' · ')[1]||'CUET UG';
@@ -896,7 +899,7 @@ function subOf(p,k){ const n=p.name;
   if(k==='jr'){ const g=(p.id||'').match(/G(\d)$/); return g?'Grade '+g[1]+' · Class '+g[1]:''; }
   if(k==='jee') return (p.incl||[]).length?'Physics + Chemistry + Maths packs':/Class 12/.test(n)?'Class 12':'Class 11';
   if(k==='com'){ const m=(p.id||'').match(/^ISC(\d+)/); return m?'ISC Class '+m[1]:''; }
-  if(k==='phy'||k==='chem'||k==='sci'||k==='eng'||k==='cuet') return bLabel(p);
+  if(k==='phy'||k==='chem'||k==='bio'||k==='sci'||k==='eng'||k==='cuet') return bLabel(p);
   if(k==='cambridge'){ const n=(p.name||'')+' '+(p.board||''); return /Lower Secondary|Checkpoint|Stage/i.test(n)?'Lower Secondary':/IGCSE/i.test(n)?'IGCSE':/A Level|AS /i.test(n)?'AS & A Level':''; }
   if(k==='icse'){ const m=(p.id||'').match(/^(ICSE|ISC)(\d+)/); return m?(m[1]==='ISC'?'ISC Class ':'Class ')+m[2]:''; }
   if(k==='cbse'){ const c=cbseClass(p); return c<90?'Classes 6 to 8':c<100?'Class 9':c<110?'Class 10':'Classes 11 and 12'; }
@@ -908,7 +911,7 @@ const ico=(k,c)=>`<span class="dic" style="--ac:${c}"><svg viewBox="0 0 24 24" a
 function inDrawer(p,k){ if(k==='jr') return jrShow(p); if(isJr(p)) return false; if(k==='exam') return isExam(p); const inc=(p.incl||[]).map(id=>(catalog||[]).find(x=>x.id===id)).filter(Boolean); return inc.length? inc.some(x=>subjOf(x)===k) : subjOf(p)===k; }
 function progsIn(k){ const l=(catalog||[]).filter(p=>inDrawer(p,k)); l.sort((x,y)=>(cbseClass(x)+((x.incl||[]).length?1000:0))-(cbseClass(y)+((y.incl||[]).length?1000:0))); return l; }
 const sheetsOf=l=>l.reduce((t,p)=>t+((p.incl||[]).length?0:(+p.count||0)),0);
-const TDECO={jee:['⚙️','🧲','∫'],neet:['🩺','🧬','⚗️'],oly:['🏅','🧠','🔢'],math:['➗','📐','∑'],phy:['⚛️','🧲','💡'],chem:['🧪','⚗️','🔬'],sci:['🌱','🔭','🧬'],com:['📒','📈','💼'],eng:['📚','✍️','💬'],mind:['🧠','🧩','♟️'],nda:['🎖️','✈️','⚓'],usca:['🏆','🍁','➗'],exam:['📝','⏱️','🏆'],cuet:['🎓','📝','🏛️']};
+const TDECO={jee:['⚙️','🧲','∫'],neet:['🩺','🧬','⚗️'],oly:['🏅','🧠','🔢'],math:['➗','📐','∑'],phy:['⚛️','🧲','💡'],chem:['🧪','⚗️','🔬'],bio:['🧬','🌿','🫀'],sci:['🌱','🔭','🧪'],com:['📒','📈','💼'],eng:['📚','✍️','💬'],mind:['🧠','🧩','♟️'],nda:['🎖️','✈️','⚓'],usca:['🏆','🍁','➗'],exam:['📝','⏱️','🏆'],cuet:['🎓','📝','🏛️']};
 function tiles(){ return DRAWERS.map(([k,label,sub,c])=>{ const l=progsIn(k);
   if(!l.length) return `<div class="dtile dsoon dt-${k}" style="--ac:${c}">${ico(k,c)}<span class="dtt">${label}</span><span class="dts">${sub}</span><span class="dtm"><span class="pill p-gold">Coming soon</span></span></div>`;
   const sh=sheetsOf(l);
@@ -1738,7 +1741,7 @@ function partNav(){ return `<nav class="partnav ewrap" aria-label="On this page"
 function homeView(){
   const ps=(catalog||[]), sheets=sheetsOf(ps);
   const boards=ps.length? BOARDS.filter(([k])=>ps.some(p=>subjOf(p)==='math'&&boardOf(p)===k)).map(x=>x[1].replace(' & Pre-calculus','').replace('College, Ontario & more','College')) .concat(ps.some(p=>/^AP/.test(p.board||'')&&subjOf(p)!=='math')?['AP Physics','AP Chemistry']:[]) : [];
-  const opts=ps.length? BOARDS.filter(([k])=>ps.some(p=>subjOf(p)==='math'&&boardOf(p)===k)).map(x=>'Maths · '+x[1]).concat(['Physics','Chemistry']).concat(ps.filter(p=>subjOf(p)==='eng').length?['English (self-paced)']:[]).concat(ps.filter(p=>subjOf(p)==='mind').length?['Mind Lab · Reasoning (self-paced)']:[]) : ['Mathematics','Physics','Chemistry'];
+  const opts=ps.length? BOARDS.filter(([k])=>ps.some(p=>subjOf(p)==='math'&&boardOf(p)===k)).map(x=>'Maths · '+x[1]).concat(['Physics','Chemistry','Biology']).concat(ps.filter(p=>subjOf(p)==='eng').length?['English (self-paced)']:[]).concat(ps.filter(p=>subjOf(p)==='mind').length?['Mind Lab · Reasoning (self-paced)']:[]) : ['Mathematics','Physics','Chemistry','Biology'];
   const how=[['Learn the idea','Each chapter opens with clear theory and worked examples, written for your board.'],['Practise each objective','Practice is grouped by learning objective, with worked solutions, so you build one skill at a time.'],['Test yourself','Timed tests with one attempt each show what you can really do, without second chances.'],['See your report','Scores by chapter and objective show strengths and the exact next step. Parents get reports weekly, fortnightly or monthly.']];
   return careerBar()+siteNav()+`<div class="edt"><section class="ehero" id="top"><div class="ewrap ehgrid">
    <div class="ehcopy"><span class="epill"><i></i>Brain &amp; Mind Academy · Sopaan learning hub</span>
