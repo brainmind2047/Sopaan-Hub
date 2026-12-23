@@ -825,7 +825,7 @@ const DRAWERS=[
  ['chem','Chemistry','Class 11–12 Boards + JEE Main, AP, IB Diploma, IGCSE and Ontario Grade 11–12','#8C3A68'],
  ['bio','Biology','ISC, CBSE, IB Diploma (SL and HL), Cambridge IGCSE 0610, A Level 9700, AP and Ontario Grade 11–12','#2E7D5B'],
  ['sci','Science','School science, board by board','#3F7A3A'],
- ['com','Commerce','ISC Classes 11 and 12: Accounts, Economics, Commerce and Business Studies, as per the latest CISCE syllabus','#0F6B6B'],
+ ['com','Commerce','CBSE and ISC, Classes 11 and 12: Accountancy, Economics, Commerce and Business Studies, as per the updated syllabus','#0F6B6B'],
  ['eng','English','Self-paced: CBSE Classes 6, 9, 11 and 12, US Common Core Grades 6–12 and AP English Language','#3A5BA0'],
  ['mind','SSC, Banking, Railways & CAT','SSC Quantitative Aptitude (CGL Tier 1 and Tier 2 mocks), and Mind Lab: reasoning and aptitude for SSC, Banking, Railways, Teaching exams and CAT, plus Puzzle Lab · self-paced','#6B3FA0'],
  ['cuet','CUET UG & PG','Entrance to central universities. UG: 14 subjects across the core papers, Science, Commerce and Humanities, plus 5-subject stream bundles. PG: subject papers in the 75-question pattern. Chapter practice and full mock tests','#7A2E5C'],
@@ -853,7 +853,7 @@ const isJr=p=>/^(MW|JR)-/.test((p&&p.id)||''), jrShow=p=>/^(MW|JR)-G\d$/.test((p
 const inBoard=(p,bk)=>!isJr(p)&&boardOf(p)===bk&&(bk!=='more'||subjOf(p)==='math');
 function subjOf(p){ const id=p.id||'', n=(p.name||'')+' '+(p.board||'');
   if(/^CUET/.test(id)) return 'cuet';
-  if(/^ISC1[12](A|E|CM|BS)$/.test(id)) return 'com';
+  if(/^ISC1[12](A|E|CM|BS)$|^CB(ACC|BST|ECO)1[12]$/.test(id)) return 'com';
   if(/^OLY-/.test(id)) return 'oly';
   if(/^NEET-/.test(id)) return 'neet';
   if(/^JEE-/.test(id)||/^BITSAT/.test(id)) return 'jee';
@@ -898,7 +898,7 @@ function subOf(p,k){ const n=p.name;
   if(k==='exam') return examCat(p);
   if(k==='jr'){ const g=(p.id||'').match(/G(\d)$/); return g?'Grade '+g[1]+' · Class '+g[1]:''; }
   if(k==='jee') return (p.incl||[]).length?'Physics + Chemistry + Maths packs':/Class 12/.test(n)?'Class 12':'Class 11';
-  if(k==='com'){ const m=(p.id||'').match(/^ISC(\d+)/); return m?'ISC Class '+m[1]:''; }
+  if(k==='com'){ const m=(p.id||'').match(/^(ISC|CB)[A-Z]*(\d\d)/); return m?(m[1]==='CB'?'CBSE':'ISC')+' Class '+m[2]:''; }
   if(k==='phy'||k==='chem'||k==='bio'||k==='sci'||k==='eng'||k==='cuet') return bLabel(p);
   if(k==='cambridge'){ const n=(p.name||'')+' '+(p.board||''); return /Lower Secondary|Checkpoint|Stage/i.test(n)?'Lower Secondary':/IGCSE/i.test(n)?'IGCSE':/A Level|AS /i.test(n)?'AS & A Level':''; }
   if(k==='icse'){ const m=(p.id||'').match(/^(ICSE|ISC)(\d+)/); return m?(m[1]==='ISC'?'ISC Class ':'Class ')+m[2]:''; }
@@ -906,7 +906,7 @@ function subOf(p,k){ const n=p.name;
   if(k==='sat') return /^ACT/.test(p.id||'')?'ACT':/^PSAT/.test(p.id||'')?'PSAT/NMSQT':/Plan/i.test(n)?'SAT · Learning plan':'SAT · Full-length tests';
   if(k==='ib') return /\bAA\b/.test(n)?'Analysis & Approaches':'Applications & Interpretation';
   return ''; }
-const SUBORDER=['Grades 3–5','Grades 6–8','Grades 9–10','Grades 11–12','JEE Advanced','JEE Main mock tests','BITSAT','PCM packs','SSC Quantitative Aptitude','Senior KG','Class 1','Class 2','Class 3','Class 4','Class 5','Class 6','Class 7','Class 8','IOQM · Classes 8–12','Talent search · Class 10','Talent search · Class 8 (NMMS)','Complete pack','Subjects','Full mock tests','Core papers','Science','Commerce','Humanities','Stream bundles','PG subjects','Grade 3 · Class 3','Grade 4 · Class 4','Grade 5 · Class 5',...EXAMCATS,'Physics + Chemistry + Maths packs','Class 11','Class 12','SAT · Learning plan','SAT · Full-length tests','PSAT/NMSQT','ACT','Classes 6 to 8','Class 9','Class 10','Classes 11 and 12','Analysis & Approaches','Applications & Interpretation',''];
+const SUBORDER=['Grades 3–5','Grades 6–8','Grades 9–10','Grades 11–12','JEE Advanced','JEE Main mock tests','BITSAT','PCM packs','SSC Quantitative Aptitude','Senior KG','Class 1','Class 2','Class 3','Class 4','Class 5','Class 6','Class 7','Class 8','IOQM · Classes 8–12','Talent search · Class 10','Talent search · Class 8 (NMMS)','Complete pack','Subjects','Full mock tests','Core papers','Science','Commerce','Humanities','Stream bundles','PG subjects','Grade 3 · Class 3','Grade 4 · Class 4','Grade 5 · Class 5',...EXAMCATS,'Physics + Chemistry + Maths packs','Class 11','Class 12','SAT · Learning plan','SAT · Full-length tests','PSAT/NMSQT','ACT','Classes 6 to 8','Class 9','Class 10','Classes 11 and 12','Analysis & Approaches','Applications & Interpretation','','CBSE Class 11','CBSE Class 12','ISC Class 11','ISC Class 12'];
 const ico=(k,c)=>`<span class="dic" style="--ac:${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg></span>`;
 function inDrawer(p,k){ if(k==='jr') return jrShow(p); if(isJr(p)) return false; if(k==='exam') return isExam(p); const inc=(p.incl||[]).map(id=>(catalog||[]).find(x=>x.id===id)).filter(Boolean); return inc.length? inc.some(x=>subjOf(x)===k) : subjOf(p)===k; }
 function progsIn(k){ const l=(catalog||[]).filter(p=>inDrawer(p,k)); l.sort((x,y)=>(cbseClass(x)+((x.incl||[]).length?1000:0))-(cbseClass(y)+((y.incl||[]).length?1000:0))); return l; }
