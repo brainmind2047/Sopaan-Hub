@@ -809,7 +809,7 @@ function render(){
   else if(view.page==='login') app.innerHTML=loginView();
   else if(!D) app.innerHTML=header('',role)+loading();
   else app.innerHTML= role==='student'?studentView(): role==='teacher'?staffView('teacher'): staffView('admin');
-  if(view.page==='home') usWords(app);
+  if(view.page==='home') usWords(app); try{ if(window.SopaanGuide&&SopaanGuide.place) SopaanGuide.place(view.page==='home'&&!token&&!REF); }catch(e){}
   bind(); drawClock();
 }
 /* American spelling on the home page for visitors in the US and Canada (text only; form values stay the same) */
@@ -2035,7 +2035,7 @@ function partHead(n){ return `<span class="partanch" id="part-${PARTS[n-1][0]}">
 const fold=(id,t,d,body)=>body?`<details class="fold" id="${id}"><summary><span><b>${t}</b><span>${d}</span></span></summary>${body}</details>`:'';
 function partNav(){ return `<nav class="partnav ewrap" aria-label="On this page">${PARTS.map(([id,t],k)=>`<a href="#part-${id}" data-go="part-${id}"><b>${String(k+1).padStart(2,'0')}</b><span>${t}</span></a>`).join('')}</nav>`; }
 function modesBox(){ const n=(catalog||[]).length; return `<div class="modes" aria-label="Two ways to learn"><button type="button" class="mode m1" data-go="ways"><span class="mk">Live online · 1-to-1</span><b>Maths, Physics and Chemistry only</b><span>Your own teacher, your own timetable</span></button><button type="button" class="mode m2" data-go="exams"><span class="mk">Self-paced</span><b>All ${n||''} programs</b><span>Every subject and exam, learn any time</span></button></div>`; }
-function modeTable(){ const y=`<span class="yes" role="img" aria-label="Yes">${tick}</span>`, no='<span class="no">Not offered</span>';
+function modeTable(){ const y=`<span class="yes" role="img" aria-label="Yes">${tick}</span>`, no='<span class="no">Coming soon</span>';
   const R=[['Mathematics','School maths, SAT, PSAT and ACT Math, AP, IB, A Level, JEE',1],['Physics','School boards, AP, IB, A Level, JEE and NEET Physics',1],['Chemistry','School boards, AP, IB, A Level, JEE and NEET Chemistry',1],['Biology and Science','All boards and NEET Biology',0],['English','Common Core, AP, CBSE and SAT Reading & Writing',0],['Commerce and Economics','CBSE, ISC and Cambridge',0],['Reasoning, aptitude and other exam papers','Olympiad reasoning, CUET, NDA GAT, SSC and more',0]];
   return `<div class="mtw"><table class="mtb"><caption>What you can study, and how</caption><thead><tr><th scope="col">Subject</th><th scope="col">Self-paced</th><th scope="col">Live 1-to-1</th></tr></thead><tbody>${R.map(([a,b,l])=>`<tr><th scope="row">${a}<span>${b}</span></th><td>${y}</td><td>${l?y:no}</td></tr>`).join('')}</tbody></table></div>`; }
 function homeView(){
@@ -2442,7 +2442,9 @@ function signable(h){ if(h.indexOf('sopaan-students-v1')<0) return h; const L=lo
    ' }catch(e){} if(n<30) setTimeout(go,200); }'+
    ' if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",function(){ setTimeout(go,50); }); else setTimeout(go,50); })();<\/script>';
   return /<\/body>/i.test(h)?h.replace(/<\/body>(?![\s\S]*<\/body>)/i,js+'</body>'):h+js; }
-function linkable(h){ h=signable(lockable(String(h||''))); return /<\/body>/i.test(h)?h.replace(/<\/body>(?![\s\S]*<\/body>)/i,LINKJS+'</body>'):h+LINKJS; }
+/* Sopi, the study buddy, joins every sheet built on the main sheet design. It only reads what the sheet already shows. */
+const SOPIJS='<script src="'+new URL('sopi-sheet.js?v=1',location.href).href+'"><\/script>';
+function linkable(h){ h=signable(lockable(String(h||''))); if(/feedbackBox/.test(h)&&/sol-line/.test(h)&&!/<\/body>/i.test(h)) h+=SOPIJS; else if(/feedbackBox/.test(h)&&/sol-line/.test(h)) h=h.replace(/<\/body>(?![\s\S]*<\/body>)/i,SOPIJS+'</body>'); return /<\/body>/i.test(h)?h.replace(/<\/body>(?![\s\S]*<\/body>)/i,LINKJS+'</body>'):h+LINKJS; }
 function fileItem(f){ const ch=String(f).match(/^(n11|n12|igh|igo|ibox|ibcam)-([a-z]?\d+)-(\d+[a-z]?)-/i); if(ch) return ('CH'+ch[1]+'-'+ch[2]+'-'+ch[3]).toUpperCase(); const h=String(f).match(/^hcv-(\d+)-(\d+)-/i); if(h) return 'PHYCOP-'+String(+h[1]).padStart(2,'0')+'-'+h[2]; if(/^hcv-demo/i.test(f)) return 'PHYCOP-DEMO'; const m=String(f).match(/uscc-g(\d)-ch(\d+)(?:-lo(\d+))?/i); if(m) return 'USCC'+m[1]+'-CH'+String(+m[2]).padStart(2,'0')+(m[3]?'-LO'+m[3]:''); return String(f).toUpperCase(); }
 window.addEventListener('message',e=>{ const fr=document.getElementById('sframe'); if(!fr||e.source!==fr.contentWindow||!e.data||!e.data.sopaanGo) return;
   const id=fileItem(e.data.sopaanGo);
@@ -3020,5 +3022,13 @@ if(!REF) (async()=>{ firstCat(); if(await loadCatalog()){ if(view.page==='home')
 if(token&&!REF){ refresh().then(startPolling); }
 </script>
 <script src="diag-module.js?v=7"></script>
+<script>
+/* Sopi, the guide on the home page. It answers from the public program list only; nothing typed is stored or sent. */
+window.SopaanGuide={ catalog:()=>catalog||[], currency:()=>CUR, country:()=>COUNTRY, live:p=>liveSub(p), base:'',
+  go:k=>{ SopaanGuide.hide(); setTimeout(()=>k==='exams'?openPrices():goSection(k==='try'?(document.getElementById('trysheet')?'trysheet':'free'):k),60); },
+  actions:p=>{ const A=[], x=f=>()=>{ SopaanGuide.hide(); setTimeout(f,60); }; if(p.demo) A.push(['Open the free lesson',x(()=>openSample(p.demo)),1]); if(!(p.incl||[]).length) A.push(['See the chapters',x(()=>openOwn(p.id))]); A.push([(CUR==='INR'?PAY.upi:PAY.card)?'Buy this program':'Ask to buy',x(()=>openBuy(p))]); return A; } };
+</script>
+<script src="sopi-guide.js?v=2"></script>
+<script>SopaanGuide.place(view.page==='home'&&!token&&!REF);</script>
 </body>
 </html>
