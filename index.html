@@ -2443,7 +2443,7 @@ function signable(h){ if(h.indexOf('sopaan-students-v1')<0) return h; const L=lo
    ' if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",function(){ setTimeout(go,50); }); else setTimeout(go,50); })();<\/script>';
   return /<\/body>/i.test(h)?h.replace(/<\/body>(?![\s\S]*<\/body>)/i,js+'</body>'):h+js; }
 /* Sopi, the study buddy, joins every sheet built on the main sheet design. It only reads what the sheet already shows. */
-const SOPIJS='<script src="'+new URL('sopi-sheet.js?v=1',location.href).href+'"><\/script>';
+const SOPIJS='<script src="'+new URL('sopi-sheet.js?v=2',location.href).href+'"><\/script>';
 function linkable(h){ h=signable(lockable(String(h||''))); if(/feedbackBox/.test(h)&&/sol-line/.test(h)&&!/<\/body>/i.test(h)) h+=SOPIJS; else if(/feedbackBox/.test(h)&&/sol-line/.test(h)) h=h.replace(/<\/body>(?![\s\S]*<\/body>)/i,SOPIJS+'</body>'); return /<\/body>/i.test(h)?h.replace(/<\/body>(?![\s\S]*<\/body>)/i,LINKJS+'</body>'):h+LINKJS; }
 function fileItem(f){ const ch=String(f).match(/^(n11|n12|igh|igo|ibox|ibcam)-([a-z]?\d+)-(\d+[a-z]?)-/i); if(ch) return ('CH'+ch[1]+'-'+ch[2]+'-'+ch[3]).toUpperCase(); const h=String(f).match(/^hcv-(\d+)-(\d+)-/i); if(h) return 'PHYCOP-'+String(+h[1]).padStart(2,'0')+'-'+h[2]; if(/^hcv-demo/i.test(f)) return 'PHYCOP-DEMO'; const m=String(f).match(/uscc-g(\d)-ch(\d+)(?:-lo(\d+))?/i); if(m) return 'USCC'+m[1]+'-CH'+String(+m[2]).padStart(2,'0')+(m[3]?'-LO'+m[3]:''); return String(f).toUpperCase(); }
 window.addEventListener('message',e=>{ const fr=document.getElementById('sframe'); if(!fr||e.source!==fr.contentWindow||!e.data||!e.data.sopaanGo) return;
@@ -3028,7 +3028,7 @@ window.SopaanGuide={ catalog:()=>catalog||[], currency:()=>CUR, country:()=>COUN
   go:k=>{ SopaanGuide.hide(); setTimeout(()=>k==='exams'?openPrices():goSection(k==='try'?(document.getElementById('trysheet')?'trysheet':'free'):k),60); },
   actions:p=>{ const A=[], x=f=>()=>{ SopaanGuide.hide(); setTimeout(f,60); }; if(p.demo) A.push(['Open the free lesson',x(()=>openSample(p.demo)),1]); if(!(p.incl||[]).length) A.push(['See the chapters',x(()=>openOwn(p.id))]); A.push([(CUR==='INR'?PAY.upi:PAY.card)?'Buy this program':'Ask to buy',x(()=>openBuy(p))]); return A; } };
 </script>
-<script src="sopi-guide.js?v=2"></script>
+<script src="sopi-guide.js?v=3"></script>
 <script>SopaanGuide.place(view.page==='home'&&!token&&!REF);</script>
 </body>
 </html>
