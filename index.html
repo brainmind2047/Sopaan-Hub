@@ -2005,6 +2005,7 @@ document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('[d
 const CATK='sopaan_catalog_v1';
 function useCat(j){ catalog=j.programs; SITE=j.site||SITE; PAY=j.pay||PAY; }
 function savedCat(){ try{ const j=JSON.parse(localStorage.getItem(CATK)||'null'); return j&&Array.isArray(j.programs)&&j.programs.length&&Date.now()-j.at<7*864e5?j:null; }catch(e){ return null; } }
+async function firstCat(){ if(catalog) return; try{ const j=await (await fetch('catalog.json')).json(); if(!catalog&&j&&(j.programs||[]).length){ useCat(j); if(view.page==='home'||view.page==='login') render(); } }catch(e){} }
 async function loadCatalog(){ let j; for(let i=0;i<4;i++){ j=await api('catalog'); if(j&&j.ok&&(j.programs||[]).length) break; if(i<3) await new Promise(r=>setTimeout(r,1500*(i+1))); }
   const pg=()=>view.page==='home'||view.page==='login';
   if(!(j&&j.ok&&(j.programs||[]).length)){ if(!catalog){ catFail=true; if(pg()) render(); } return false; }
@@ -3011,7 +3012,7 @@ if('serviceWorker' in navigator && location.protocol==='https:'){ navigator.serv
 if(!REF){ const c=savedCat(); if(c) useCat(c); }
 render();
 try{ const sm=location.search.match(/[?&]src=([A-Za-z0-9_-]{2,40})/); if(sm){ sessionStorage.setItem('sp_src',sm[1]); hit('exams:src-'+sm[1]); } }catch(e){}
-if(!REF) (async()=>{ if(await loadCatalog()){ if(view.page==='home') hit('home');
+if(!REF) (async()=>{ firstCat(); if(await loadCatalog()){ if(view.page==='home') hit('home');
   const rnq=new URLSearchParams(location.search).get('renew'), rn=rnq?[0,rnq]:null; if(rn){ const sid=(location.search.match(/[?&]sid=([\w-]+)/)||[])[1]||'', n=decodeURIComponent((location.search.match(/[?&]n=([^&]*)/)||[])[1]||''); history.replaceState(null,'',location.pathname+location.hash);
     if(/^MIX~/.test(rnq)){ api('ownMix',{id:rnq}).then(j=>{ if(!j.ok) return toast(j.msg||'Please contact us to renew this program.'); const n2=j.list.length; openBuy({id:'MIX~'+j.list.map(x=>x.id).join('+'),name:'My own program · '+n2+' chapter'+(n2>1?'s':''),board:'',ptype:'',incl:[],inr:j.list.reduce((t,x)=>t+x.inr,0),usd:j.list.reduce((t,x)=>t+x.usd,0)},{sid,n}); }); return; }
     const p=catalog.find(x=>x.id===rn[1]); if(p&&priceOf(p)) openBuy(p,{sid,n}); else toast('Please contact us to renew this program.'); }
