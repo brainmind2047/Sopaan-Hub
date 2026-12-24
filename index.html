@@ -714,6 +714,9 @@ td{padding:12px 14px;border-bottom:1px solid #EFE8D6;vertical-align:middle}
 .xbd{display:flex;flex-direction:column;gap:10px}.xbh{margin:6px 0 0;font-size:17px;color:var(--navy);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;text-transform:none;letter-spacing:0}.xbh span{font-size:13.5px;font-weight:600;color:var(--soft)}
 .xtc .xst{flex:1 1 auto}.xst b,.xst span{white-space:nowrap}
 @media (max-width:640px){.xg3>.xt.xts:nth-child(5){grid-column:span 3}.xgrid>.xt.xts.xw{grid-column:1/-1}.xtc .xst{flex-basis:42%}}
+.plg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.plc{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;border:1px solid var(--eline);border-radius:16px;padding:14px;cursor:pointer;min-height:76px;color:var(--etx)}.plc:hover,.plc:focus-visible{border-color:var(--ep);box-shadow:0 12px 26px -14px rgba(79,70,229,.5);outline:none}.plc.on{border:2px solid var(--ep);background:var(--epl)}
+.plk{flex:none;width:48px;height:48px;border-radius:50%;background:var(--epl);color:var(--ep2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}.plc>span:last-child{display:flex;flex-direction:column;gap:2px;min-width:0}.plc b{font-size:16px}.plc>span:last-child>span{font-size:13.5px;color:var(--emut);line-height:1.4}.plcs{padding-bottom:8px!important}
+@media (max-width:1000px){.plg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:640px){.plg{gap:8px}.plc{flex-direction:column;align-items:flex-start;gap:8px;padding:12px}.plk{width:40px;height:40px;font-size:13px}.plc b{font-size:15px}.plc>span:last-child>span{font-size:12.5px}.edt .epill{white-space:normal;text-align:left}}
 </style>
 
 <style>
@@ -1985,6 +1988,12 @@ function diagSec(){ return `<section class="wrap psec" id="diagnostic" aria-labe
  <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn sgold" type="button" data-diag="">Take the free test</button><button class="btn ghost" type="button" data-diag="" style="background:transparent!important;color:#F4EFDF!important;border-color:#E0C27F">Booklets for schools</button></div></div>
  <ul style="margin:0;padding-left:18px;line-height:1.7;color:#F4EFDF"><li>Adaptive: harder after a right answer, easier after a wrong one</li><li>A fresh paper every time</li><li>Skills, topics, levels and misconceptions</li><li>Student and class reports as PDF</li><li>Teachers: upload paper answers, get class reports</li></ul></div></section>`; }
 const PARTS=[['programs','Find your program','Search by exam or by subject, open any program to see its chapters, and try a free lesson.'],['how','How it works','Every chapter follows the same four steps, and parents see progress in clear reports.'],['fees','Ways to learn and fees','Learn on your own or with a teacher. Every program has its own price, and you can buy online.'],['free','Free tests','Free diagnostic and placement tests that show exactly where a student stands.'],['results','Results and teachers','What our students have achieved, and the people who teach them.'],['career','Career guidance','From choosing subjects to choosing a career.']];
+/* where we teach: each country opens the curriculum families there usually ask for */
+const PLACES=[['US','United States','Common Core · AP · SAT · ACT · contests','us','US'],['CA','Canada','Ontario Grades 9–12 · AP · math contests','ont','CA'],['UK','United Kingdom','A Level · International GCSE · Oxford MAT','edx','GB'],['UAE','UAE and the Gulf','IB · IGCSE · A Level · CBSE','camb','AE'],['SG','Singapore','IB · IGCSE · A Level','ib','SG'],['AU','Australia and New Zealand','IB · IGCSE · SAT','ib','AU'],['IN','India','CBSE · ICSE · JEE · NEET','cbse','IN'],['+','Anywhere else','Pick any program and learn online','','']];
+function placesSec(){ if(!(catalog||[]).length) return '';
+  return `<section class="ewrap esec plcs" id="countries" aria-labelledby="plh"><div class="ehead"><span class="kick">Online, worldwide</span><h2 id="plh" class="ph2">Learn with us, wherever you live</h2><p>Courses and exams that students in each country often choose. Everything is online, live classes are planned in your own time zone, and fees are in US dollars outside India.</p></div>
+   <div class="plg">${PLACES.map(([c,n,d,x,cc])=>`<button type="button" class="plc${cc&&cc===COUNTRY?' on':''}" ${x?`data-place="${x}|${cc}"`:'data-prices'}><span class="plk" aria-hidden="true">${c}</span><span><b>${esc(n)}</b><span>${esc(d)}</span></span></button>`).join('')}</div></section>`; }
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-place]'); if(!b) return; openX(b.dataset.place.split('|')[0],'',b); });
 function partHead(n){ return `<span class="partanch" id="part-${PARTS[n-1][0]}"></span>`; }
 const fold=(id,t,d,body)=>body?`<details class="fold" id="${id}"><summary><span><b>${t}</b><span>${d}</span></span></summary>${body}</details>`:'';
 function partNav(){ return `<nav class="partnav ewrap" aria-label="On this page">${PARTS.map(([id,t],k)=>`<a href="#part-${id}" data-go="part-${id}"><b>${String(k+1).padStart(2,'0')}</b><span>${t}</span></a>`).join('')}</nav>`; }
@@ -1994,7 +2003,7 @@ function homeView(){
   const opts=ps.length? BOARDS.filter(([k])=>ps.some(p=>subjOf(p)==='math'&&boardOf(p)===k)).map(x=>'Maths · '+x[1]).concat(['Physics','Chemistry','Biology']).concat(ps.filter(p=>subjOf(p)==='eng').length?['English (self-paced)']:[]).concat(ps.filter(p=>subjOf(p)==='mind').length?['Mind Lab · Reasoning (self-paced)']:[]) : ['Mathematics','Physics','Chemistry','Biology'];
   const how=[['Learn the idea','Each chapter opens with clear theory and worked examples, written for your board.'],['Practise each objective','Practice is grouped by learning objective, with worked solutions, so you build one skill at a time.'],['Test yourself','Timed tests with one attempt each show what you can really do, without second chances.'],['See your report','Scores by chapter and objective show strengths and the exact next step. Parents get reports weekly, fortnightly or monthly.']];
   return careerBar()+siteNav()+`<div class="edt"><section class="ehero" id="top"><div class="ewrap ehgrid">
-   <div class="ehcopy"><span class="epill"><i></i>Brain &amp; Mind Academy · Sopaan learning hub</span>
+   <div class="ehcopy"><span class="epill"><i></i>Online for students in the US, Canada, UK, UAE, Singapore, Australia and India</span>
     <h1 class="eh1">Learn smarter for <span class="egrad">every exam</span>, one step at a time.</h1>
     <p class="elead">Courses, live one-to-one classes, practice, timed tests and parent reports for Maths, Physics, Chemistry, Biology, English and Reasoning. Built for US Common Core, AP, SAT, PSAT, ACT, IB, IGCSE and A Level, and for Indian boards and entrance exams, by teachers with ${new Date().getFullYear()-2010}+ years of experience.</p>
     <div class="ecta"><button class="ebtn ep" type="button" data-go="enquire">${ctaText()}</button>${(SITE.samples||[]).length||(catalog||[]).some(p=>p.demo)?'<button class="ebtn eg" type="button" data-go="trysheet">Try a free demo lesson</button>':'<button class="ebtn eg" type="button" data-go="exams">Explore programs</button>'}</div><p class="plhint"><button type="button" class="lnk" data-placement>Not sure where to start? Take the free 15-minute placement test →</button></p><p class="plhint" style="margin-top:6px">${vlink('sopaan-overview','Watch the 50-second tour of Sopaan')}</p>
@@ -2003,6 +2012,7 @@ function homeView(){
    </div>
    <div class="ehmock">${heroMock()}</div></div></section>
   ${examStrip()}
+  ${placesSec()}
   ${partHead(1)}
   ${examSec()}
   ${partHead(2)}
