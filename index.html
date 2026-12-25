@@ -556,7 +556,7 @@ td{padding:12px 14px;border-bottom:1px solid #EFE8D6;vertical-align:middle}
 
 .snav .slinks{gap:2px;flex-wrap:nowrap;min-width:0}.snav .slinks a,.snav .btn,.snav .brand .bt1,.snav .brand .bt2{white-space:nowrap}.snav .snin{gap:14px}
 @media (max-width:1320px){.snav .slinks a{font-size:14px;padding:8px 7px}}
-@media (max-width:1280px){.snav .slinks a[data-go=faq],.snav .slinks a[data-go=part-results]{display:none}}@media (max-width:1060px){.snav .slinks a[data-go=part-free]{display:none}}@media (min-width:901px) and (max-width:1280px){.snav .brand .bt1{display:none}}@media (min-width:901px){.snav .slinks{min-width:0;overflow:hidden}.snav .slinks a{flex:none}}
+@media (min-width:901px){.snav .slinks.fit1 a{font-size:14.5px!important;padding:8px 6px}.snav .slinks.fit1 a::after{left:6px;right:6px}.snav .slinks a.off{display:none!important}}@media (min-width:901px) and (max-width:1280px){.snav .brand .bt1{display:none}}@media (min-width:901px){.snav .slinks{min-width:0;overflow:hidden}.snav .slinks a{flex:none}}
 .snav .btn.sgold{background:var(--ep);color:#fff;border:none;border-radius:999px;font-family:var(--ejak);font-weight:700;box-shadow:0 6px 16px rgba(79,70,229,.25)}
 .snav .btn.slog{background:#fff;color:var(--etx);border:1px solid var(--eline);border-radius:999px;font-family:var(--ejak);font-weight:700}
 /* buttons */
@@ -1143,6 +1143,9 @@ function openTeachers(from){ const T=SITE.teachers||[], el=document.getElementBy
   const b=el.querySelector('.dbody'); b.dataset.k='teachers'; b.dataset.xl=''; b.innerHTML=T.map(t=>`<div class="tpan">${trFull(t)}</div>`).join('')+`<button type="button" class="btn gold" data-go="enquire" style="width:100%;padding:13px">${ctaText()}</button>`; b.scrollTop=0; b.querySelector('[data-go]').onclick=()=>goSection('enquire');
   el.hidden=false; requestAnimationFrame(()=>el.classList.add('open')); document.body.style.overflow='hidden'; el.querySelectorAll('[data-dclose]').forEach(x=>x.onclick=closeDrawer); el.querySelector('.dx').focus(); }
 /* light up the menu tab of the section on screen */
+/* top menu: every word is shown whole. If space is short the menu first tightens, then the least needed links step out one by one. */
+function navFit(){ const n=document.querySelector('.snav .slinks'); if(!n) return; const L=[...n.querySelectorAll('a')]; n.classList.remove('fit1'); L.forEach(a=>a.classList.remove('off')); if(innerWidth<901) return; const over=()=>n.scrollWidth>n.clientWidth+1||(L.filter(a=>!a.classList.contains('off')).pop()||n).getBoundingClientRect().right>n.getBoundingClientRect().right+1; if(over()) n.classList.add('fit1'); for(const g of ['part-results','part-free','faq','part-how','part-fees']){ if(!over()) break; const a=L.find(x=>x.dataset.go===g); if(a) a.classList.add('off'); } }
+let nfT=0; const nfSoon=()=>{ cancelAnimationFrame(nfT); nfT=requestAnimationFrame(navFit); }; addEventListener('resize',nfSoon); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(nfSoon); if(document.fonts&&document.fonts.addEventListener) document.fonts.addEventListener('loadingdone',nfSoon); new MutationObserver(m=>{ if(m.some(x=>[...x.addedNodes].some(y=>y.nodeType===1&&(y.matches('.snav')||y.querySelector&&y.querySelector('.snav'))))) nfSoon(); }).observe(document.documentElement,{childList:true,subtree:true});
 let spyT=0; function spy(){ spyT=0; if(view.page!=='home'||token) return; let cur=''; document.querySelectorAll('.slinks a[data-go^="part-"]').forEach(a=>{ const e=document.getElementById(a.dataset.go); if(e){ const t=e.getBoundingClientRect().top; if(t<innerHeight*.4&&(!cur||t>cur[1])) cur=[a.dataset.go,t]; } }); document.querySelectorAll('.slinks a[data-go]').forEach(a=>{ if(cur&&a.dataset.go===cur[0]) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); }); }
 addEventListener('scroll',()=>{ if(!spyT) spyT=setTimeout(spy,120); },{passive:true});
 document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('[data-teachers]'); if(t){ e.preventDefault(); openTeachers(t); } });
@@ -2474,7 +2477,7 @@ function signable(h){ if(h.indexOf('sopaan-students-v1')<0) return h; const L=lo
    ' if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",function(){ setTimeout(go,50); }); else setTimeout(go,50); })();<\/script>';
   return /<\/body>/i.test(h)?h.replace(/<\/body>(?![\s\S]*<\/body>)/i,js+'</body>'):h+js; }
 /* Sopi, the study buddy, joins every sheet built on the main sheet design. It only reads what the sheet already shows. */
-const SOPIJS='<script src="'+new URL('sopi-sheet.js?v=11',location.href).href+'"><\/script>';
+const SOPIJS='<script src="'+new URL('sopi-sheet.js?v=12',location.href).href+'"><\/script>';
 function linkable(h){ h=signable(lockable(String(h||''))); if(/feedbackBox/.test(h)&&/sol-line/.test(h)&&!/<\/body>/i.test(h)) h+=SOPIJS; else if(/feedbackBox/.test(h)&&/sol-line/.test(h)) h=h.replace(/<\/body>(?![\s\S]*<\/body>)/i,SOPIJS+'</body>'); return /<\/body>/i.test(h)?h.replace(/<\/body>(?![\s\S]*<\/body>)/i,LINKJS+'</body>'):h+LINKJS; }
 function fileItem(f){ const ch=String(f).match(/^(n11|n12|igh|igo|ibox|ibcam)-([a-z]?\d+)-(\d+[a-z]?)-/i); if(ch) return ('CH'+ch[1]+'-'+ch[2]+'-'+ch[3]).toUpperCase(); const h=String(f).match(/^hcv-(\d+)-(\d+)-/i); if(h) return 'PHYCOP-'+String(+h[1]).padStart(2,'0')+'-'+h[2]; if(/^hcv-demo/i.test(f)) return 'PHYCOP-DEMO'; const m=String(f).match(/uscc-g(\d)-ch(\d+)(?:-lo(\d+))?/i); if(m) return 'USCC'+m[1]+'-CH'+String(+m[2]).padStart(2,'0')+(m[3]?'-LO'+m[3]:''); return String(f).toUpperCase(); }
 window.addEventListener('message',e=>{ const fr=document.getElementById('sframe'); if(!fr||e.source!==fr.contentWindow||!e.data||!e.data.sopaanGo) return;
@@ -3068,7 +3071,7 @@ window.SopaanGuide={ catalog:()=>catalog||[], currency:()=>CUR, country:()=>COUN
   go:k=>{ SopaanGuide.hide(); setTimeout(()=>k==='exams'?openPrices():goSection(k==='try'?(document.getElementById('trysheet')?'trysheet':'free'):k),60); },
   actions:p=>{ const A=[], x=f=>()=>{ SopaanGuide.hide(); setTimeout(f,60); }; if(p.demo) A.push(['Open the free lesson',x(()=>openSample(p.demo)),1]); if(!(p.incl||[]).length) A.push(['See the chapters',x(()=>openOwn(p.id))]); A.push([(CUR==='INR'?PAY.upi:PAY.card)?'Buy this program':'Ask to buy',x(()=>openBuy(p))]); return A; } };
 </script>
-<script src="sopi-guide.js?v=11"></script>
+<script src="sopi-guide.js?v=12"></script>
 <script src="sopi-study.js?v=2"></script>
 <script>SopaanGuide.place(!REF&&view.page!=='refer');</script>
 </body>
