@@ -830,7 +830,7 @@ function render(){
   else if(view.page==='login') app.innerHTML=loginView();
   else if(!D) app.innerHTML=header('',role)+loading();
   else app.innerHTML= role==='student'?studentView(): role==='teacher'?staffView('teacher'): staffView('admin');
-  app.classList.toggle('hpg',view.page==='home'); if(view.page==='home') usWords(app); try{ if(window.SopaanGuide&&SopaanGuide.place) SopaanGuide.place(view.page==='home'&&!token&&!REF); }catch(e){}
+  app.classList.toggle('hpg',view.page==='home'); if(view.page==='home') usWords(app); try{ if(window.SopaanGuide&&SopaanGuide.place) SopaanGuide.place(!REF&&view.page!=='refer'); }catch(e){}
   bind(); drawClock();
 }
 /* American spelling on the home page for visitors in the US and Canada (text only; form values stay the same) */
@@ -3056,12 +3056,12 @@ if(token&&!REF){ refresh().then(startPolling); }
 <script src="diag-module.js?v=7"></script>
 <script>
 /* Sopi, the guide on the home page. It answers from the public program list only; nothing typed is stored or sent. */
-window.SopaanGuide={ catalog:()=>catalog||[], currency:()=>CUR, country:()=>COUNTRY, live:p=>liveSub(p), site:()=>SITE, open:t=>{ SopaanGuide.hide(true); const [m,v]=t.split(':'); setTimeout(()=>m==='d'?openDrawer(v):m==='x'?openX(v,''):m==='p'?openPrices():goSection(v==='trysheet'&&!document.getElementById(v)?'free':v),60); }, teacher:n=>{ openTeachers(null); const i=(SITE.teachers||[]).findIndex(t=>t.name===n), b=document.querySelector('#pdrawer .dbody'), p=b&&b.querySelectorAll('.tpan')[i]; if(p){ b.scrollTop+=p.getBoundingClientRect().top-b.getBoundingClientRect().top-8; p.classList.add('tpon'); } }, base:'',
+window.SopaanGuide={ catalog:()=>catalog||[], currency:()=>CUR, country:()=>COUNTRY, live:p=>liveSub(p), role:()=>token&&D?role:view.page==='login'?'login':token?role:'', site:()=>SITE, open:t=>{ SopaanGuide.hide(true); const [m,v]=t.split(':'); setTimeout(()=>m==='d'?openDrawer(v):m==='x'?openX(v,''):m==='p'?openPrices():goSection(v==='trysheet'&&!document.getElementById(v)?'free':v),60); }, teacher:n=>{ openTeachers(null); const i=(SITE.teachers||[]).findIndex(t=>t.name===n), b=document.querySelector('#pdrawer .dbody'), p=b&&b.querySelectorAll('.tpan')[i]; if(p){ b.scrollTop+=p.getBoundingClientRect().top-b.getBoundingClientRect().top-8; p.classList.add('tpon'); } }, base:'',
   go:k=>{ SopaanGuide.hide(); setTimeout(()=>k==='exams'?openPrices():goSection(k==='try'?(document.getElementById('trysheet')?'trysheet':'free'):k),60); },
   actions:p=>{ const A=[], x=f=>()=>{ SopaanGuide.hide(); setTimeout(f,60); }; if(p.demo) A.push(['Open the free lesson',x(()=>openSample(p.demo)),1]); if(!(p.incl||[]).length) A.push(['See the chapters',x(()=>openOwn(p.id))]); A.push([(CUR==='INR'?PAY.upi:PAY.card)?'Buy this program':'Ask to buy',x(()=>openBuy(p))]); return A; } };
 </script>
-<script src="sopi-guide.js?v=9"></script>
+<script src="sopi-guide.js?v=10"></script>
 <script src="sopi-study.js?v=2"></script>
-<script>SopaanGuide.place(view.page==='home'&&!token&&!REF);</script>
+<script>SopaanGuide.place(!REF&&view.page!=='refer');</script>
 </body>
 </html>
