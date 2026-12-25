@@ -2361,6 +2361,7 @@ function studentView(){
    ${homeworkCard('Homework')}
    ${revisionCard()}
    ${homeworkCard('Extra')}
+   ${window.moreCard?moreCard():''}
    ${timetableCard()}
    ${fbClassCard()}
    ${classRecordCard()}
@@ -2432,7 +2433,7 @@ function classRecordCard(){ const r=D.classRecord; if(!r||!r.total) return notes
 function notesCard(){ const n=D.notes||[]; if(!n.length) return '';
   return `<div class="card"><span class="seclabel">Notes from your classes</span><div style="margin-top:10px;display:flex;flex-direction:column;gap:10px">${n.map(x=>`<div style="border-left:3px solid var(--gold);padding:4px 12px"><span style="font-size:13px;color:var(--soft)">${esc(fmtWhen(x.start))}</span><div style="font-size:15px;line-height:1.5;white-space:pre-line">${esc(x.notes)}</div></div>`).join('')}</div></div>`; }
 function doubtsCard(){ const d=D.doubts||[];
-  return `<div class="card"><div class="row" style="justify-content:space-between"><span class="seclabel">My doubts</span><button class="btn ghost sm" data-ask="" type="button">Ask a doubt</button></div>${d.length?`<div style="margin-top:10px;border:1px solid #EFE8D6;border-radius:12px">${d.map(x=>`<div class="att"><span style="flex:1;min-width:0"><b style="display:block;font-size:15px">${esc(x.question)}</b><span style="font-size:13px;color:var(--soft)">${x.title?esc(x.title)+' · ':''}${x.asked?new Date(x.asked).toLocaleDateString():''}</span>${x.answer?`<div style="margin-top:6px;font-size:14.5px;background:var(--okbg);color:#1F4F33;border-radius:8px;padding:8px 10px">${esc(x.answer)}</div>`:''}</span>${x.status==='Open'?'<span class="pill p-gold">Waiting</span>':'<span class="pill p-ok">Answered</span>'}</div>`).join('')}</div>`:'<p style="color:var(--soft);font-size:14.5px;margin:8px 0 0">Stuck on something? Ask here or from inside a sheet. Your teacher will answer, often in your next class.</p>'}</div>`; }
+  return `<div class="card"><div class="row" style="justify-content:space-between"><span class="seclabel">My doubts</span><button class="btn ghost sm" data-ask="" type="button">Ask a doubt</button></div>${d.length?`<div style="margin-top:10px;border:1px solid #EFE8D6;border-radius:12px">${d.map(x=>`<div class="att"><span style="flex:1;min-width:0"><b style="display:block;font-size:15px">${esc(window.doubtText?doubtText(x.question):x.question)}</b><span style="font-size:13px;color:var(--soft)">${x.title?esc(x.title)+' · ':''}${x.asked?new Date(x.asked).toLocaleDateString():''}</span>${x.answer?`<div style="margin-top:6px;font-size:14.5px;background:var(--okbg);color:#1F4F33;border-radius:8px;padding:8px 10px">${esc(x.answer)}</div>`:''}</span>${x.status==='Open'?'<span class="pill p-gold">Waiting</span>':'<span class="pill p-ok">Answered</span>'}</div>`).join('')}</div>`:'<p style="color:var(--soft);font-size:14.5px;margin:8px 0 0">Stuck on something? Ask here or from inside a sheet. Your teacher will answer, often in your next class.</p>'}</div>`; }
 function askBox(item,title){ const d=document.createElement('div'); d.className='confirm'; d.innerHTML=`<div class="box" role="dialog" aria-modal="true" aria-labelledby="akt"><h2 id="akt" style="font-size:22px">Ask your teacher</h2><p style="color:var(--soft);margin:6px 0 0">${title?'About: '+esc(title):'Any question about your program'}</p><label class="l" for="akq">Your question</label><textarea class="f" id="akq" rows="4" placeholder="e.g. I don't understand question 4 in practice set 2"></textarea><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn ghost" type="button" data-no>Cancel</button><button class="btn" type="button" data-yes>Send</button></div></div>`;
   document.body.appendChild(d); d.querySelector('#akq').focus(); d.querySelector('[data-no]').onclick=()=>d.remove();
   d.querySelector('[data-yes]').onclick=async()=>{ const q=d.querySelector('#akq').value.trim(); if(q.length<3){ toast('Type your question.'); return; } const j=await api('askDoubt',{item:item||'',question:q}); d.remove(); toast(j.ok?'Sent to your teacher.':j.msg); if(j.ok) refresh(); }; }
@@ -2467,7 +2468,7 @@ function signable(h){ if(h.indexOf('sopaan-students-v1')<0) return h; const L=lo
    ' if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",function(){ setTimeout(go,50); }); else setTimeout(go,50); })();<\/script>';
   return /<\/body>/i.test(h)?h.replace(/<\/body>(?![\s\S]*<\/body>)/i,js+'</body>'):h+js; }
 /* Sopi, the study buddy, joins every sheet built on the main sheet design. It only reads what the sheet already shows. */
-const SOPIJS='<script src="'+new URL('sopi-sheet.js?v=9',location.href).href+'"><\/script>';
+const SOPIJS='<script src="'+new URL('sopi-sheet.js?v=10',location.href).href+'"><\/script>';
 function linkable(h){ h=signable(lockable(String(h||''))); if(/feedbackBox/.test(h)&&/sol-line/.test(h)&&!/<\/body>/i.test(h)) h+=SOPIJS; else if(/feedbackBox/.test(h)&&/sol-line/.test(h)) h=h.replace(/<\/body>(?![\s\S]*<\/body>)/i,SOPIJS+'</body>'); return /<\/body>/i.test(h)?h.replace(/<\/body>(?![\s\S]*<\/body>)/i,LINKJS+'</body>'):h+LINKJS; }
 function fileItem(f){ const ch=String(f).match(/^(n11|n12|igh|igo|ibox|ibcam)-([a-z]?\d+)-(\d+[a-z]?)-/i); if(ch) return ('CH'+ch[1]+'-'+ch[2]+'-'+ch[3]).toUpperCase(); const h=String(f).match(/^hcv-(\d+)-(\d+)-/i); if(h) return 'PHYCOP-'+String(+h[1]).padStart(2,'0')+'-'+h[2]; if(/^hcv-demo/i.test(f)) return 'PHYCOP-DEMO'; const m=String(f).match(/uscc-g(\d)-ch(\d+)(?:-lo(\d+))?/i); if(m) return 'USCC'+m[1]+'-CH'+String(+m[2]).padStart(2,'0')+(m[3]?'-LO'+m[3]:''); return String(f).toUpperCase(); }
 window.addEventListener('message',e=>{ const fr=document.getElementById('sframe'); if(!fr||e.source!==fr.contentWindow||!e.data||!e.data.sopaanGo) return;
@@ -2532,10 +2533,10 @@ const P=id=>(D.programs||[]).find(p=>p.id===id);
 const pname=id=>{ const p=P(id); return p?p.name:((D&&D.ownNames||{})[id]||id); };
 const tname=id=>{ const t=(D.teachers||[]).find(t=>t.id===id); return t?t.name:(id||'—'); };
 function staffView(kind){
-  const tabs = kind==='admin'? [['home','Home'],['teachers','Teachers & programs'],['referrals','Enquiries'+newRefs()],['students','All students'],['classview','Class view'],['calendar','Calendar'],['doubts','Doubts'+openDoubts()],['notices','Announcements'],['enrol','Quick enrol'],['addprog','Add program'],['payments','Payments'],['codes','Discount codes'],['feedback','Feedback'],['issues','Mistake reports'+(qiNew()||'')],['insights','Insights'],['builder','Test builder'],['upload','Upload sheets'],['map','Programs & mapping'],['classes','Class log']]
+  const tabs = kind==='admin'? [['home','Home'],['teachers','Teachers & programs'],['referrals','Enquiries'+newRefs()],['students','All students'],['support','Needs support'+(window.supportCount?supportCount():'')],['classview','Class view'],['calendar','Calendar'],['doubts','Doubts'+openDoubts()],['notices','Announcements'],['enrol','Quick enrol'],['addprog','Add program'],['payments','Payments'],['codes','Discount codes'],['feedback','Feedback'],['issues','Mistake reports'+(qiNew()||'')],['insights','Insights'],['builder','Test builder'],['upload','Upload sheets'],['map','Programs & mapping'],['classes','Class log']]
     : [['home','Home'],['students','My students'],['classview','Class view'],['calendar','Calendar'],['doubts','Doubts'+openDoubts()],['notices','Announcements'],['enrol','Quick enrol'],['builder','Test builder'],['classes','Class log'],['feedback','My feedback'],['map','My programs']];
   if(!view.tab) view.tab=tabs[0][0];
-  const body= view.tab==='teachers'?aTeachers(): view.tab==='students'?studentsTab(kind): view.tab==='enrol'?enrolTab(kind): view.tab==='addprog'?addProgTab(): view.tab==='upload'?uploadTab(): view.tab==='builder'?builderTab(): view.tab==='classview'?classViewTab(): view.tab==='payments'?paymentsTab(): view.tab==='codes'?codesTab(): view.tab==='feedback'?feedbackTab(): view.tab==='issues'?issuesTab(): view.tab==='insights'?insightsTab(): view.tab==='classes'?classLog(): view.tab==='calendar'?calendarTab(kind): view.tab==='home'?homeTab(kind): view.tab==='referrals'?referralsTab(): view.tab==='doubts'?doubtsTab(): view.tab==='notices'?noticesTab(kind): mapTab();
+  const body= view.tab==='teachers'?aTeachers(): view.tab==='students'?studentsTab(kind): view.tab==='enrol'?enrolTab(kind): view.tab==='addprog'?addProgTab(): view.tab==='upload'?uploadTab(): view.tab==='builder'?builderTab(): view.tab==='classview'?classViewTab(): view.tab==='support'&&kind==='admin'?supportTab(): view.tab==='payments'?paymentsTab(): view.tab==='codes'?codesTab(): view.tab==='feedback'?feedbackTab(): view.tab==='issues'?issuesTab(): view.tab==='insights'?insightsTab(): view.tab==='classes'?classLog(): view.tab==='calendar'?calendarTab(kind): view.tab==='home'?homeTab(kind): view.tab==='referrals'?referralsTab(): view.tab==='doubts'?doubtsTab(): view.tab==='notices'?noticesTab(kind): mapTab();
   return header(kind==='admin'?'Admin':'Teacher panel',kind==='admin'?'Admin':'Teacher'+(D.me&&D.me.name?' · '+esc(D.me.name):''))+`<div class="wrap"><div class="tabs" style="margin-bottom:18px">${tabs.map(([k,l])=>`<button type="button" class="tab ${view.tab===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}<button type="button" class="tab" data-reload style="margin-left:auto">Refresh</button></div>${body}</div>`;
 }
 function studentsTab(kind){
@@ -2689,7 +2690,7 @@ function homeTab(kind){
   </div>`;
 }
 function doubtsTab(){ const d=D.doubts||[], nm=id=>{ const s=D.students.find(x=>x.id===id); return s?s.name||id:id; };
-  return `<h1 style="font-size:32px;margin-bottom:12px">Doubts</h1><div class="tbox">${d.map(x=>`<div class="att"><span style="flex:1;min-width:0"><b>${esc(nm(x.sid))}</b> <span class="mono" style="font-size:12.5px;color:var(--soft)">${esc(x.sid)}</span>${x.title?' · <span style="color:var(--soft)">'+esc(x.title)+'</span>':''}<div style="font-size:15.5px;margin:4px 0">${esc(x.question)}</div>${x.status==='Open'?`<div class="row" style="gap:8px"><input class="f" data-ansin="${esc(x.id)}" placeholder="Short answer (or leave empty: 'Discussed in class')" style="flex:1 1 260px"><button class="btn sm" data-ans="${esc(x.id)}" type="button">Mark answered</button></div>`:`<div style="font-size:14.5px;background:var(--okbg);color:#1F4F33;border-radius:8px;padding:8px 10px">${esc(x.answer)}</div>`}</span>${x.status==='Open'?'<span class="pill p-gold">Open</span>':'<span class="pill p-ok">Answered</span>'}</div>`).join('')||'<div class="att" style="color:var(--soft)">No doubts yet. Students can ask from inside any sheet.</div>'}</div>`; }
+  return `<h1 style="font-size:32px;margin-bottom:12px">Doubts</h1><div class="tbox">${d.map(x=>`<div class="att"><span style="flex:1;min-width:0"><b>${esc(nm(x.sid))}</b> <span class="mono" style="font-size:12.5px;color:var(--soft)">${esc(x.sid)}</span>${x.title?' · <span style="color:var(--soft)">'+esc(x.title)+'</span>':''}<div style="font-size:15.5px;margin:4px 0">${esc(window.doubtText?doubtText(x.question):x.question)}</div>${x.status==='Open'?`<div class="row" style="gap:8px"><input class="f" data-ansin="${esc(x.id)}" placeholder="Short answer (or leave empty: 'Discussed in class')" style="flex:1 1 260px"><button class="btn sm" data-ans="${esc(x.id)}" type="button">Mark answered</button></div>`:`<div style="font-size:14.5px;background:var(--okbg);color:#1F4F33;border-radius:8px;padding:8px 10px">${esc(x.answer)}</div>`}</span>${x.status==='Open'?'<span class="pill p-gold">Open</span>':'<span class="pill p-ok">Answered</span>'}</div>`).join('')||'<div class="att" style="color:var(--soft)">No doubts yet. Students can ask from inside any sheet.</div>'}</div>`; }
 function noticesTab(kind){ const progs=D.programs||[];
   const aud= kind==='admin'? `<option value="All">Everyone</option>${(D.teachers||[]).map(t=>`<option value="${esc(t.id)}">Students of ${esc(t.name)}</option>`).join('')}${progs.map(p=>`<option value="${esc(p.id)}">Program: ${esc(p.name)}</option>`).join('')}`
     : `<option value="${esc(D.me.id)}">All my students</option>${progs.map(p=>`<option value="${esc(p.id)}">Program: ${esc(p.name)}</option>`).join('')}`;
@@ -2985,7 +2986,7 @@ function bind(){
   app.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>openPreview(b.dataset.pv,b.dataset.pvp||''));
   if(view.tab==='upload') wireUpload();
   if(view.tab==='builder') wireBuilder();
-  if(view.tab==='classview') wireClassView();
+  if(view.tab==='classview') wireClassView(); if(view.tab==='support'&&window.wireSupport) wireSupport(); if(window.wireMore) wireMore();
   if(view.tab==='payments') wirePayments();
   if(view.tab==='codes') wireCodes();
   if(view.tab==='feedback') wireFeedback();
@@ -3054,13 +3055,14 @@ if(!REF) (async()=>{ firstCat(); if(await loadCatalog()){ if(view.page==='home')
 if(token&&!REF){ refresh().then(startPolling); }
 </script>
 <script src="diag-module.js?v=7"></script>
+<script src="support.js?v=1"></script>
 <script>
 /* Sopi, the guide on the home page. It answers from the public program list only; nothing typed is stored or sent. */
 window.SopaanGuide={ catalog:()=>catalog||[], currency:()=>CUR, country:()=>COUNTRY, live:p=>liveSub(p), role:()=>token&&D?role:view.page==='login'?'login':token?role:'', site:()=>SITE, open:t=>{ SopaanGuide.hide(true); const [m,v]=t.split(':'); setTimeout(()=>m==='d'?openDrawer(v):m==='x'?openX(v,''):m==='p'?openPrices():goSection(v==='trysheet'&&!document.getElementById(v)?'free':v),60); }, teacher:n=>{ openTeachers(null); const i=(SITE.teachers||[]).findIndex(t=>t.name===n), b=document.querySelector('#pdrawer .dbody'), p=b&&b.querySelectorAll('.tpan')[i]; if(p){ b.scrollTop+=p.getBoundingClientRect().top-b.getBoundingClientRect().top-8; p.classList.add('tpon'); } }, base:'',
   go:k=>{ SopaanGuide.hide(); setTimeout(()=>k==='exams'?openPrices():goSection(k==='try'?(document.getElementById('trysheet')?'trysheet':'free'):k),60); },
   actions:p=>{ const A=[], x=f=>()=>{ SopaanGuide.hide(); setTimeout(f,60); }; if(p.demo) A.push(['Open the free lesson',x(()=>openSample(p.demo)),1]); if(!(p.incl||[]).length) A.push(['See the chapters',x(()=>openOwn(p.id))]); A.push([(CUR==='INR'?PAY.upi:PAY.card)?'Buy this program':'Ask to buy',x(()=>openBuy(p))]); return A; } };
 </script>
-<script src="sopi-guide.js?v=10"></script>
+<script src="sopi-guide.js?v=11"></script>
 <script src="sopi-study.js?v=2"></script>
 <script>SopaanGuide.place(!REF&&view.page!=='refer');</script>
 </body>

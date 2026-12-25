@@ -165,6 +165,8 @@ const RH={student:[
  ['How do I ask my teacher?',/teacher|doubt|ask|stuck/i,'Open the sheet and press I am stuck at the top. Your question goes to your teacher with the name of the sheet.'],
  ['What do the two buttons mean?',/finish|save|close|button/i,'Save and close keeps your work, so you can come back later. I am finished locks the sheet and sends your result.'],
  ['Can I try a test again?',/again|retry|attempt|locked|reopen/i,'A finished sheet is locked, so your result is honest. If you need another try, ask your teacher to open it again.'],
+ ['I need more practice',/more practice|hard|difficult|weak|extra|do not understand|don.?t understand/i,'Well done for asking! Press I need more practice on your home screen and type the topic. Extra sheets will come to you there.'],
+ ['Can a live teacher help me?',/live|class|tutor|expert|person/i,'Yes! A Sopaan expert can teach you one to one in Maths, Physics or Chemistry, and the first class is free. Ask a parent to press Talk to a person.'],
  ['Give me a study tip',/tip|study|focus|remember|exam/i,'Study for about thirty minutes, take a short break, and finish with a few questions from last week. You can do this!'],
  ['I feel stressed',/stress|worr|sad|nervous|afraid|scared|tired/i,'Thank you for telling me. Take three slow breaths, and then try just one easy question. If the worry stays, please talk to a parent, a teacher or another adult you trust.']],
 teacher:[
