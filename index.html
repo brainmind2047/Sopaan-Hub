@@ -745,6 +745,12 @@ td{padding:12px 14px;border-bottom:1px solid #EFE8D6;vertical-align:middle}
 .hpg .proofs>.ph2::after,.hpg .proofs .ph2::after{margin-left:auto;margin-right:auto}.hpg #countries{padding-bottom:44px}.hpg #ways .kick{color:var(--c5)}.hpg #ways .plan .kick{color:inherit}
 @media (max-width:480px){.hpg .snav .hide-s,.hpg .snav .slog{font-size:15px;padding:8px 11px}.hpg .snav .snin{gap:8px;padding-left:14px;padding-right:14px}.hpg .snav .brand .bt2{font-size:17px}.hpg .snav .slinks{margin:4px -14px 0}}
 /* end type scale */
+
+/* group headings: one full strip over each group */
+.exgh,.hpg .exgh{--s1:#312E81;--s2:#4F46E5;display:block;margin:34px 0 16px;padding:14px 22px;border-radius:14px;background:linear-gradient(90deg,var(--s1),var(--s2));color:#fff;font-size:26px;line-height:1.25;font-weight:800;letter-spacing:0;text-transform:none;box-shadow:0 4px 14px rgba(30,41,80,.16)}
+.exgh.exs1{--s1:#0F4C5C;--s2:#13808A}.exgh.exs2{--s1:#7A3E0C;--s2:#B45F12}.exgh.exs3{--s1:#1B5E3B;--s2:#2B7F53}.exgh.exs4{--s1:#7A1F4B;--s2:#AD3570}
+.dbody .xbh{padding:11px 16px;border-radius:12px;background:color-mix(in srgb,var(--ac,#312E81) 12%,#fff);border-left:6px solid var(--ac,#312E81);font-size:21px;font-weight:800;align-items:center}.dbody .xbh span{font-size:15px;color:#4B4638}
+@media (max-width:560px){.exgh,.hpg .exgh{font-size:21px;padding:12px 16px;margin:26px 0 12px;border-radius:12px}.dbody .xbh{font-size:19px}}
 </style>
 
 <style>
@@ -2040,7 +2046,7 @@ function examSec(){ const ps=catalog||[]; if(!ps.length) return examWait();
   const G=[['United States and Canada',['us','ap','sat','ont'].map(xTile).concat(dTile('usca'),xTile('coll')),3],['International curricula',['ib','camb','edx'].map(xTile),3],['Practice for every student',['jr','graphs','exam'].map(dTile),3],
    ['India · school boards',['cbse','icse'].map(xTile),2],['India · entrance exams and olympiads',[xTile('oly')].concat(['jee','neet','cuet','nda','mind'].map(dTile)),3]];
   return `<section class="ewrap esec" id="exams" aria-labelledby="exh"><div class="ehead"><span class="kick">Find your program</span><h2 id="exh" class="ph2">Choose your curriculum and school stage</h2><p>From elementary school to college. Tap a stage to see every course for it, with money-saving bundles on top.</p></div>
-   ${G.map(([t,a,c])=>{ a=a.filter(Boolean); return a.length?`<h3 class="exgh">${t}</h3><div class="xgrid xg${c}">${a.join('')}</div>`:''; }).join('')}
+   ${G.map(([t,a,c],i)=>{ a=a.filter(Boolean); return a.length?`<h3 class="exgh exs${i}">${t}</h3><div class="xgrid xg${c}">${a.join('')}</div>`:''; }).join('')}
    <div class="xsub"><b>Or pick a subject</b>${SUBJ7.map(k=>DRAWERS.find(d=>d[0]===k)).filter(d=>progsIn(d[0]).length).map(([k,l,,c])=>`<button type="button" class="xsb" style="--ac:${c}" data-pop="d:${k}">${ico(k,c)}${esc(l)}</button>`).join('')}</div>
    <div class="xact"><button type="button" class="ebtn eg" data-prices>See all programs and prices</button><button type="button" class="ebtn eg" data-ownopen>Pick only the chapters you need</button></div></section>`; }
 function diagSec(){ return `<section class="wrap psec" id="diagnostic" aria-labelledby="dgh"><div style="background:#16264A;color:#F4EFDF;border-radius:20px;padding:clamp(20px,4vw,34px);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;align-items:center">
@@ -2468,7 +2474,7 @@ function signable(h){ if(h.indexOf('sopaan-students-v1')<0) return h; const L=lo
    ' if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",function(){ setTimeout(go,50); }); else setTimeout(go,50); })();<\/script>';
   return /<\/body>/i.test(h)?h.replace(/<\/body>(?![\s\S]*<\/body>)/i,js+'</body>'):h+js; }
 /* Sopi, the study buddy, joins every sheet built on the main sheet design. It only reads what the sheet already shows. */
-const SOPIJS='<script src="'+new URL('sopi-sheet.js?v=10',location.href).href+'"><\/script>';
+const SOPIJS='<script src="'+new URL('sopi-sheet.js?v=11',location.href).href+'"><\/script>';
 function linkable(h){ h=signable(lockable(String(h||''))); if(/feedbackBox/.test(h)&&/sol-line/.test(h)&&!/<\/body>/i.test(h)) h+=SOPIJS; else if(/feedbackBox/.test(h)&&/sol-line/.test(h)) h=h.replace(/<\/body>(?![\s\S]*<\/body>)/i,SOPIJS+'</body>'); return /<\/body>/i.test(h)?h.replace(/<\/body>(?![\s\S]*<\/body>)/i,LINKJS+'</body>'):h+LINKJS; }
 function fileItem(f){ const ch=String(f).match(/^(n11|n12|igh|igo|ibox|ibcam)-([a-z]?\d+)-(\d+[a-z]?)-/i); if(ch) return ('CH'+ch[1]+'-'+ch[2]+'-'+ch[3]).toUpperCase(); const h=String(f).match(/^hcv-(\d+)-(\d+)-/i); if(h) return 'PHYCOP-'+String(+h[1]).padStart(2,'0')+'-'+h[2]; if(/^hcv-demo/i.test(f)) return 'PHYCOP-DEMO'; const m=String(f).match(/uscc-g(\d)-ch(\d+)(?:-lo(\d+))?/i); if(m) return 'USCC'+m[1]+'-CH'+String(+m[2]).padStart(2,'0')+(m[3]?'-LO'+m[3]:''); return String(f).toUpperCase(); }
 window.addEventListener('message',e=>{ const fr=document.getElementById('sframe'); if(!fr||e.source!==fr.contentWindow||!e.data||!e.data.sopaanGo) return;
