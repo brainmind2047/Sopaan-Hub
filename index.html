@@ -453,7 +453,7 @@ td{padding:12px 14px;border-bottom:1px solid #EFE8D6;vertical-align:middle}
 .sheetwrap:has(.llend){background:linear-gradient(155deg,#16264A,#3D2470)}
 .llend{max-width:560px;margin:12vh auto 0;background:#fff;border-radius:22px;padding:34px 28px;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
 .fll h3,.fll h3 *{color:#fff!important}
-.gatewrap{position:fixed;inset:0;z-index:70;background:rgba(22,38,74,.55);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:4vh 12px}
+.gatewrap{position:fixed;inset:0;z-index:130;background:rgba(22,38,74,.55);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:4vh 12px}
 .gatebox{position:relative;background:#fff;border-radius:20px;max-width:440px;width:100%;padding:24px 22px 18px;display:flex;flex-direction:column;gap:4px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
 .gatebox h3{font-size:24px;margin:6px 0 2px}.gsub{margin:0 0 8px;color:var(--soft);line-height:1.5;font-size:14.5px}
 .gatebox .l{margin-top:8px}.gatebox .f{width:100%;box-sizing:border-box}.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -1884,15 +1884,15 @@ const VIS_KEY='sp_visitor';
 function visGet(){ try{ const v=JSON.parse(localStorage.getItem(VIS_KEY)||'null'); return v&&v.vid?v:null; }catch(e){ return null; } }
 function visSet(v){ try{ v?localStorage.setItem(VIS_KEY,JSON.stringify(v)):localStorage.removeItem(VIS_KEY); }catch(e){} }
 const DIAL={IN:'+91',AE:'+971',SA:'+966',QA:'+974',KW:'+965',OM:'+968',BH:'+973',SG:'+65',US:'+1',GB:'+44',CA:'+1',AU:'+61',NZ:'+64',XX:'+'};
-const GATEWHY={games:'play the free puzzle of the day',reasoning:'start your 20 free reasoning questions',interview:'open the interview practice',demo:'open the free demo sheet'};
-function gate(purpose,next){ if(token||visGet()){ next(); return; }
+const GATEWHY={games:'play the free puzzle of the day',reasoning:'start your 20 free reasoning questions',interview:'open the interview practice',demo:'open the free demo sheet',report:'open the full report',booklet:'download the free paper booklet'};
+function gate(purpose,next,opt){ const rp=purpose==='report'; if(token||visGet()){ next(); return; }
   const host=document.getElementById('modal'), dial=DIAL[COUNTRY]||'+';
   host.innerHTML=`<div class="gatewrap" role="dialog" aria-modal="true" aria-labelledby="gth"><form class="gatebox" id="gform" novalidate>
    <button type="button" class="gatex" id="gx" aria-label="Close">✕</button>
-   <span class="ftag">Free · sign up once</span><h3 id="gth">Tell us a little about you</h3>
-   <p class="gsub">Sign up once to ${GATEWHY[purpose]||'continue'}. It's free. We use your number only to share your progress and Sopaan updates, never for spam.</p>
-   <label class="l" for="g_name">Your name *</label><input class="f" id="g_name" autocomplete="name" maxlength="80" required>
-   <div class="g2"><div><label class="l" for="g_who">I am a</label><select class="f" id="g_who"><option>Student</option><option>Parent</option><option>Teacher</option><option>Job aspirant</option></select></div>
+   <span class="ftag">Free · sign up once</span><h3 id="gth">${rp?"Open your child’s full report":"Tell us a little about you"}</h3>
+   <p class="gsub">${rp?"It is free. We save a short result (class, subject, level and the first topic to work on) with your number, so that a teacher can explain the report if you wish. No spam.":`Sign up once to ${GATEWHY[purpose]||'continue'}. It's free. We use your number only to share your progress and Sopaan updates, never for spam.`}</p>
+   <label class="l" for="g_name">${rp?"Parent or guardian’s name *":"Your name *"}</label><input class="f" id="g_name" autocomplete="name" maxlength="80" required>
+   <div class="g2"><div><label class="l" for="g_who">I am a</label><select class="f" id="g_who"><option>Student</option><option${rp?" selected":""}>Parent</option><option>Teacher</option><option>Job aspirant</option></select></div>
     <div><label class="l" for="g_grade">Class or level</label><select class="f" id="g_grade"><option value="">Choose…</option>${['Class 1–5','Class 6','Class 7','Class 8','Class 9','Class 10','Class 11','Class 12','College','Preparing for a job exam','Other'].map(x=>`<option>${x}</option>`).join('')}</select></div></div>
    <p class="gsub" style="margin:8px 0 0"><b>Under 18?</b> Please ask a parent to sign up with their own name and number.</p><label class="l" for="g_phone">Phone / WhatsApp *</label><input class="f" id="g_phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" value="${esc(dial)} " required>
    <label class="l" for="g_email">Email <span class="gopt">(optional)</span></label><input class="f" id="g_email" type="email" autocomplete="email" maxlength="120">
@@ -1905,7 +1905,7 @@ function gate(purpose,next){ if(token||visGet()){ next(); return; }
   $('g_country').onchange=()=>{ const ph=$('g_phone'), d=DIAL[$('g_country').value]||'+'; if(/^\+\d*\s*$/.test(ph.value.trim()+' ')||!ph.value.trim()) ph.value=d+' '; };
   setTimeout(()=>$('g_name').focus(),40);
   $('gform').onsubmit=async e=>{ e.preventDefault(); const m=$('gmsg'), b=$('gsub');
-    const body={name:$('g_name').value.trim(),who:$('g_who').value,grade:$('g_grade').value,phone:$('g_phone').value.trim(),email:$('g_email').value.trim(),country:countryName($('g_country').value),purpose,website:$('g_web').value};
+    const body={name:$('g_name').value.trim(),who:$('g_who').value,grade:$('g_grade').value,phone:$('g_phone').value.trim(),email:$('g_email').value.trim(),country:countryName($('g_country').value),purpose,interest:(opt&&opt.interest)||'',website:$('g_web').value};
     if(body.name.length<2){ m.innerHTML='<div class="err">Please enter your name.</div>'; $('g_name').focus(); return; }
     if(body.phone.replace(/[^0-9]/g,'').length<8){ m.innerHTML='<div class="err">Please enter your phone or WhatsApp number with country code.</div>'; $('g_phone').focus(); return; }
     if(body.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(body.email)){ m.innerHTML='<div class="err">Please check the email address.</div>'; $('g_email').focus(); return; }
@@ -2186,7 +2186,7 @@ function diagSec(){ const C=[3,4,5,6,7,8,9,10], IN=COUNTRY==='IN', w=IN?'Class':
  <p>One adaptive test in Maths, Science, English or Computational Thinking. In 45 to 70 minutes you know what is secure, which exact mistake keeps coming back, and what to do in the next four weeks.</p>
  <b class="dgsq">Which ${w.toLowerCase()} is your child in?</b><div class="dgsc">${C.map(c=>`<button type="button" data-diag="c${c}" aria-label="${w} ${c}">${c}</button>`).join('')}${IN?'<button type="button" data-diag="c12" class="wd">11–12</button>':''}</div>
  <div class="dgsa"><button class="btn sgold" type="button" data-diag="">Take the free test</button><button class="btn dgsw" type="button" data-diag="sample">See a sample report</button></div>
- <p class="dgsn">Only a first name is needed. Schools: free paper booklets, with a report for every student and the whole class.</p></div>
+ <p class="dgsn">The test needs only a first name. A parent’s name and WhatsApp number open the full report, free. Schools: paper booklets are free for one class.</p></div>
  <div class="dgsr" role="img" aria-label="Part of a sample report: level, topics and how the child thinks"><div class="dgsh"><b>Asha’s report</b><span>Sample · Class 6 Maths</span></div>
   <div class="dgsv"><span>Level</span><b>At expected level</b></div>
   <div class="dgsx">${bar('Numbers',100,'#2E6B47','Secure')}${bar('Decimals',60,'#8A661F','Developing')}${bar('Fractions',38,'#A0472A','Re-teach')}</div>
@@ -3202,7 +3202,7 @@ if(!REF) (async()=>{ firstCat(); if(await loadCatalog()){ if(view.page==='home')
   queryLink(); } })();
 if(token&&!REF){ refresh().then(startPolling); }
 </script>
-<script src="diag-module.js?v=9"></script>
+<script src="diag-module.js?v=10"></script>
 <script src="support.js?v=1"></script>
 <script>
 /* Sopi, the guide on the home page. It answers from the public program list only; nothing typed is stored or sent. */
