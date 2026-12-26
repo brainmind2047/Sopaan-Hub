@@ -11,6 +11,9 @@ function dgPlan(m,skill,strand){
   const SK=dgSkMap(m), sk=Object.keys(SK).filter(k=>skill[k]).map(k=>[k,dgPct(...skill[k])]).sort((a,b)=>a[1]-b[1]);
   const st=(m.strands||[]).filter(k=>strand[k]).map(k=>[k,dgPct(...strand[k])]).sort((a,b)=>a[1]-b[1]);
   const wk=sk.filter(x=>x[1]<80), wt=st.filter(x=>x[1]<80), nx=k=>(m.next||{})[k]||'Practise the Sopaan sheets for this topic.';
+  if(!wk.length&&!wt.length&&dgSat(m)) return {stretch:true, weeks:[
+    {h:'Weeks 1–2 · Full-length practice',items:['Take one full-length SAT practice test under real time.','Go back to every question that took you longer than two minutes, and find a shorter way.']},
+    {h:'Weeks 3–4 · Hardest questions',items:['Work through the hardest test level, one section at a time.','Keep an error list with three columns: question, reason, rule to remember.']}]};
   if(!wk.length&&!wt.length) return {stretch:true, weeks:[
     {h:'Weeks 1–2 · Stretch',items:['Try the Stage 3 (Mastery) and challenge sheets in each topic.','Do one reasoning puzzle a day and explain the key step.']},
     {h:'Weeks 3–4 · Go beyond',items:['Start the next class\'s first chapter on Sopaan Hub.','Take the next diagnostic test level to find new challenges.']}]};
@@ -26,6 +29,10 @@ function dgPlan(m,skill,strand){
 function dgPlanHTML(p){ return `<div class="dgplan">${p.weeks.map(w=>`<div class="dgwk"><b>${w.h}</b><ul>${w.items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('')}</div><div class="dgsoft" style="font-size:12.5px">15–20 minutes a day, 5 days a week. Little and often works better than long sessions.</div>`; }
 const DGC={navy:'#1F3B6B',grid:'#E6E1D6',ink:'#211E1A',soft:'#655D4C',ok:'#2E6B47',warn:'#B07D1E',bad:'#A0472A'};
 function dgEsc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+/** Label for the class of a test: the SAT readiness test is for Grades 10 to 12. */
+function dgSat(o){ return !!o&&(o.subject==='SAT'||/^SAT\b/.test(o.title||'')); }
+function dgCl(o){ return dgSat(o)?'Grades 10–12':'Class '+o.cls; }
+const dgClB=m=>dgSat(m)?'<b>SAT</b>':`CLASS <b>${m.cls}</b>`;
 function dgPct(a,b){ return b?Math.round(100*a/b):0; }
 function dgBand(p){ return p>=80?['Secure',DGC.ok,'#E1F2E7']:p>=50?['Developing','#8A661F','#F6EBD3']:['Needs re-teaching','#8A3B1F','#F9ECE7']; }
 function dgStaff(){ return token&&(role==='teacher'||role==='admin'); }
@@ -51,17 +58,17 @@ function dgHome(){
   if(!DG.list) return `<div class="dgwrap"><p>Loading tests…</p></div>`;
   const byCls={}; DG.list.forEach(t=>{ (byCls[t.cls]=byCls[t.cls]||[]).push(t); });
   const cls=Object.keys(byCls).sort((a,b)=>a-b), pick=DG.cls0&&byCls[DG.cls0]?String(DG.cls0):'';
-  const cards=cls.filter(c=>!pick||c===pick).map(c=>`<div class="dgcls"><div class="dgcn">Class ${c}</div><div class="dgsubs">${byCls[c].map(t=>`
+  const cards=cls.filter(c=>!pick||c===pick).map(c=>`<div class="dgcls"><div class="dgcn">${dgSat(byCls[c][0])?"SAT":"Class "+c}</div><div class="dgsubs">${byCls[c].map(t=>`
     <div class="dgsub"><b>${dgEsc(t.title)}</b><span>${t.length} questions · ${t.minutes} min · checks ${dgEsc(t.learning)} learning</span>
     <div class="dgbtns"><button class="btn sm" type="button" data-dg="pick" data-t="${t.test}">Take online</button>
     ${t.booklet?`<button class="btn ghost sm" type="button" data-dg="pdf" data-f="${t.test}-A" data-k="booklet">Booklet PDF</button>`:''}
     ${dgStaff()&&t.booklet?`<button class="btn ghost sm" type="button" data-dg="pdf" data-f="${t.test}-A" data-k="key">Marking scheme</button>`:''}</div></div>`).join('')}</div></div>`).join('');
-  const mine=(DG.mine||[]).slice(-6).reverse().map(m=>`<button type="button" class="dgchip" data-dg="myrep" data-id="${dgEsc(m.id)}">${dgEsc(m.name)} · ${dgEsc(m.title)} · Class ${m.cls}</button>`).join('');
+  const mine=(DG.mine||[]).slice(-6).reverse().map(m=>`<button type="button" class="dgchip" data-dg="myrep" data-id="${dgEsc(m.id)}">${dgEsc(m.name)} · ${dgEsc(m.title)} · ${dgCl(m)}</button>`).join('');
   const staff=dgStaff()?`<div class="dgcard"><h3>For teachers</h3><p>Gave the test on paper? Type or paste each student's answers to get every student report and the class report.</p>
     <button class="btn" type="button" data-dg="paper">Upload paper answers</button>
     ${(DG.groups||[]).length?`<h4 style="margin:16px 0 6px">Class reports</h4><div class="dgchips">${DG.groups.map(g=>`<button type="button" class="dgchip" data-dg="cls" data-t="${dgEsc(g.test)}" data-g="${dgEsc(g.group)}">${dgEsc(g.test.replace('SDT-',''))} · ${dgEsc(g.group)} · ${g.n} students</button>`).join('')}</div>`:''}</div>`:'';
   return `<div class="dgwrap"><div class="dghero"><h2>Know what your child knows, step by step</h2>
-    <p>A 45–70 minute test in Maths, Science or English for Classes 3 to 10, in Computational Thinking for Classes 3 to 8, a 40-minute CUET (UG) readiness test in English and the General Test, and a 45-minute NEET (UG) readiness test in Physics, Chemistry and Biology for Class 11 and 12 students. Like the best school diagnostics, each paper checks the <b>previous</b> class's learning, so it shows what is secure and what needs work before new topics build on it.</p>
+    <p>A 45–70 minute test in Maths, Science or English for Classes 3 to 10, a 45-minute <b>SAT readiness test</b> in Reading, Writing and Math for Grades 10 to 12, in Computational Thinking for Classes 3 to 8, a 40-minute CUET (UG) readiness test in English and the General Test, and a 45-minute NEET (UG) readiness test in Physics, Chemistry and Biology for Class 11 and 12 students. Like the best school diagnostics, each paper checks the <b>previous</b> class's learning, so it shows what is secure and what needs work before new topics build on it.</p>
     <ul class="dgul"><li><b>Adaptive online:</b> the next question gets harder after a right answer and easier after a wrong one.</li><li><b>Fresh paper every time:</b> questions and options are drawn and shuffled for each child.</li><li><b>Free report</b> with skills, topics, the exact misconceptions and next steps. A parent’s name and WhatsApp number open the full report and its PDF.</li><li><b>On paper:</b> booklets are free for one class; teachers upload answers for student and class reports. For the whole school, ask us.</li><li><b>How your child thinks:</b> after each answer we ask “How sure are you?”, so the report can tell a lucky guess from real understanding.</li></ul><p style="margin:12px 0 0"><button type="button" class="btn ghost" data-dg="sample">See a sample report</button></p></div>
     ${DG.err?`<div class="dgerr">${dgEsc(DG.err)}</div>`:''}
     ${DG.msg?`<div class="dgcard dgschool" role="status"><h3>Booklets for more classes</h3><p>Paper booklets are free for one class. For more classes, with a report for every student and every class, ask us about the school plan.</p><button class="btn" type="button" data-dg="school">Ask about the school plan</button></div>`:''}
@@ -72,10 +79,10 @@ function dgHome(){
 function dgYoung(){ return !!DG.test&&Number(DG.test.cls)<=5; }
 function dgStart(){
   const t=DG.test, nm=DG.name||(token&&role==='student'&&D&&D.name?String(D.name).split(' ')[0]:''), v2=(t.v||1)>1, young=dgYoung();
-  return `<div class="dgwrap" style="max-width:620px"><div class="dgcard"><span class="seclabel">Class ${t.cls} · ${dgEsc(t.title)}</span><h2 style="margin:6px 0">${young?'Ready for an adventure?':'Ready when you are'}</h2>
-   <p>${t.length} questions · ${t.minutes} minutes · checks ${dgEsc(t.learning)} learning. ${v2?'Some questions have four answers to choose from. Others ask you to <b>type a number</b>, <b>tap a picture</b>, <b>put things in order</b> or <b>match pairs</b>.':'Each question has four answers and only one is correct.'} There is no negative marking, so try every question. If time runs out, the test ends and your report is made from what you answered.</p>
-   ${v2?`<div class="dgkinds"><span>🔢 Type a number</span><span>👆 Tap a picture</span><span>↕️ Put in order</span><span>🔗 Match pairs</span><span>🔘 Choose one</span></div>`:''}
-   <p style="background:#FBF9F4;border-radius:10px;padding:10px 12px">${young?'Climb the Sopaan steps one question at a time. At the top you get your own badge!':'This is not an exam. It shows what you already understand and what to learn next.'} Read slowly, use rough paper, and do your best!</p>
+  return `<div class="dgwrap" style="max-width:620px"><div class="dgcard"><span class="seclabel">${dgCl(t)} · ${dgEsc(t.title)}</span><h2 style="margin:6px 0">${young?'Ready for an adventure?':'Ready when you are'}</h2>
+   <p>${t.length} questions · ${t.minutes} minutes · checks ${dgEsc(t.learning)} learning. ${dgSat(t)?'Most questions have four answers to choose from. In some Math questions you <b>type the answer</b>, as in the real test.':v2?'Some questions have four answers to choose from. Others ask you to <b>type a number</b>, <b>tap a picture</b>, <b>put things in order</b> or <b>match pairs</b>.':'Each question has four answers and only one is correct.'} There is no negative marking, so try every question. If time runs out, the test ends and your report is made from what you answered.</p>
+   ${v2&&!dgSat(t)?`<div class="dgkinds"><span>🔢 Type a number</span><span>👆 Tap a picture</span><span>↕️ Put in order</span><span>🔗 Match pairs</span><span>🔘 Choose one</span></div>`:''}
+   <p style="background:#FBF9F4;border-radius:10px;padding:10px 12px">${young?'Climb the Sopaan steps one question at a time. At the top you get your own badge!':'This is not an exam. It shows what you already understand and what to learn next.'} Read slowly, use rough paper, and do your best!</p>${dgSat(t)?'<p class="dgsoft" style="font-size:13px">This is a Sopaan check-up, not an official SAT, and it does not predict a score. SAT® is a trademark of the College Board, which is not connected with this site.</p>':''}
    <label class="l" for="dgname">First name (shown on the report)</label><input class="f" id="dgname" maxlength="40" value="${dgEsc(nm)}" autocomplete="given-name">
    ${dgStaff()?'<label class="l" for="dggroup">Class / group (optional, for the class report)</label><input class="f" id="dggroup" maxlength="40" placeholder="e.g. 4 Rose">':''}
    <p style="font-size:13px;color:var(--soft);margin-top:10px">The test needs only a first name. To open the full report, a parent leaves a name and WhatsApp number. It is free.</p>
@@ -132,12 +139,12 @@ function dgThinkHTML(rep,parent){ const o=dgThink(rep); if(!o) return ''; const 
 function dgSampleRep(){ const S=['Numbers & operations','Fractions','Decimals & percent','Measurement & mensuration','Geometry','Patterns & algebraic thinking','Data handling'], K='CPRV', bad={2:'Adds the tops and the bottoms of fractions separately (1/2 + 1/3 = 2/5).',9:'Adds the tops and the bottoms of fractions separately (1/2 + 1/3 = 2/5).',16:'Compares decimals by their length: thinks that 0.35 is larger than 0.7.',23:'Thinks that a larger bottom number means a larger fraction.',10:'Mixes up perimeter and area.',30:'Lines up the last digits and not the decimal points.',37:'Mixes up perimeter and area.',19:'Reads the bar graph without looking at the scale.',33:'Adds the same number each time although the pattern multiplies.'};
   const results=[], think=[]; for(let n=1;n<=40;n++){ const ok=!bad[n]; results.push({n,strand:/ractions separately|bottom number/.test(bad[n]||'')?S[1]:/decimal/i.test(bad[n]||'')?S[2]:/perimeter/.test(bad[n]||'')?S[3]:/graph/.test(bad[n]||'')?S[6]:/pattern/.test(bad[n]||'')?S[5]:S[(n*3+(n>20?1:0))%7],skill:K[n%4],diff:'EMMH'[n%4],type:'mcq',ok,blank:false,miss:bad[n]||''}); think.push([n,ok?(n%6?'s':'n'):([2,9,16,10].includes(n)?'s':'n'),ok?30+n%25:n%2?9:41]); }
   return {ok:true,id:'sample',name:'Asha',on:Date.now(),results,think,level:'At expected level',points:68,prev:[],meta:{test:'SDT-6M',cls:6,title:'Mathematics',learning:'Class 5',strands:S,next:{'Fractions':'Use fraction strips and area models to add and compare fractions; always find a common bottom number first.','Decimals & percent':'Line up the decimal points, and link percent to “out of 100”.','Measurement & mensuration':'Find perimeter and area with real boxes and rooms.','Patterns & algebraic thinking':'Describe a pattern with a rule, then use the rule to find the 10th term.','Data handling':'Read the scale of a graph before the bars.'},skills:{C:'Concept',P:'Procedure',R:'Reasoning & application',V:'Reading tables, graphs & pictures'},programs:{ahead:['CBSE6-FND'],strand:{'Fractions':'MW-G5'}}}}; }
-function dgWa(rep){ const st=dgAgg(rep.results,'strand'), L=rep.meta.strands.filter(k=>st[k]).map(k=>[k,dgPct(...st[k])]).sort((a,b)=>b[1]-a[1]); return 'https://wa.me/?text='+encodeURIComponent(`${rep.name} · ${rep.meta.title} check-up, Class ${rep.meta.cls}\nLevel: ${rep.level}\nStrong in: ${L.slice(0,2).map(x=>x[0]).join(', ')}\nTo practise next: ${L.slice(-2).map(x=>x[0]).join(', ')}\n\nFree diagnostic test by Brain & Mind Academy: www.brainmindacd.com`); }
+function dgWa(rep){ const st=dgAgg(rep.results,'strand'), L=rep.meta.strands.filter(k=>st[k]).map(k=>[k,dgPct(...st[k])]).sort((a,b)=>b[1]-a[1]); return 'https://wa.me/?text='+encodeURIComponent(`${rep.name} · ${rep.meta.title} check-up, ${dgCl(rep.meta)}\nLevel: ${rep.level}\nStrong in: ${L.slice(0,2).map(x=>x[0]).join(', ')}\nTo practise next: ${L.slice(-2).map(x=>x[0]).join(', ')}\n\nFree diagnostic test by Brain & Mind Academy: www.brainmindacd.com`); }
 /* The level and topics are free for everyone; the full report and its PDF open after a parent leaves a name and WhatsApp number. Signed-in students and teachers see everything. */
 function dgLocked(rep){ return !!rep&&rep.id!=='sample'&&!DG.fromCls&&!token&&!(typeof visGet==='function'&&visGet()); }
-function dgInterest(rep){ const st=dgAgg(rep.results,'strand'), w=rep.meta.strands.filter(k=>st[k]).sort((a,b)=>dgPct(...st[a])-dgPct(...st[b]))[0]; return `Class ${rep.meta.cls} ${rep.meta.title}: ${rep.level}; first: ${w||''}`.slice(0,80); }
+function dgInterest(rep){ const st=dgAgg(rep.results,'strand'), w=rep.meta.strands.filter(k=>st[k]).sort((a,b)=>dgPct(...st[a])-dgPct(...st[b]))[0]; return `${dgCl(rep.meta)} ${rep.meta.title}: ${rep.level}; first: ${w||''}`.slice(0,80); }
 function dgLite(rep){ const m=rep.meta, nm=dgEsc(rep.name), n=rep.results.filter(r=>!r.ok&&r.miss).length, li=t=>`<li><span aria-hidden="true">🔒</span><span>${t}</span></li>`;
-  return `<div class="dgrep"><div class="dgrh"><div><span class="dgcrest">S</span> <b>Sopaan Hub</b> · Quick result</div><div class="dgclsb">CLASS <b>${m.cls}</b></div></div>
+  return `<div class="dgrep"><div class="dgrh"><div><span class="dgcrest">S</span> <b>Sopaan Hub</b> · Quick result</div><div class="dgclsb">${dgClB(m)}</div></div>
    <h2>Well done, ${nm}!</h2><div class="dgsoft">${dgEsc(m.title)} · checks ${dgEsc(m.learning)} learning</div>
    <div class="dg2"><div class="dgbox"><div class="dgsoft">Where ${nm} is now</div><div class="dglvl">${rep.level}</div>${dgStair(rep.level)}</div>
     <div class="dgbox"><div class="dgsoft">Questions right</div><div class="dgbig">${rep.results.filter(r=>r.ok).length}<small>/${rep.results.length}</small></div><p class="dgsoft" style="margin:6px 0 0">This is not a rank or a pass mark. It shows what is clear today.</p></div></div>
@@ -169,7 +176,7 @@ function dgBadgeSvg(){ const b=DG.badge||{}, i=Math.max(0,DG_LV.indexOf(b.level)
    <path d="M88 168 h28 v-18 h28 v-18 h28 v-18 h28 v-18 h28" stroke="#E0C27F" stroke-width="7" fill="none" stroke-linejoin="round"/><text x="232" y="92" font-size="26" text-anchor="middle">🚩</text>
    <text x="160" y="66" text-anchor="middle" fill="#E0C27F" font-size="12" font-weight="700" letter-spacing="3">SOPAAN CLIMBER</text>
    <text x="160" y="190" text-anchor="middle" fill="#fff" font-size="${nm.length>12?18:24}" font-weight="800">${nm}</text>
-   ${stars}<text x="160" y="240" text-anchor="middle" fill="#F4EFDF" font-size="11">Class ${dgEsc(b.cls||'')} ${tt} · ${dgEsc(b.date||'')}</text></svg>`; }
+   ${stars}<text x="160" y="240" text-anchor="middle" fill="#F4EFDF" font-size="11">${/^SAT/.test(b.title||tt)?'':'Class '+dgEsc(b.cls||'')} ${tt} · ${dgEsc(b.date||'')}</text></svg>`; }
 function dgBadge(){ const b=DG.badge||{}, i=Math.max(0,DG_LV.indexOf(b.level));
   const msg=['You climbed all the way! Your report shows the steps to practise next.','Great climbing! A few more steps and you will be at your level.','Brilliant! You are right where you should be.','Amazing! You climbed above the expected level.'][i];
   return `<div class="dgwrap" style="max-width:560px;text-align:center"><div class="dgcard dgbadgecard"><div class="dgconf" aria-hidden="true">${[...Array(18)].map((_,k)=>`<i style="left:${(k*53)%100}%;animation-delay:${(k%6)*.18}s;background:${DG_PAIRC[k%6]}"></i>`).join('')}</div>
@@ -242,7 +249,7 @@ function dgProgramsHTML(rep,parent){ const P=rep.meta.programs||{}, strand=dgAgg
   (good?(P.ahead||[]):(P.catchup||[])).forEach(id=>{ if(!pick.includes(id)) pick.push(id); });
   if(good) (P.ahead||[]).slice(0,1).forEach(id=>{ if(!why[id]) why[id]=['next']; });
   const cat=(typeof catalog!=='undefined'&&catalog)||[], card=id=>{ const p=cat.find(x=>x.id===id); if(!p) return ''; const pr=typeof priceOf==='function'?priceOf(p):0, w=why[id];
-    const reason=w&&w[0]!=='next'?'Builds '+w.map(dgEsc).join(', ')+' step by step.':good?'Ready for the next class: keeps the momentum going.':'Fills the gaps from the class before, with short daily sheets.';
+    const reason=w&&w[0]!=='next'?'Builds '+w.map(dgEsc).join(', ')+' step by step.':good?(dgSat(rep.meta)?'Full-length tests at your level, against the clock.':'Ready for the next class: keeps the momentum going.'):dgSat(rep.meta)?'Builds the SAT skills step by step, with short daily sheets.':'Fills the gaps from the class before, with short daily sheets.';
     return `<div class="dgprog2"><b>${dgEsc(p.name)}</b><span>${reason}</span><div class="dgbtns">${!token&&p.demo?`<button type="button" class="btn ghost sm" data-sample="${dgEsc(p.demo)}">Try a free sheet</button>`:''}${!token&&pr?`<button type="button" class="btn sm" data-buy="${dgEsc(p.id)}">Add to cart · ${typeof money==='function'?money(pr,CUR):pr}</button>`:''}</div></div>`; };
   const cards=pick.slice(0,3).map(card).filter(Boolean).join(''); if(!cards) return '';
   return `<h4>${parent?'Recommended Sopaan practice':'Sopaan programs for my next steps'}</h4><div class="dg3">${cards}</div>`; }
@@ -254,7 +261,7 @@ function dgStudent(rep){
   const row=(label,[a,b])=>{ const p=dgPct(a,b), [nm,fg,bg]=dgBand(p); return `<tr><td>${dgEsc(label)}</td><td style="width:30%"><div class="dgbar0"><div style="width:${p}%;background:${fg}"></div></div></td><td>${a}/${b}</td><td><span class="dgtag" style="background:${bg};color:${fg}">${nm}</span></td></tr>`; };
   const seen={}, miss=res.filter(r=>!r.ok&&r.miss&&!seen[r.miss]&&(seen[r.miss]=1)).slice(0,4);
   const good=raw>=.8*res.length, SK=dgSkMap(m), plan=dgPlan(m,skill,strand);
-  return `<div class="dgrep"><div class="dgrh"><div><span class="dgcrest">S</span> <b>Sopaan Hub</b> · Diagnostic report</div><div class="dgclsb">CLASS <b>${m.cls}</b></div></div>
+  return `<div class="dgrep"><div class="dgrh"><div><span class="dgcrest">S</span> <b>Sopaan Hub</b> · Diagnostic report</div><div class="dgclsb">${dgClB(m)}</div></div>
    <h2>${good?'Brilliant work':'Well done'}, ${dgEsc(rep.name)}!</h2><div class="dgsoft">${dgEsc(m.title)} · ${dgEsc(m.test)} · checks ${dgEsc(m.learning)} learning${rep.on?' · '+new Date(rep.on).toLocaleDateString():''}${rep.group?' · '+dgEsc(rep.group):''}</div>
    <div class="dg2"><div class="dgbox"><div class="dgsoft">Where you are on the Sopaan staircase</div><div class="dglvl" style="color:${col}">${lvl}</div><div>${sub}</div>${dgStair(lvl)}
      <div class="dgsoft">Your stars</div><div class="dgstars">${stars.map(s=>`<span>★ ${dgEsc(s)}</span>`).join('')||'<i class="dgsoft">Your first star is close!</i>'}</div></div>
@@ -286,7 +293,7 @@ function dgClass(c){
   // question analysis only makes sense when everyone had the same paper in the same order (paper mode)
   const same=st.every(s=>s.res.length===nq), qp=same?[...Array(nq)].map((_,i)=>dgPct(st.filter(s=>s.res[i]&&s.res[i].ok).length,N)):[];
   const flagged=qp.map((p,i)=>p<40?`Q${i+1} (${p}% right)`:null).filter(Boolean);
-  return `<div class="dgrep"><div class="dgrh"><div><span class="dgcrest">S</span> <b>Sopaan Hub</b> · Class report · teachers only</div><div class="dgclsb">CLASS <b>${m.cls}</b></div></div>
+  return `<div class="dgrep"><div class="dgrh"><div><span class="dgcrest">S</span> <b>Sopaan Hub</b> · Class report · teachers only</div><div class="dgclsb">${dgClB(m)}</div></div>
    <h2>${dgEsc(DG.clsName||'')} · ${dgEsc(m.title)} · ${dgEsc(m.test)}</h2><div class="dgsoft">${N} students · checks ${dgEsc(m.learning)} learning · green 80%+, amber 50–79%, red below 50%</div>
    <div class="dg3"><div class="dgbox"><h4>How the class did</h4>${dgHist(st.map(s=>s.raw),nq)}</div><div class="dgbox"><h4>Levels in the class</h4>${dgLevels(lvCnt,N)}<div class="dgsoft">Average score ${(st.reduce((a,s)=>a+s.raw,0)/N).toFixed(1)} / ${nq}</div></div><div class="dgbox"><h4>Topics, weakest first</h4>${dgTopicBars(avg)}</div></div>
    <div class="dg2"><div><h4>Class skills</h4><table class="dgrt">${skavg}</table></div><div><h4>Re-teach groups (below 50% in a topic)</h4><table class="dgrt">${grows||'<tr><td>No topic below 50% for any student.</td></tr>'}</table></div></div>
@@ -308,7 +315,7 @@ function dgParent(rep){
     'Needs support':`${nm} would benefit from going back over some ${dgEsc(m.learning)} basics, step by step. With the right practice, children catch up quickly.`}[lvl];
   const seen={}, miss=res.filter(r=>!r.ok&&r.miss&&!seen[r.miss]&&(seen[r.miss]=1)).slice(0,2);
   const book='https://brainmind2047.github.io/Sopaan-Hub/?src=diagnostic-parent#enquire';
-  return `<div class="dgrep dgpar"><div class="dgrh"><div><span class="dgcrest">S</span> <b>Sopaan Hub</b> · Parent summary</div><div class="dgclsb">CLASS <b>${m.cls}</b></div></div>
+  return `<div class="dgrep dgpar"><div class="dgrh"><div><span class="dgcrest">S</span> <b>Sopaan Hub</b> · Parent summary</div><div class="dgclsb">${dgClB(m)}</div></div>
    <h2>${nm}'s ${dgEsc(m.title)} check-up</h2><div class="dgsoft">${dgEsc(m.test)} · checks ${dgEsc(m.learning)} learning${rep.on?' · '+new Date(rep.on).toLocaleDateString():''}</div>
    <div class="dg2"><div class="dgbox"><div class="dgsoft">Where ${nm} is now</div>${dgStair(lvl)}<p style="margin:6px 0 0">${say}</p></div>
     <div class="dgbox"><div class="dgsoft">Score</div><div class="dgbig">${raw}<small>/${res.length}</small></div><p class="dgsoft" style="margin:6px 0 0">A diagnostic test shows what a child understands today. It is not a rank or a pass/fail mark.</p></div></div>
@@ -356,7 +363,7 @@ function dgRender(){
   if(DG.view==='rep'&&dgLocked(DG.rep)) body=`<div class="dgwrap">${dgLite(DG.rep)}</div>`;
   else if(DG.view==='cls') body=`<div class="dgwrap"><div class="dgact"><button class="btn" type="button" data-dg="print">Save as PDF / print</button></div>${DG.cls?dgCover(DG.cls)+dgClass(DG.cls):'<p>Loading class report…</p>'}</div>`;
   else if(DG.view==='paper') body=dgPaper();
-  ov.innerHTML=`<div class="dgov">${dgTop(DG.view==='play'&&DG.test?'Class '+DG.test.cls+' '+DG.test.title:'')}${body}</div>`;
+  ov.innerHTML=`<div class="dgov">${dgTop(DG.view==='play'&&DG.test?(dgSat(DG.test)?'':'Class '+DG.test.cls+' ')+DG.test.title:'')}${body}</div>`;
   if(DG.view==='play'&&DG.q){ ov.querySelectorAll('[data-hot]').forEach(g=>{ g.classList.toggle('on',Number(g.dataset.hot)===DG.tapI); g.setAttribute('aria-pressed',Number(g.dataset.hot)===DG.tapI); });
     const ni=document.getElementById('dgnum'); if(ni){ ni.oninput=()=>{ DG.num=ni.value.replace(/[^\d.,\-−\/ ]/g,''); if(ni.value!==DG.num) ni.value=DG.num; const nb=document.getElementById('dgnext'); if(nb) nb.disabled=DG.busy||!dgReady(); };
       ni.onkeydown=e=>{ if(e.key==='Enter'&&dgReady()){ e.preventDefault(); dgSend(dgAnswer()); } }; if(!DG.busy&&DG.focusNum!==DG.q.n){ DG.focusNum=DG.q.n; setTimeout(()=>{ try{ ni.focus({preventScroll:true}); }catch(e){} },30); } } }
