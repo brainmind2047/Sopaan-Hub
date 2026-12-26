@@ -336,7 +336,7 @@ async function dgSend(ans,timeUp){
   if(DG.busy) return; DG.busy=true; DG.err=''; dgRender();
   const j=await api('diagNext',{id:DG.att.id,secret:DG.att.secret,n:DG.q.n,ans,timeUp:!!timeUp}); DG.busy=false;
   if(!j.ok){ DG.err=j.msg||'Could not save. Check your internet and press Next again.'; dgRender(); return; }
-  if(j.done){ clearInterval(DG.timer); DG.rep=null; DG.fromCls=false; DG.repMode='student'; DG.cheer='';
+  if(j.done){ dgSnd('win'); clearInterval(DG.timer); DG.rep=null; DG.fromCls=false; DG.repMode='student'; DG.cheer='';
     DG.badge={name:DG.name,cls:DG.test.cls,title:DG.test.title,date:new Date().toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}),level:''}; DG.view='badge'; dgRender();
     const r=await dgFetchRep(DG.att); DG.rep=r.ok?r:null; if(!r.ok){ DG.err=r.msg; DG.view='rep'; } else DG.badge.level=r.level; dgRender(); return; }
   DG.hist=(DG.hist||[]).concat([ans?'a':'s']); DG.savedAt=Date.now(); setTimeout(()=>{ if(DG.view==='play'){ DG.cheer=''; dgRender(); } },1900);
@@ -499,3 +499,6 @@ if(/^#diagnostic/.test(location.hash)) setTimeout(()=>diagOpen((location.hash.sp
  body.dgprint .dgpb{break-before:page}
  body.dgprint *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }`; document.head.appendChild(st); })();
+/* soft sounds: a choice, the next question, the start and the finish */
+function dgSnd(k){ try{ window.SopaanSound&&SopaanSound.play(k); }catch(e){} }
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('#diagov [data-dg]'); if(!b||b.disabled) return; const k=b.dataset.dg; dgSnd(k==='begin'?'good':/^(opt|ml|mr)$/.test(k)?'pick':'tap'); },true);

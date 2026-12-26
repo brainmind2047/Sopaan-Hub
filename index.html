@@ -390,6 +390,7 @@ td{padding:12px 14px;border-bottom:1px solid #EFE8D6;vertical-align:middle}
 .mbox{background:#fff;border-radius:18px;max-width:460px;width:100%;max-height:92vh;overflow:auto;position:relative;padding:26px 24px 22px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .mbox h3{font-size:24px;line-height:1.2;margin:6px 0 4px;color:var(--navy)}
 .mbox p{font-size:15px;line-height:1.55;color:var(--ink)}
+.plhd{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:10px;padding-right:44px;min-height:36px}.pltm{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}#pltime{font-weight:700;font-variant-numeric:tabular-nums;color:#16264A;background:#F1EAD8;border-radius:99px;padding:5px 12px;font-size:16px}#pltime.low{background:#B42318;color:#fff}#plsnd{width:40px;height:40px;border:1px solid #E3D9BF;background:#fff;border-radius:50%;font-size:17px;cursor:pointer}
 .bx{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:#F1EAD8;font-size:22px;cursor:pointer;color:var(--ink)}
 .buyamt{margin:2px 0 6px;color:var(--soft)}.buyamt b{font-size:22px;color:var(--navy)}
 .buyerr{color:#B4413A;font-size:14px;min-height:18px;margin:8px 0}
@@ -1652,6 +1653,7 @@ function plRecommend(track,band,grade,exam){ const g=+grade||0, R=[];
   else if(track==='jee') add(g>=12||band>=5?'JEE-PCM12':'JEE-PCM11','JEE-PCM','JEE-PCM-LL');
   else add(band<=1?(g>=8?'USCCL3':g>=7?'USCCL2':'USCCL1'):band<=2?'ALG1':band<=3?(g>=10?'ALG2':'GEOM'):band<=4?'CALC-PRE':'CALC-COL1');
   return R.slice(0,2); }
+const plSnd=k=>{ try{ window.SopaanSound&&SopaanSound.play(k); }catch(e){} }, plOn=()=>!window.SopaanSound||SopaanSound.on();
 function openPlacement(){ hit('placement:open'); PL={step:0,track:'',grade:'',exam:'',i:0,ans:{},t0:0,timer:null}; plRender(); }
 function plClose(){ if(PL&&PL.timer) clearInterval(PL.timer); PL=null; document.getElementById('modal').innerHTML=''; }
 function plScore(){ const by=[0,0,0,0,0,0]; PLQ.forEach((q,i)=>{ if(PL.ans[i]===q[3]) by[q[0]]++; }); let band=0; for(let b=1;b<=5;b++){ if(by[b]>=2) band=b; else break; } const total=Object.keys(PL.ans).filter(i=>PL.ans[i]===PLQ[i][3]).length; return {band,total,by}; }
@@ -1663,7 +1665,7 @@ function plRender(){ const host=document.getElementById('modal'); if(!PL){ host.
     <label class="l" for="plgrade">Grade or class</label><select class="f" id="plgrade"><option value="">Choose…</option>${[5,6,7,8,9,10,11,12].map(g=>`<option value="${g}" ${+PL.grade===g?'selected':''}>Grade / Class ${g}</option>`).join('')}<option value="13">After school / university</option></select>
     <div class="row" style="margin-top:14px;gap:8px"><button class="btn" type="button" id="plstart">Start the test · 15:00</button><button class="btn ghost" type="button" data-plx>Close</button></div>`; }
   else if(PL.step===1){ const q=PLQ[PL.i], left=Math.max(0,900-Math.round((Date.now()-PL.t0)/1000));
-    body=`<div class="row" style="justify-content:space-between;align-items:center"><span class="kick">Question ${PL.i+1} of ${PLQ.length}</span><span class="mono" id="pltime" style="font-weight:700;color:var(--navy)">${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}</span></div>
+    body=`<div class="row plhd"><span class="kick">Question ${PL.i+1} of ${PLQ.length}</span><span class="pltm"><button type="button" id="plsnd" aria-pressed="${plOn()}" aria-label="Sound">${plOn()?'🔊':'🔇'}</button><span id="pltime" class="${left<=60?'low':''}">${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}</span></span></div>
     <div style="height:6px;background:#EFE8D6;border-radius:9px;margin:8px 0 14px"><div style="height:6px;border-radius:9px;background:var(--gold);width:${Math.round(100*PL.i/PLQ.length)}%"></div></div>
     <h3 class="serif" id="plh" style="font-size:22px">${esc(q[1])}</h3><div class="plopts">${q[2].map((o,j)=>`<button type="button" class="plo${PL.ans[PL.i]===j?' on':''}" data-plo="${j}">${esc(o)}</button>`).join('')}<button type="button" class="plo skip${PL.ans[PL.i]===-1?' on':''}" data-plo="-1">I have not learned this yet</button></div>
     <div class="row" style="margin-top:14px;gap:8px">${PL.i?'<button class="btn ghost" type="button" id="plprev">Back</button>':''}<span style="flex:1"></span><button class="btn" type="button" id="plnext">${PL.i===PLQ.length-1?'See my result':'Next'}</button></div>`; }
@@ -1679,10 +1681,11 @@ function plRender(){ const host=document.getElementById('modal'); if(!PL){ host.
   host.querySelectorAll('[data-plx]').forEach(b=>b.onclick=plClose);
   const tr=document.getElementById('pltrack'); if(tr) tr.onchange=()=>{ PL.track=tr.value; document.getElementById('plexamw').hidden=PL.track!=='sat'; };
   const st=document.getElementById('plstart'); if(st) st.onclick=()=>{ PL.track=tr.value; PL.grade=document.getElementById('plgrade').value; PL.exam=(document.getElementById('plexam')||{}).value||''; if(!PL.track) return toast('Please choose what you are preparing for.'); if(!PL.grade) return toast('Please choose a grade or class.');
-    PL.step=1; PL.t0=Date.now(); hit('placement:start:'+PL.track); PL.timer=setInterval(()=>{ const el=document.getElementById('pltime'); const left=Math.max(0,900-Math.round((Date.now()-PL.t0)/1000)); if(el) el.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0'); if(!left){ clearInterval(PL.timer); PL.step=2; plRender(); } },1000); plRender(); };
-  host.querySelectorAll('[data-plo]').forEach(b=>b.onclick=()=>{ PL.ans[PL.i]=+b.dataset.plo; host.querySelectorAll('[data-plo]').forEach(x=>x.classList.toggle('on',x===b)); });
-  const nx=document.getElementById('plnext'); if(nx) nx.onclick=()=>{ if(PL.ans[PL.i]===undefined) PL.ans[PL.i]=-1; if(PL.i<PLQ.length-1){ PL.i++; plRender(); } else { clearInterval(PL.timer); PL.step=2; hit('placement:done'); plRender(); } };
-  const pv=document.getElementById('plprev'); if(pv) pv.onclick=()=>{ PL.i--; plRender(); };
+    PL.step=1; PL.t0=Date.now(); plSnd('good'); hit('placement:start:'+PL.track); PL.timer=setInterval(()=>{ const el=document.getElementById('pltime'); const left=Math.max(0,900-Math.round((Date.now()-PL.t0)/1000)); if(el) el.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0'); if(el) el.classList.toggle('low',left<=60); if(left===60||(left<=5&&left>0)) plSnd('tap'); if(!left){ clearInterval(PL.timer); PL.step=2; plSnd('win'); plRender(); } },1000); plRender(); };
+  host.querySelectorAll('[data-plo]').forEach(b=>b.onclick=()=>{ PL.ans[PL.i]=+b.dataset.plo; plSnd('pick'); host.querySelectorAll('[data-plo]').forEach(x=>x.classList.toggle('on',x===b)); });
+  const nx=document.getElementById('plnext'); if(nx) nx.onclick=()=>{ if(PL.ans[PL.i]===undefined) PL.ans[PL.i]=-1; if(PL.i<PLQ.length-1){ PL.i++; plSnd('tap'); plRender(); } else { clearInterval(PL.timer); PL.step=2; plSnd('win'); hit('placement:done'); plRender(); } };
+  const pv=document.getElementById('plprev'); if(pv) pv.onclick=()=>{ PL.i--; plSnd('tap'); plRender(); };
+  const sb=document.getElementById('plsnd'); if(sb) sb.onclick=()=>{ if(!window.SopaanSound) return; const v=!plOn(); SopaanSound.set(v); sb.textContent=v?'🔊':'🔇'; sb.setAttribute('aria-pressed',v); plSnd('good'); };
   host.querySelectorAll('[data-plsample]').forEach(b=>b.onclick=()=>{ const id=b.dataset.plsample; plClose(); openSample(id); });
   host.querySelectorAll('[data-plbuy]').forEach(b=>b.onclick=()=>{ const p=catalog.find(x=>x.id===b.dataset.plbuy); plClose(); if(p) cartAdd(p,null,true); });
   const f=document.getElementById('plform'); if(f) f.onsubmit=async e=>{ e.preventDefault(); const s=plScore(), recs=plRecommend(PL.track,s.band,PL.grade,PL.exam), btn=f.querySelector('button[type=submit]');
@@ -2180,7 +2183,7 @@ const PARTS=[['programs','Find your program','Search by exam or by subject, open
 /* where we teach: each country opens the curriculum families there usually ask for */
 const PLACES=[['US','United States','Common Core · AP · SAT · ACT · contests','us','US'],['CA','Canada','Ontario Grades 9–12 · AP · math contests','ont','CA'],['UK','United Kingdom','A Level · International GCSE · Oxford MAT','edx','GB'],['UAE','UAE and the Gulf','IB · IGCSE · A Level · CBSE','camb','AE'],['SG','Singapore','IB · IGCSE · A Level','ib','SG'],['AU','Australia and New Zealand','IB · IGCSE · SAT','ib','AU'],['IN','India','CBSE · ICSE · JEE · NEET','cbse','IN'],['+','Anywhere else','Pick any program and learn online','','']];
 function placesSec(){ if(!(catalog||[]).length) return '';
-  return `<section class="ewrap esec plcs" id="countries" aria-labelledby="plh"><div class="ehead"><span class="kick">Online, worldwide</span><h2 id="plh" class="ph2">Learn with us, wherever you live</h2><p>Courses and exams that students in each country often choose. Everything is online, live one-to-one classes (Maths, Physics and Chemistry) are planned in your own time zone, and fees are in US dollars outside India.</p></div>
+  return `<section class="ewrap esec plcs" id="countries" aria-labelledby="plch"><div class="ehead"><span class="kick">Online, worldwide</span><h2 id="plch" class="ph2">Learn with us, wherever you live</h2><p>Courses and exams that students in each country often choose. Everything is online, live one-to-one classes (Maths, Physics and Chemistry) are planned in your own time zone, and fees are in US dollars outside India.</p></div>
    <div class="plg">${PLACES.map(([c,n,d,x,cc])=>`<button type="button" class="plc${cc&&cc===COUNTRY?' on':''}" ${x?`data-place="${x}|${cc}"`:'data-prices'}><span class="plk" aria-hidden="true">${c}</span><span><b>${esc(n)}</b><span>${esc(d)}</span></span></button>`).join('')}</div></section>`; }
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-place]'); if(!b) return; openX(b.dataset.place.split('|')[0],'',b); });
 function partHead(n){ return `<span class="partanch" id="part-${PARTS[n-1][0]}"></span>`; }
@@ -3185,7 +3188,7 @@ if(!REF) (async()=>{ firstCat(); if(await loadCatalog()){ if(view.page==='home')
   queryLink(); } })();
 if(token&&!REF){ refresh().then(startPolling); }
 </script>
-<script src="diag-module.js?v=7"></script>
+<script src="diag-module.js?v=8"></script>
 <script src="support.js?v=1"></script>
 <script>
 /* Sopi, the guide on the home page. It answers from the public program list only; nothing typed is stored or sent. */
@@ -3194,7 +3197,7 @@ window.SopaanGuide={ catalog:()=>catalog||[], currency:()=>CUR, country:()=>COUN
   actions:p=>{ const A=[], x=f=>()=>{ SopaanGuide.hide(); setTimeout(f,60); }; if(p.demo) A.push(['Open the free lesson',x(()=>openSample(p.demo)),1]); if(!(p.incl||[]).length) A.push(['See the chapters',x(()=>openOwn(p.id))]); A.push([(CUR==='INR'?PAY.upi:PAY.card)?'Buy this program':'Ask to buy',x(()=>openBuy(p))]); return A; } };
 </script>
 <script src="sopi-guide.js?v=13"></script>
-<script src="sopi-study.js?v=4"></script>
+<script src="sopi-study.js?v=5"></script>
 <script>SopaanGuide.place(!REF&&view.page!=='refer');</script>
 </body>
 </html>
