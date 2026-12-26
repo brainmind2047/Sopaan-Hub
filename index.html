@@ -3091,7 +3091,7 @@ window.SopaanGuide={ catalog:()=>catalog||[], currency:()=>CUR, country:()=>COUN
   actions:p=>{ const A=[], x=f=>()=>{ SopaanGuide.hide(); setTimeout(f,60); }; if(p.demo) A.push(['Open the free lesson',x(()=>openSample(p.demo)),1]); if(!(p.incl||[]).length) A.push(['See the chapters',x(()=>openOwn(p.id))]); A.push([(CUR==='INR'?PAY.upi:PAY.card)?'Buy this program':'Ask to buy',x(()=>openBuy(p))]); return A; } };
 </script>
 <script src="sopi-guide.js?v=13"></script>
-<script src="sopi-study.js?v=2"></script>
+<script src="sopi-study.js?v=3"></script>
 <script>SopaanGuide.place(!REF&&view.page!=='refer');</script>
 </body>
 </html>
