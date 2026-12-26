@@ -33,11 +33,13 @@ function dgSave(){ try{ localStorage.setItem('sopaan-diag',JSON.stringify(DG.min
 function dgLoadMine(){ try{ DG.mine=JSON.parse(localStorage.getItem('sopaan-diag')||'[]'); }catch(e){ DG.mine=[]; } }
 
 function diagOpen(test){
+  const cm=String(test||'').match(/^c(\d+)$/), smp=test==='sample'; if(cm){ DG.cls0=cm[1]; test=''; } else if(!test) DG.cls0=''; if(smp) test='';
   dgLoadMine(); DG.view='home'; DG.err='';
   let ov=document.getElementById('diagov'); if(!ov){ ov=document.createElement('div'); ov.id='diagov'; document.body.appendChild(ov); }
   ov.style.display='block'; document.body.style.overflow='hidden';
   dgRender();
-  if(!DG.list) api('diagList',{}).then(j=>{ DG.list=j.ok?j.tests:[]; if(test){ const t=DG.list.find(x=>x.test===test); if(t){ DG.test=t; DG.view='start'; } } dgRender(); });
+  if(!DG.list) api('diagList',{}).then(j=>{ DG.list=j.ok?j.tests:[]; if(test){ const t=DG.list.find(x=>x.test===test); if(t){ DG.test=t; DG.view='start'; } } if(DG.view!=='rep') dgRender(); });
+  if(smp){ DG.rep=dgSampleRep(); DG.repMode='parent'; DG.fromCls=false; DG.view='rep'; dgRender(); }
   if(dgStaff()&&!DG.groups) api('diagGroups',{}).then(j=>{ DG.groups=j.ok?j.groups:[]; if(DG.view==='home') dgRender(); });
   try{ hit('diagnostic'); }catch(e){}
 }
@@ -48,7 +50,8 @@ function dgTop(title){ return `<div class="dgbar"><button type="button" class="d
 function dgHome(){
   if(!DG.list) return `<div class="dgwrap"><p>Loading tests…</p></div>`;
   const byCls={}; DG.list.forEach(t=>{ (byCls[t.cls]=byCls[t.cls]||[]).push(t); });
-  const cards=Object.keys(byCls).sort((a,b)=>a-b).map(c=>`<div class="dgcls"><div class="dgcn">Class ${c}</div><div class="dgsubs">${byCls[c].map(t=>`
+  const cls=Object.keys(byCls).sort((a,b)=>a-b), pick=DG.cls0&&byCls[DG.cls0]?String(DG.cls0):'';
+  const cards=cls.filter(c=>!pick||c===pick).map(c=>`<div class="dgcls"><div class="dgcn">Class ${c}</div><div class="dgsubs">${byCls[c].map(t=>`
     <div class="dgsub"><b>${dgEsc(t.title)}</b><span>${t.length} questions · ${t.minutes} min · checks ${dgEsc(t.learning)} learning</span>
     <div class="dgbtns"><button class="btn sm" type="button" data-dg="pick" data-t="${t.test}">Take online</button>
     ${t.booklet?`<button class="btn ghost sm" type="button" data-dg="pdf" data-f="${t.test}-A" data-k="booklet">Booklet PDF</button>`:''}
@@ -59,11 +62,11 @@ function dgHome(){
     ${(DG.groups||[]).length?`<h4 style="margin:16px 0 6px">Class reports</h4><div class="dgchips">${DG.groups.map(g=>`<button type="button" class="dgchip" data-dg="cls" data-t="${dgEsc(g.test)}" data-g="${dgEsc(g.group)}">${dgEsc(g.test.replace('SDT-',''))} · ${dgEsc(g.group)} · ${g.n} students</button>`).join('')}</div>`:''}</div>`:'';
   return `<div class="dgwrap"><div class="dghero"><h2>Know what your child knows, step by step</h2>
     <p>A 45–70 minute test in Maths, Science or English for Classes 3 to 10, in Computational Thinking for Classes 3 to 8, a 40-minute CUET (UG) readiness test in English and the General Test, and a 45-minute NEET (UG) readiness test in Physics, Chemistry and Biology for Class 11 and 12 students. Like the best school diagnostics, each paper checks the <b>previous</b> class's learning, so it shows what is secure and what needs work before new topics build on it.</p>
-    <ul class="dgul"><li><b>Adaptive online:</b> the next question gets harder after a right answer and easier after a wrong one.</li><li><b>Fresh paper every time:</b> questions and options are drawn and shuffled for each child.</li><li><b>Instant report</b> with skills, topics, the exact misconceptions and next steps, as a PDF.</li><li><b>On paper:</b> download the booklet; teachers upload answers for student and class reports.</li></ul></div>
+    <ul class="dgul"><li><b>Adaptive online:</b> the next question gets harder after a right answer and easier after a wrong one.</li><li><b>Fresh paper every time:</b> questions and options are drawn and shuffled for each child.</li><li><b>Instant report</b> with skills, topics, the exact misconceptions and next steps, as a PDF.</li><li><b>On paper:</b> download the booklet; teachers upload answers for student and class reports.</li><li><b>How your child thinks:</b> after each answer we ask “How sure are you?”, so the report can tell a lucky guess from real understanding.</li></ul><p style="margin:12px 0 0"><button type="button" class="btn ghost" data-dg="sample">See a sample report</button></p></div>
     ${DG.err?`<div class="dgerr">${dgEsc(DG.err)}</div>`:''}
     ${mine?`<div class="dgcard"><h3>Your reports on this device</h3><div class="dgchips">${mine}</div></div>`:''}
     ${staff}
-    ${DG.list.length?cards:'<div class="dgcard">The tests are being added. Please check back soon.</div>'}</div>`;
+    ${DG.list.length?`<div class="dgpick" role="group" aria-label="Choose a class"><b>Choose the class</b>${cls.map(c=>`<button type="button" data-dg="cls0" data-c="${c}" class="${pick===c?'on':''}" aria-pressed="${pick===c}">${c==='12'?'11–12':c}</button>`).join('')}${pick?'<button type="button" data-dg="cls0" data-c="">Show all</button>':''}</div>`+cards:'<div class="dgcard">The tests are being added. Please check back soon.</div>'}</div>`;
 }
 function dgYoung(){ return !!DG.test&&Number(DG.test.cls)<=5; }
 function dgStart(){
@@ -93,7 +96,7 @@ function dgJourney(q){
   return `<div class="dgjour" aria-label="Progress: question ${q.n} of ${n}">${dgSvg(W,H,o)}<div class="dgjl"><span>📍 ${camp}</span><span>${q.total-q.n} to the top</span></div></div>`;
 }
 const DG_PAIRC=['#4C78A8','#E0662C','#2E8B57','#8E5BB5','#C79A3E','#C0392B'];
-function dgSetQ(q){ DG.q=q; DG.picked=null; DG.num=''; DG.tapI=null; DG.ml=null; DG.touched=false; DG.ord=q.items?q.items.map((_,i)=>i):null; DG.pair=q.left?q.left.map(()=>null):null; }
+function dgSetQ(q){ DG.q=q; DG.sure=''; DG.qt=Date.now(); DG.picked=null; DG.num=''; DG.tapI=null; DG.ml=null; DG.touched=false; DG.ord=q.items?q.items.map((_,i)=>i):null; DG.pair=q.left?q.left.map(()=>null):null; }
 function dgReady(){ const q=DG.q; if(!q) return false; const t=q.type||'mcq';
   if(t==='mcq') return !!DG.picked; if(t==='num') return /\d/.test(DG.num||''); if(t==='tap') return DG.tapI!=null;
   if(t==='order') return DG.touched; if(t==='match') return DG.pair.every(x=>x!=null); return false; }
@@ -110,6 +113,25 @@ function dgBody(q){
      <div>${q.right.map((r,j)=>{ const i=used[j], c=i!=null?DG_PAIRC[i%6]:''; return `<button type="button" class="dgmr${c?' done':''}" data-dg="mr" data-j="${j}" style="${c?`border-color:${c};box-shadow:inset -6px 0 0 ${c}`:''}">${r}${c?`<i style="background:${c}">${i+1}</i>`:''}</button>`; }).join('')}</div></div>`; }
   return `<div class="dgopts" role="radiogroup">${q.opts.map((o,i)=>`<button type="button" role="radio" aria-checked="${DG.picked==='ABCD'[i]}" class="dgopt${DG.picked==='ABCD'[i]?' on':''}" data-dg="opt" data-a="${'ABCD'[i]}"><span>${'ABCD'[i]}</span>${o}</button>`).join('')}</div>`;
 }
+/* How sure the child was, and how long each question took: kept on this device only, and used in the report */
+const DG_SURE=[['s','😀','Sure'],['n','🤔','Not sure'],['g','🎲','Guess']];
+function dgxGet(id){ try{ return JSON.parse(localStorage.getItem('sopaan-dgx-'+id)||'[]'); }catch(e){ return []; } }
+function dgxAdd(id,n,c,ms){ try{ const a=dgxGet(id).filter(x=>x[0]!==n); a.push([n,c||'',Math.min(600,Math.round(ms/1000))]); localStorage.setItem('sopaan-dgx-'+id,JSON.stringify(a)); }catch(e){} }
+/** Four groups from "how sure" and "right or wrong", and the pace. Null when there is too little to say. */
+function dgThink(rep){ const X={}; (rep.think||dgxGet(rep.id)).forEach(x=>{ X[x[0]]=x; }); const o={sr:[],sw:[],nr:[],nw:[],rush:[],n:0}, T=[];
+  rep.results.forEach(r=>{ const x=X[r.n]; if(!x||r.blank) return; T.push(x[2]); if(!x[1]) return; o.n++; o[(x[1]==='s'?'s':'n')+(r.ok?'r':'w')].push(r); });
+  if(!T.length) return null; const m=T.slice().sort((a,b)=>a-b)[Math.floor(T.length/2)]; o.med=m; rep.results.forEach(r=>{ const x=X[r.n]; if(x&&!r.ok&&!r.blank&&x[2]<=Math.max(4,m*.4)) o.rush.push(r); });
+  return o.n>=5||T.length>=10?o:null; }
+function dgThinkHTML(rep,parent){ const o=dgThink(rep); if(!o) return ''; const nm=dgEsc(rep.name), who=parent?nm:'you', u=L=>[...new Set(L.map(r=>r.strand))].slice(0,3).map(dgEsc).join(', ');
+  const box=(L,c,h,t)=>`<div class="dgth" style="border-left-color:${c}"><b>${L.length}</b><span><strong>${h}</strong>${t}</span></div>`;
+  return `<h4>${parent?'How '+nm+' thinks':'How I think'}</h4>${o.n>=5?`<div class="dgthg">${box(o.sr,DGC.ok,'Sure and right','Real strength. Build on it.')}${box(o.sw,DGC.bad,'Sure but wrong',o.sw.length?`Look at these first: a wrong idea feels right here${u(o.sw)?' ('+u(o.sw)+')':''}.`:'None. '+(parent?nm+' knows':'You know')+' what '+(parent?'they do':'you do')+' and do not know.')}${box(o.nr,'#8A661F','Not sure, but right',o.nr.length?'More able than it feels. A little practice turns this into confidence.':'None this time.')}${box(o.nw,DGC.soft,'Not sure, and wrong',o.nw.length?'Honest and ready to learn. These are the next topics to teach.':'None this time.')}</div>`:''}
+   <p class="dgsoft" style="margin:8px 0 0">Usual time for one question: <b>${o.med} seconds</b>. ${o.rush.length>=3?`${o.rush.length} wrong answers were given very quickly. Reading each question twice may be the fastest way to a better score.`:'The pace looks steady.'}</p>
+   ${o.sw.length?`<ul>${[...new Map(o.sw.filter(r=>r.miss).map(r=>[r.miss,r])).values()].slice(0,3).map(r=>`<li>${dgEsc(r.miss)} <span class="dgsoft">(${dgEsc(r.strand)})</span></li>`).join('')}</ul>`:''}`; }
+/* A sample report for visitors: an invented child, so that parents can see what they will get */
+function dgSampleRep(){ const S=['Numbers & operations','Fractions','Decimals & percent','Measurement & mensuration','Geometry','Patterns & algebraic thinking','Data handling'], K='CPRV', bad={2:'Adds the tops and the bottoms of fractions separately (1/2 + 1/3 = 2/5).',9:'Adds the tops and the bottoms of fractions separately (1/2 + 1/3 = 2/5).',16:'Compares decimals by their length: thinks that 0.35 is larger than 0.7.',23:'Thinks that a larger bottom number means a larger fraction.',10:'Mixes up perimeter and area.',30:'Lines up the last digits and not the decimal points.',37:'Mixes up perimeter and area.',19:'Reads the bar graph without looking at the scale.',33:'Adds the same number each time although the pattern multiplies.'};
+  const results=[], think=[]; for(let n=1;n<=40;n++){ const ok=!bad[n]; results.push({n,strand:/ractions separately|bottom number/.test(bad[n]||'')?S[1]:/decimal/i.test(bad[n]||'')?S[2]:/perimeter/.test(bad[n]||'')?S[3]:/graph/.test(bad[n]||'')?S[6]:/pattern/.test(bad[n]||'')?S[5]:S[(n*3+(n>20?1:0))%7],skill:K[n%4],diff:'EMMH'[n%4],type:'mcq',ok,blank:false,miss:bad[n]||''}); think.push([n,ok?(n%6?'s':'n'):([2,9,16,10].includes(n)?'s':'n'),ok?30+n%25:n%2?9:41]); }
+  return {ok:true,id:'sample',name:'Asha',on:Date.now(),results,think,level:'At expected level',points:68,prev:[],meta:{test:'SDT-6M',cls:6,title:'Mathematics',learning:'Class 5',strands:S,next:{'Fractions':'Use fraction strips and area models to add and compare fractions; always find a common bottom number first.','Decimals & percent':'Line up the decimal points, and link percent to “out of 100”.','Measurement & mensuration':'Find perimeter and area with real boxes and rooms.','Patterns & algebraic thinking':'Describe a pattern with a rule, then use the rule to find the 10th term.','Data handling':'Read the scale of a graph before the bars.'},skills:{C:'Concept',P:'Procedure',R:'Reasoning & application',V:'Reading tables, graphs & pictures'},programs:{ahead:['CBSE6-FND'],strand:{'Fractions':'MW-G5'}}}}; }
+function dgWa(rep){ const st=dgAgg(rep.results,'strand'), L=rep.meta.strands.filter(k=>st[k]).map(k=>[k,dgPct(...st[k])]).sort((a,b)=>b[1]-a[1]); return 'https://wa.me/?text='+encodeURIComponent(`${rep.name} · ${rep.meta.title} check-up, Class ${rep.meta.cls}\nLevel: ${rep.level}\nStrong in: ${L.slice(0,2).map(x=>x[0]).join(', ')}\nTo practise next: ${L.slice(-2).map(x=>x[0]).join(', ')}\n\nFree diagnostic test by Brain & Mind Academy: www.brainmindacd.com`); }
 function dgPlay(){
   const q=DG.q, timed=true, left=timed?Math.max(0,DG.deadline-Date.now()):0, mm=Math.floor(left/60000), ss=Math.floor(left/1000)%60;
   const m=String(q.stem).match(/^<div class="dgpass">([\s\S]*?)<\/div>/), pass=m?m[1]:'', stem=m?q.stem.slice(m[0].length):q.stem;
@@ -117,6 +139,7 @@ function dgPlay(){
   const fresh=DG.inN!==q.n; DG.inN=q.n; const qcard=`<div class="dgq${fresh?' dgin':''}" data-type="${q.type||'mcq'}"><div class="dgstem">${stem}</div>${dgTable(q.table)}${q.fig?`<div class="dgfig${tap?' dgtapfig':''}">${q.fig}</div>`:''}
    ${dgBody(q)}
    ${DG.err?`<div class="dgerr">${dgEsc(DG.err)}</div>`:''}
+   <div class="dgsure" role="group" aria-label="How sure are you?"><span>How sure are you?</span>${DG_SURE.map(([k,i,t])=>`<button type="button" data-dg="sure" data-c="${k}" class="${DG.sure===k?'on':''}" aria-pressed="${DG.sure===k}"><i aria-hidden="true">${i}</i>${t}</button>`).join('')}</div>
    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px"><button class="btn ghost" type="button" data-dg="skip" ${DG.busy?'disabled':''}>Skip</button><button class="btn" type="button" data-dg="next" id="dgnext" ${DG.busy||!dgReady()?'disabled':''}>${DG.busy?'Saving…':q.n===q.total?'Finish':'Next →'}</button></div></div>`;
   return `<div class="dgwrap" style="max-width:${pass?1180:780}px">
    <div class="dgmeta"><span>Question <b>${q.n}</b> of ${q.total} ${saved?'<span class="dgsaved">✓ Answer saved</span>':''}</span>${timed?`<span id="dgclock" class="${left<300000?'dglow':''}">⏱ ${mm}:${String(ss).padStart(2,'0')}</span>`:'<span class="dgnotime">🌱 No timer<span class="dgwide"> · take your time</span></span>'}</div>
@@ -228,6 +251,7 @@ function dgStudent(rep){
    <div class="dg2"><div><h4>My skills</h4><table class="dgrt">${Object.keys(SK).filter(k=>skill[k]).map(k=>row(SK[k].n,skill[k])).join('')}</table></div><div><h4>My topics</h4><table class="dgrt">${strands.map(s=>row(s,strand[s])).join('')}</table></div></div>
    <h4 class="dgpb">My skills explained</h4><div class="dgskx">${Object.keys(SK).filter(k=>skill[k]).map(k=>{ const t=SK[k], p=dgPct(...skill[k]), [nm,fg,bg]=dgBand(p), qn=res.filter(r=>r.skill===k).map(r=>`<span class="${r.ok?'g':r.blank?'n':'r'}">${r.n}</span>`).join('');
      return `<div class="dgsk"><div class="dgskh"><b>${dgEsc(t.n)}</b><span class="dgtag" style="background:${bg};color:${fg}">${nm} · ${p}%</span></div>${t.d?`<div>${dgEsc(t.d)}</div>`:''}<div class="dgqg dgqs">${qn}</div>${p<80&&t.signs?`<div class="dgsoft"><b>What this usually means:</b> ${dgEsc(t.signs)}</div>`:''}${p<80&&t.why?`<div class="dgsoft"><b>Why it matters:</b> ${dgEsc(t.why)}</div>`:''}</div>`; }).join('')}</div>
+   ${dgThinkHTML(rep,false)}
    <h4>Things to look at again</h4><ul>${miss.map(r=>`<li>${dgEsc(r.miss)} <span class="dgsoft">(question ${r.n})</span></li>`).join('')||'<li>No common mistakes found. Great work!</li>'}</ul>
    <h4 class="dgpb">My 4-week plan</h4>${dgPlanHTML(plan)}${dgProgramsHTML(rep,false)}
    <h4 class="dgpb">Question by question <span class="dgsoft" style="font-weight:400">· ✓ right · ✗ wrong · – not answered</span></h4>
@@ -280,6 +304,7 @@ function dgParent(rep){
    <div class="dg2"><div><h4>What ${nm} does well</h4><ul>${good.map(([k,p])=>`<li><b>${dgEsc(k)}</b> (${p}%)</li>`).join('')||'<li>Every child has strengths; the next steps below will build them.</li>'}</ul></div>
     <div><h4>What to practise next</h4><ul>${work.map(([k,p])=>`<li><b>${dgEsc(k)}</b> (${p}%): ${dgEsc((m.next||{})[k]||'Practise the Sopaan sheets for this topic.')}</li>`).join('')||'<li>Keep going with challenge work.</li>'}</ul></div></div>
    <h4>Skills at a glance</h4><table class="dgrt">${Object.keys(SKp).filter(k=>skp[k]).map(k=>{ const p=dgPct(...skp[k]), [nm,fg,bg]=dgBand(p); return `<tr><td><b>${dgEsc(SKp[k].n)}</b>${SKp[k].d?`<div class="dgsoft" style="font-size:12px">${dgEsc(SKp[k].d)}</div>`:''}</td><td style="width:26%"><div class="dgbar0"><div style="width:${p}%;background:${fg}"></div></div></td><td><span class="dgtag" style="background:${bg};color:${fg}">${nm}</span></td></tr>`; }).join('')}</table>
+   ${dgThinkHTML(rep,true)}
    <h4>${nm}'s 4-week plan</h4>${dgPlanHTML(planp)}${dgProgramsHTML(rep,true)}
    ${miss.length?`<h4>Ideas to clear up</h4><ul>${miss.map(r=>`<li>${dgEsc(r.miss)}</li>`).join('')}</ul>`:''}
    <h4>How you can help at home</h4><ul><li>Spend 15 minutes a day on the plan above, little and often.</li>${(planp.skills||[]).map(k=>SKp[k]&&SKp[k].home?`<li>${dgEsc(SKp[k].home)}</li>`:'').join('')}<li>Ask ${nm} to explain how they solved a question; explaining builds understanding.</li><li>Praise effort and strategies, not just right answers.</li></ul>
@@ -315,7 +340,7 @@ function dgRender(){
   else if(DG.view==='start') body=dgStart();
   else if(DG.view==='play') body=dgPlay();
   else if(DG.view==='badge') body=dgBadge();
-  else if(DG.view==='rep') body=`<div class="dgwrap"><div class="dgact"><div class="dgtabs"><button type="button" class="${DG.repMode==='parent'?'':'on'}" data-dg="mode" data-m="student">Student report</button><button type="button" class="${DG.repMode==='parent'?'on':''}" data-dg="mode" data-m="parent">Parent summary</button></div><span style="flex:1"></span>${DG.fromCls?'<button class="btn ghost" type="button" data-dg="backcls">← Class report</button>':''}<button class="btn" type="button" data-dg="print">Save as PDF / print</button></div>${DG.rep?(DG.repMode==='parent'?dgParent(DG.rep):dgStudent(DG.rep)):'<p>Loading report…</p>'}</div>`;
+  else if(DG.view==='rep') body=`<div class="dgwrap"><div class="dgact"><div class="dgtabs"><button type="button" class="${DG.repMode==='parent'?'':'on'}" data-dg="mode" data-m="student">Student report</button><button type="button" class="${DG.repMode==='parent'?'on':''}" data-dg="mode" data-m="parent">Parent summary</button></div><span style="flex:1"></span>${DG.fromCls?'<button class="btn ghost" type="button" data-dg="backcls">← Class report</button>':''}${DG.rep&&DG.rep.id!=='sample'&&!DG.fromCls?`<a class="btn ghost" href="${dgWa(DG.rep)}" target="_blank" rel="noopener">Share on WhatsApp</a>`:''}<button class="btn" type="button" data-dg="print">Save as PDF / print</button></div>${DG.rep&&DG.rep.id==='sample'?'<div class="dgsmp"><b>This is a sample report.</b> Asha is an invented student. Your child’s report is made from their own answers. <button type="button" class="btn sm" data-dg="home">Take the free test</button></div>':''}${DG.rep?(DG.repMode==='parent'?dgParent(DG.rep):dgStudent(DG.rep)):'<p>Loading report…</p>'}</div>`;
   else if(DG.view==='cls') body=`<div class="dgwrap"><div class="dgact"><button class="btn" type="button" data-dg="print">Save as PDF / print</button></div>${DG.cls?dgCover(DG.cls)+dgClass(DG.cls):'<p>Loading class report…</p>'}</div>`;
   else if(DG.view==='paper') body=dgPaper();
   ov.innerHTML=`<div class="dgov">${dgTop(DG.view==='play'&&DG.test?'Class '+DG.test.cls+' '+DG.test.title:'')}${body}</div>`;
@@ -333,9 +358,10 @@ function dgTick(){ const el=document.getElementById('dgclock'); if(!el||DG.view!
 function dgFetchRep(m){ const me=(DG.mine||[]).find(x=>x.id===m.id)||m, prev=(DG.mine||[]).filter(x=>x.id!==m.id&&(x.test&&me.test?x.test===me.test:(x.title===me.title&&String(x.cls)===String(me.cls)))&&String(x.name||'').toLowerCase()===String(me.name||'').toLowerCase()).slice(-5).map(x=>({id:x.id,secret:x.secret}));
   return api('diagReport',{id:m.id,secret:m.secret,prev}); }
 async function dgSend(ans,timeUp){
-  if(DG.busy) return; DG.busy=true; DG.err=''; dgRender();
+  if(DG.busy) return; DG.busy=true; DG.err=''; const xn=DG.q.n, xc=ans?DG.sure:'', xt=Date.now()-(DG.qt||Date.now()); dgRender();
   const j=await api('diagNext',{id:DG.att.id,secret:DG.att.secret,n:DG.q.n,ans,timeUp:!!timeUp}); DG.busy=false;
   if(!j.ok){ DG.err=j.msg||'Could not save. Check your internet and press Next again.'; dgRender(); return; }
+  dgxAdd(DG.att.id,xn,xc,xt);
   if(j.done){ dgSnd('win'); clearInterval(DG.timer); DG.rep=null; DG.fromCls=false; DG.repMode='student'; DG.cheer='';
     DG.badge={name:DG.name,cls:DG.test.cls,title:DG.test.title,date:new Date().toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}),level:''}; DG.view='badge'; dgRender();
     const r=await dgFetchRep(DG.att); DG.rep=r.ok?r:null; if(!r.ok){ DG.err=r.msg; DG.view='rep'; } else DG.badge.level=r.level; dgRender(); return; }
@@ -350,6 +376,7 @@ document.addEventListener('click',async e=>{
   const b=e.target.closest('#diagov [data-dg]'); if(!b) return; const a=b.dataset.dg;
   if(a==='close'){ diagClose(); return; }
   if(a==='home'){ DG.view='home'; DG.err=''; dgRender(); return; }
+  if(a==='cls0'){ DG.cls0=b.dataset.c; dgRender(); return; }
   if(a==='pick'){ DG.test=DG.list.find(t=>t.test===b.dataset.t); DG.view='start'; DG.err=''; dgRender(); return; }
   if(a==='begin'){ const nm=(document.getElementById('dgname').value||'').trim(); if(!nm){ DG.err='Please enter a first name.'; dgRender(); return; } DG.name=nm;
     const g=document.getElementById('dggroup'); DG.busy=true; DG.err=''; dgRender();
@@ -359,6 +386,8 @@ document.addEventListener('click',async e=>{
     DG.att={id:j.id,secret:j.secret}; dgSetQ(j.q); DG.view='play'; DG.hist=[]; DG.savedAt=0; DG.cheer=''; DG.focusNum=0; DG.deadline=Date.now()+j.minutes*60000;
     if(!j.resume) DG.mine=(DG.mine||[]).concat([{id:j.id,secret:j.secret,name:nm,title:DG.test.title,cls:DG.test.cls,test:DG.test.test}]).slice(-20); dgSave();
     clearInterval(DG.timer); DG.timer=setInterval(dgTick,1000); dgRender(); return; }
+  if(a==='sure'){ DG.sure=DG.sure===b.dataset.c?'':b.dataset.c; dgRender(); return; }
+  if(a==='sample'){ DG.rep=dgSampleRep(); DG.repMode='parent'; DG.fromCls=false; DG.view='rep'; dgRender(); document.getElementById('diagov').scrollTop=0; try{ hit('diag:sample'); }catch(e){} return; }
   if(a==='opt'){ DG.picked=b.dataset.a; dgRender(); return; }
   if(a==='mode'){ DG.repMode=b.dataset.m; dgRender(); return; }
   if(a==='savecover'){ const sc=dgSchool(); sc.school=(document.getElementById('dgsch').value||'').trim().slice(0,80); sc.teacher=(document.getElementById('dgtch').value||'').trim().slice(0,60); try{ localStorage.setItem('sopaan-diag-school',JSON.stringify(sc)); }catch(e){} dgRender(); return; }
@@ -392,6 +421,9 @@ window.addEventListener('keydown',e=>{ if(DG.view!=='play'||document.getElementB
 if(/^#diagnostic/.test(location.hash)) setTimeout(()=>diagOpen((location.hash.split('=')[1]||'')),300);
 
 (function(){ const st=document.createElement('style'); st.textContent=`
+.dgsure{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;padding-top:12px;border-top:1px dashed #DDD3BC}.dgsure span{font-size:14.5px;font-weight:700;color:#655D4C}.dgsure button{display:inline-flex;gap:6px;align-items:center;min-height:42px;padding:6px 13px;border-radius:99px;border:1.5px solid #DDD3BC;background:#fff;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;color:#211E1A}.dgsure button i{font-style:normal;font-size:19px}.dgsure button.on{background:#16264A;border-color:#16264A;color:#fff}
+.dgthg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.dgth{display:flex;gap:12px;align-items:center;border:1px solid #E4DCC8;border-left:6px solid;border-radius:12px;padding:10px 12px;background:#fff}.dgth>b{font-size:28px;color:#16264A;min-width:34px;text-align:center}.dgth span{font-size:13.5px;line-height:1.4;color:#4F493C}.dgth strong{display:block;font-size:15px;color:#211E1A}
+.dgsmp{background:#FFF6DF;border:1px solid #EAD9AE;border-radius:12px;padding:10px 14px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.dgpick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}.dgpick b{margin-right:4px;color:#16264A}.dgpick button{min-width:46px;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid #C9BFA6;background:#fff;font:inherit;font-weight:700;cursor:pointer;color:#16264A}.dgpick button.on{background:#16264A;color:#fff;border-color:#16264A}
 #diagov{display:none;position:fixed;inset:0;z-index:120;background:#FBF9F4;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .dgov{min-height:100%}
 .dgbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;background:#16264A;color:#F4EFDF;padding:10px 16px}
@@ -501,4 +533,4 @@ if(/^#diagnostic/.test(location.hash)) setTimeout(()=>diagOpen((location.hash.sp
 }`; document.head.appendChild(st); })();
 /* soft sounds: a choice, the next question, the start and the finish */
 function dgSnd(k){ try{ window.SopaanSound&&SopaanSound.play(k); }catch(e){} }
-document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('#diagov [data-dg]'); if(!b||b.disabled) return; const k=b.dataset.dg; dgSnd(k==='begin'?'good':/^(opt|ml|mr)$/.test(k)?'pick':'tap'); },true);
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('#diagov [data-dg]'); if(!b||b.disabled) return; const k=b.dataset.dg; dgSnd(k==='begin'?'good':/^(opt|ml|mr|sure)$/.test(k)?'pick':'tap'); },true);
