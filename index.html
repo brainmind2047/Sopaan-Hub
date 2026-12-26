@@ -926,7 +926,7 @@ const DRAWERS=[
  ['com','Commerce','CBSE and ISC, Classes 11 and 12: Accountancy, Economics, Commerce and Business Studies, as per the updated syllabus · Cambridge IGCSE Business 0264, Economics 0455 and Accounting 0452','#0F6B6B'],
  ['usca','US & Canada math contests','Grades 3–12: original practice and full papers in the style of Math Kangaroo, spring contests, AMC 8, AMC 10/12, AIME, MATHCOUNTS Sprint and the CEMC Gauss, Pascal, Cayley and Fermat contests, with blank credit, typed answers and PDF papers','#B91C1C'],
  ['jr','Juniors','Grades 3–5 (Class 3–5): Maths Worlds games, practice sheets for every chapter and Puzzle Park · US Common Core and CBSE','#B4540F'],
- ['graphs','Maths in Motion','See maths move. CalcVerse: 36 calculus simulations and 30 CBSE real-life problems. TrigVerse: 30 trigonometry simulations and 12 real-life board problems. GeoVerse: 30 geometry simulations. GraphVerse: type any function in the live Graph Lab, move it, combine it and draw it yourself. Algebra 1 and 2, Precalculus, Calculus with derivative tests and theorems, networks, Class 9–12, JEE and olympiads','#C2410C'],
+ ['graphs','Maths in Motion','See maths move. CalcVerse: 36 calculus simulations and 30 CBSE real-life problems. TrigVerse: 30 trigonometry simulations and 12 real-life board problems. GeoVerse: 30 geometry simulations. AlgebraVerse: 73 algebra simulations, from the first x to logarithms. GraphVerse: type any function in the live Graph Lab, move it, combine it and draw it yourself. Algebra 1 and 2, Precalculus, Calculus with derivative tests and theorems, networks, Class 9–12, JEE and olympiads','#C2410C'],
  ['exam','Exam Ready · Past-Paper Practice','Timed past papers and full tests: A Level, IB, CBSE Class 10, SAT, PSAT and ACT','#9B2C2C'],
  ['oly','Olympiads & talent search','Senior KG to Class 10: Maths, Science, English, Reasoning and Cyber, with chapter practice in three levels and 10 mock tests per class, plus IOQM for Classes 8–12 and a Class 10 talent-search course (MAT + SAT, NTSE pattern)','#C2410C'],
  ['jee','Engineering: JEE Main, Advanced & BITSAT','JEE Advanced for IITs (both papers, all three question types, partial marking), BITSAT (130-question papers with English and Logical Reasoning), plus Class 11–12 Physics, Chemistry and Maths for JEE Main and Boards: 20 years of JEE Main questions, chapter practice and full PCM packs','#1D4ED8'],
@@ -957,7 +957,7 @@ const isJr=p=>/^(MW|JR)-/.test((p&&p.id)||''), jrShow=p=>/^(MW|JR)-G\d$/.test((p
 const inBoard=(p,bk)=>!isJr(p)&&boardOf(p)===bk&&(bk!=='more'||subjOf(p)==='math');
 function subjOf(p){ const id=p.id||'', n=(p.name||'')+' '+(p.board||'');
   if(/^CUET/.test(id)) return 'cuet';
-  if(/^(GRAPHS|CALCVERSE|TRIGVERSE|GEOVERSE)$/.test(id)) return 'graphs';
+  if(/^(GRAPHS|CALCVERSE|TRIGVERSE|GEOVERSE|ALGVERSE)$/.test(id)) return 'graphs';
   if(/^ISC1[12](A|E|CM|BS)$|^CB(ACC|BST|ECO)1[12]$|^CIE0(264|452|455)$/.test(id)) return 'com';
   if(/^OLY-/.test(id)) return 'oly';
   if(/^NEET-/.test(id)) return 'neet';
