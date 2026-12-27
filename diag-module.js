@@ -40,13 +40,21 @@ function dgCl(o){ return dgSat(o)?'Grades 10–12':dgJee(o)?'Classes 11–12':'C
 const dgClB=m=>dgSat(m)?'<b>SAT</b>':dgJee(m)?'<b>JEE</b>':`CLASS <b>${m.cls}</b>`;
 function dgPct(a,b){ return b?Math.round(100*a/b):0; }
 function dgBand(p){ return p>=80?['Secure',DGC.ok,'#E1F2E7']:p>=50?['Developing','#8A661F','#F6EBD3']:['Needs re-teaching','#8A3B1F','#F9ECE7']; }
+/* PDFs (test booklets and reports) are part of the paid PDF pack. The online test and the report on screen are free. A signed-in student or teacher has the PDFs. */
+function dgPdfOk(){ return !!token; }
+function dgPack(){ return typeof DIAGP!=='undefined'?DIAGP:null; }
+function dgPackPrice(){ const p=dgPack(), n=p&&priceOf(p); return n?money(n,CUR):''; }
+function dgBuyPack(){ const p=dgPack(); if(!p||!dgPackPrice()){ diagClose(); goSection('enquire'); return; } diagClose(); openBuy(p); try{ hit('diag:pdfbuy'); }catch(e){} }
+const dgLock='<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" style="vertical-align:-1px;margin-right:5px"><rect x="3" y="7" width="10" height="7" rx="1.6" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+function dgOffer(){ if(dgPdfOk()) return ''; const pr=dgPackPrice();
+  return `<div class="dgoffer" role="group" aria-label="Launch offer and price"><div class="dgof"><span class="dgtag">Launch offer</span><b>Free</b><span>The full online test and the report on your screen, for every class and exam</span></div><div class="dgof dgof2"><span class="dgtag dgtag2">PDF pack</span><b>${pr||'Ask us'}</b><span>${pr?'One payment. ':''}Save every report as a PDF, and print 34 test booklets: Classes 3 to 10, SAT, JEE, NEET and CUET</span><button type="button" class="btn ghost sm" data-dg="buypdf">${pr?'Get the PDF pack':'Ask for the price'}</button></div></div>`; }
 function dgStaff(){ return token&&(role==='teacher'||role==='admin'); }
 function dgSave(){ try{ localStorage.setItem('sopaan-diag',JSON.stringify(DG.mine||[])); }catch(e){} }
 function dgLoadMine(){ try{ DG.mine=JSON.parse(localStorage.getItem('sopaan-diag')||'[]'); }catch(e){ DG.mine=[]; } }
 
 function diagOpen(test){
   const cm=String(test||'').match(/^c(\d+)$/), smp=test==='sample'; if(cm){ DG.cls0=cm[1]; test=''; } else if(!test) DG.cls0=''; if(smp) test='';
-  dgLoadMine(); DG.view='home'; DG.err='';
+  dgLoadMine(); DG.view='home'; DG.err=''; if(test&&DG.list){ const t=DG.list.find(x=>x.test===test); if(t){ DG.test=t; DG.view='start'; } }
   let ov=document.getElementById('diagov'); if(!ov){ ov=document.createElement('div'); ov.id='diagov'; document.body.appendChild(ov); }
   ov.style.display='block'; document.body.style.overflow='hidden';
   dgRender();
@@ -65,18 +73,17 @@ function dgHome(){
   const cls=Object.keys(byCls).sort((a,b)=>a-b), pick=DG.cls0&&byCls[DG.cls0]?String(DG.cls0):'';
   const cards=cls.filter(c=>!pick||c===pick).map(c=>`<div class="dgcls"><div class="dgcn">${dgSat(byCls[c][0])?"SAT":"Class "+c}</div><div class="dgsubs">${byCls[c].map(t=>`
     <div class="dgsub"><b>${dgEsc(t.title)}</b><span>${t.length} questions · ${t.minutes} min · checks ${dgEsc(t.learning)} learning</span>
-    <div class="dgbtns"><button class="btn sm" type="button" data-dg="pick" data-t="${t.test}">Take online</button>
-    ${t.booklet?`<button class="btn ghost sm" type="button" data-dg="pdf" data-f="${t.test}-A" data-k="booklet">Booklet PDF</button>`:''}
+    <div class="dgbtns"><button class="btn sm" type="button" data-dg="pick" data-t="${t.test}">${token?'Take online':'Take online, free'}</button>
+    ${t.booklet?`${dgPdfOk()?`<button class="btn ghost sm" type="button" data-dg="pdf" data-f="${t.test}-A" data-k="booklet">Booklet PDF</button>`:`<button class="btn ghost sm" type="button" data-dg="buypdf">${dgLock}Booklet PDF${dgPackPrice()?' · '+dgPackPrice():''}</button>`}`:''}
     ${dgStaff()&&t.booklet?`<button class="btn ghost sm" type="button" data-dg="pdf" data-f="${t.test}-A" data-k="key">Marking scheme</button>`:''}</div></div>`).join('')}</div></div>`).join('');
   const mine=(DG.mine||[]).slice(-6).reverse().map(m=>`<button type="button" class="dgchip" data-dg="myrep" data-id="${dgEsc(m.id)}">${dgEsc(m.name)} · ${dgEsc(m.title)} · ${dgCl(m)}</button>`).join('');
   const staff=dgStaff()?`<div class="dgcard"><h3>For teachers</h3><p>Gave the test on paper? Type or paste each student's answers to get every student report and the class report.</p>
     <button class="btn" type="button" data-dg="paper">Upload paper answers</button>
     ${(DG.groups||[]).length?`<h4 style="margin:16px 0 6px">Class reports</h4><div class="dgchips">${DG.groups.map(g=>`<button type="button" class="dgchip" data-dg="cls" data-t="${dgEsc(g.test)}" data-g="${dgEsc(g.group)}">${dgEsc(g.test.replace('SDT-',''))} · ${dgEsc(g.group)} · ${g.n} students</button>`).join('')}</div>`:''}</div>`:'';
-  return `<div class="dgwrap"><div class="dghero"><h2>Know what your child knows, step by step</h2>
+  return `<div class="dgwrap">${dgOffer()}<div class="dghero"><h2>Know what your child knows, step by step</h2>
     <p>A 45–70 minute test in Maths, Science or English for Classes 3 to 10, a 45-minute <b>SAT readiness test</b> in Reading, Writing and Math for Grades 10 to 12, in Computational Thinking for Classes 3 to 8, a 60-minute <b>JEE Main readiness test</b> in Physics, Chemistry and Maths, a 40-minute CUET (UG) readiness test in English and the General Test, and a 45-minute NEET (UG) readiness test in Physics, Chemistry and Biology for Class 11 and 12 students. Like the best school diagnostics, each paper checks the <b>previous</b> class's learning, so it shows what is secure and what needs work before new topics build on it.</p>
-    <ul class="dgul"><li><b>Adaptive online:</b> the next question gets harder after a right answer and easier after a wrong one.</li><li><b>Fresh paper every time:</b> questions and options are drawn and shuffled for each child.</li><li><b>Free report</b> with skills, topics, the exact misconceptions and next steps. A parent’s name and WhatsApp number open the full report and its PDF.</li><li><b>On paper:</b> booklets are free for one class; teachers upload answers for student and class reports. For the whole school, ask us.</li><li><b>How your child thinks:</b> after each answer we ask “How sure are you?”, so the report can tell a lucky guess from real understanding.</li></ul><p style="margin:12px 0 0"><button type="button" class="btn ghost" data-dg="sample">See a sample report</button></p></div>
+    <ul class="dgul"><li><b>Adaptive online:</b> the next question gets harder after a right answer and easier after a wrong one.</li><li><b>Fresh paper every time:</b> questions and options are drawn and shuffled for each child.</li><li><b>Free report</b> with skills, topics, the exact misconceptions and next steps. A parent’s name and WhatsApp number open the full report on screen.</li><li><b>On paper:</b> 34 printable booklets come with the PDF pack, for Classes 3 to 10 and for SAT, JEE, NEET and CUET. For a whole school, with a report for every student and class, <button type="button" class="dglink" data-dg="school">ask about the school plan</button>.</li><li><b>How your child thinks:</b> after each answer we ask “How sure are you?”, so the report can tell a lucky guess from real understanding.</li></ul><p style="margin:12px 0 0"><button type="button" class="btn ghost" data-dg="sample">See a sample report</button></p></div>
     ${DG.err?`<div class="dgerr">${dgEsc(DG.err)}</div>`:''}
-    ${DG.msg?`<div class="dgcard dgschool" role="status"><h3>Booklets for more classes</h3><p>Paper booklets are free for one class. For more classes, with a report for every student and every class, ask us about the school plan.</p><button class="btn" type="button" data-dg="school">Ask about the school plan</button></div>`:''}
     ${mine?`<div class="dgcard"><h3>Your reports on this device</h3><div class="dgchips">${mine}</div></div>`:''}
     ${staff}
     ${DG.list.length?`<div class="dgpick" role="group" aria-label="Choose a class"><b>Choose the class</b>${cls.map(c=>`<button type="button" data-dg="cls0" data-c="${c}" class="${pick===c?'on':''}" aria-pressed="${pick===c}">${c==='12'?'11–12':c}</button>`).join('')}${pick?'<button type="button" data-dg="cls0" data-c="">Show all</button>':''}</div>`+cards:'<div class="dgcard">The tests are being added. Please check back soon.</div>'}</div>`;
@@ -90,7 +97,7 @@ function dgStart(){
    <p style="background:#FBF9F4;border-radius:10px;padding:10px 12px">${young?'Climb the Sopaan steps one question at a time. At the top you get your own badge!':'This is not an exam. It shows what you already understand and what to learn next.'} Read slowly, use rough paper, and do your best!</p>${dgSat(t)?'<p class="dgsoft" style="font-size:13px">This is a Sopaan check-up, not an official SAT, and it does not predict a score. SAT® is a trademark of the College Board, which is not connected with this site.</p>':dgJee(t)?'<p class="dgsoft" style="font-size:13px">This is a Sopaan check-up, not an official JEE Main paper, and it does not predict a percentile or a rank. Keep paper and a pen ready. Do not use a calculator.</p>':''}
    <label class="l" for="dgname">First name (shown on the report)</label><input class="f" id="dgname" maxlength="40" value="${dgEsc(nm)}" autocomplete="given-name">
    ${dgStaff()?'<label class="l" for="dggroup">Class / group (optional, for the class report)</label><input class="f" id="dggroup" maxlength="40" placeholder="e.g. 4 Rose">':''}
-   <p style="font-size:13px;color:var(--soft);margin-top:10px">The test needs only a first name. To open the full report, a parent leaves a name and WhatsApp number. It is free.</p>
+   <p style="font-size:13px;color:var(--soft);margin-top:10px">${token?'':'<b>Launch offer: this test is free.</b> '}The test needs only a first name. To open the full report on screen, a parent leaves a name and WhatsApp number.${token?'':' PDFs are in the PDF pack'+(dgPackPrice()?' ('+dgPackPrice()+')':'')+'.'}</p>
    ${DG.err?`<div class="dgerr">${dgEsc(DG.err)}</div>`:''}
    <button class="btn" type="button" data-dg="begin" ${DG.busy?'disabled':''}>${DG.busy?'Starting…':young?'Start climbing':'Start the test'}</button></div></div>`;
 }
@@ -154,7 +161,7 @@ function dgLite(rep){ const m=rep.meta, nm=dgEsc(rep.name), n=rep.results.filter
    <div class="dg2"><div class="dgbox"><div class="dgsoft">Where ${nm} is now</div><div class="dglvl">${rep.level}</div>${dgStair(rep.level)}</div>
     <div class="dgbox"><div class="dgsoft">Questions right</div><div class="dgbig">${rep.results.filter(r=>r.ok).length}<small>/${rep.results.length}</small></div><p class="dgsoft" style="margin:6px 0 0">This is not a rank or a pass mark. It shows what is clear today.</p></div></div>
    <h4>Topics</h4>${dgSkillMap(rep)}
-   <div class="dglock"><div><h3>Open the full report. It is free.</h3><p>For a parent or guardian, with your name and WhatsApp number.</p><ul>${n?li(`<b>${n} wrong answer${n>1?'s':''} explained:</b> the idea behind each one`):''}${li('<b>How '+nm+' thinks:</b> sure, unsure or guessing')}${li('<b>A 4-week plan,</b> 15 minutes a day')}${li('<b>How to help at home,</b> and the report as a PDF')}</ul></div>
+   <div class="dglock"><div><h3>Open the full report on screen. It is free.</h3><p>For a parent or guardian, with your name and WhatsApp number.</p><ul>${n?li(`<b>${n} wrong answer${n>1?'s':''} explained:</b> the idea behind each one`):''}${li('<b>How '+nm+' thinks:</b> sure, unsure or guessing')}${li('<b>A 4-week plan,</b> 15 minutes a day')}${li('<b>How to help at home</b>')}</ul></div>
     <button class="btn" type="button" data-dg="unlock">Open the full report</button></div></div>`; }
 function dgPlay(){
   const q=DG.q, timed=true, left=timed?Math.max(0,DG.deadline-Date.now()):0, mm=Math.floor(left/60000), ss=Math.floor(left/1000)%60;
@@ -364,7 +371,7 @@ function dgRender(){
   else if(DG.view==='start') body=dgStart();
   else if(DG.view==='play') body=dgPlay();
   else if(DG.view==='badge') body=dgBadge();
-  else if(DG.view==='rep') body=`<div class="dgwrap"><div class="dgact"><div class="dgtabs"><button type="button" class="${DG.repMode==='parent'?'':'on'}" data-dg="mode" data-m="student">Student report</button><button type="button" class="${DG.repMode==='parent'?'on':''}" data-dg="mode" data-m="parent">Parent summary</button></div><span style="flex:1"></span>${DG.fromCls?'<button class="btn ghost" type="button" data-dg="backcls">← Class report</button>':''}${DG.rep&&DG.rep.id!=='sample'&&!DG.fromCls?`<a class="btn ghost" href="${dgWa(DG.rep)}" target="_blank" rel="noopener">Share on WhatsApp</a>`:''}<button class="btn" type="button" data-dg="print">Save as PDF / print</button></div>${DG.rep&&DG.rep.id==='sample'?'<div class="dgsmp"><b>This is a sample report.</b> Asha is an invented student. Your child’s report is made from their own answers. <button type="button" class="btn sm" data-dg="home">Take the free test</button></div>':''}${DG.rep?(DG.repMode==='parent'?dgParent(DG.rep):dgStudent(DG.rep)):'<p>Loading report…</p>'}</div>`;
+  else if(DG.view==='rep') body=`<div class="dgwrap"><div class="dgact"><div class="dgtabs"><button type="button" class="${DG.repMode==='parent'?'':'on'}" data-dg="mode" data-m="student">Student report</button><button type="button" class="${DG.repMode==='parent'?'on':''}" data-dg="mode" data-m="parent">Parent summary</button></div><span style="flex:1"></span>${DG.fromCls?'<button class="btn ghost" type="button" data-dg="backcls">← Class report</button>':''}${DG.rep&&DG.rep.id!=='sample'&&!DG.fromCls?`<a class="btn ghost" href="${dgWa(DG.rep)}" target="_blank" rel="noopener">Share on WhatsApp</a>`:''}${DG.rep&&DG.rep.id==='sample'?'':dgPdfOk()?'<button class="btn" type="button" data-dg="print">Save as PDF / print</button>':`<button class="btn" type="button" data-dg="buypdf">${dgLock}Report as PDF${dgPackPrice()?' · '+dgPackPrice():''}</button>`}</div>${DG.rep&&DG.rep.id==='sample'?'<div class="dgsmp"><b>This is a sample report.</b> Asha is an invented student. Your child’s report is made from their own answers. <button type="button" class="btn sm" data-dg="home">Take the free test</button></div>':''}${DG.rep?(DG.repMode==='parent'?dgParent(DG.rep):dgStudent(DG.rep)):'<p>Loading report…</p>'}</div>`;
   if(DG.view==='rep'&&dgLocked(DG.rep)) body=`<div class="dgwrap">${dgLite(DG.rep)}</div>`;
   else if(DG.view==='cls') body=`<div class="dgwrap"><div class="dgact"><button class="btn" type="button" data-dg="print">Save as PDF / print</button></div>${DG.cls?dgCover(DG.cls)+dgClass(DG.cls):'<p>Loading class report…</p>'}</div>`;
   else if(DG.view==='paper') body=dgPaper();
@@ -425,7 +432,8 @@ document.addEventListener('click',async e=>{
   if(a==='seerep'){ if(DG.rep){ DG.view='rep'; dgRender(); const ov=document.getElementById('diagov'); if(ov) ov.scrollTop=0; } return; }
   if(a==='badgepng'){ dgBadgePng(); return; }
   if(a==='skip'){ dgSend(''); return; }
-  if(a==='print'){ document.body.classList.add('dgprint'); window.print(); setTimeout(()=>document.body.classList.remove('dgprint'),500); return; }
+  if(a==='buypdf'){ dgBuyPack(); return; }
+  if(a==='print'){ if(!dgPdfOk()){ dgBuyPack(); return; } document.body.classList.add('dgprint'); window.print(); setTimeout(()=>document.body.classList.remove('dgprint'),500); return; }
   if(a==='myrep'){ const m=(DG.mine||[]).find(x=>x.id===b.dataset.id); DG.view='rep'; DG.rep=null; DG.fromCls=false; dgRender(); const r=await dgFetchRep(m); if(r.ok) DG.rep=r; else { DG.view='home'; DG.err=r.msg; } dgRender(); return; }
   if(a==='cls'){ DG.view='cls'; DG.cls=null; DG.clsName=b.dataset.g; DG.clsKey={test:b.dataset.t,group:b.dataset.g}; dgRender(); const r=await api('diagClass',DG.clsKey); if(r.ok) DG.cls=r; else { DG.view='home'; DG.err=r.msg; } dgRender(); return; }
   if(a==='srep'){ e.preventDefault(); const r=await api('diagReport',{id:b.dataset.id}); if(r.ok){ DG.rep=r; DG.view='rep'; DG.fromCls=true; dgRender(); } return; }
@@ -437,10 +445,7 @@ document.addEventListener('click',async e=>{
     if(!j.ok){ DG.err=j.msg; dgRender(); return; }
     DG.groups=null; api('diagGroups',{}).then(g=>{ DG.groups=g.ok?g.groups:[]; });
     DG.view='cls'; DG.cls=null; DG.clsName=j.group; DG.clsKey={test:j.test,group:j.group}; dgRender(); const r=await api('diagClass',DG.clsKey); if(r.ok) DG.cls=r; dgRender(); return; }
-  if(a==='pdf'&&!token){ const c=(b.dataset.f.match(/^SDT-(\d+)/)||[])[1]; let one=''; try{ one=localStorage.getItem('sopaan-dg-bk')||''; }catch(e){}
-    if(!visGet()){ gate('booklet',()=>b.click(),{interest:'School booklet, Class '+c}); return; }
-    if(one&&one!==c){ DG.err=''; DG.msg=c; dgRender(); const x=document.querySelector('#diagov .dgschool'); if(x) x.scrollIntoView({block:'center'}); return; }
-    try{ localStorage.setItem('sopaan-dg-bk',c); }catch(e){} }
+  if(a==='pdf'&&!dgPdfOk()){ dgBuyPack(); return; }
   if(a==='pdf'){ const old=b.textContent; b.textContent='Preparing…'; b.disabled=true; const j=await api('diagPdf',{form:b.dataset.f,kind:b.dataset.k}); b.textContent=old; b.disabled=false;
     if(!j.ok){ DG.err=j.msg; dgRender(); return; }
     const bin=atob(j.pdf), u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);
@@ -555,6 +560,8 @@ if(/^#diagnostic/.test(location.hash)) setTimeout(()=>diagOpen((location.hash.sp
 .dgcvfoot{border-top:2px solid #C79A3E;padding-top:10px;color:#655D4C;font-size:13px}
 .dgcvedit{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border:1px dashed #C9D3E3;border-radius:12px;padding:10px 12px;margin-bottom:14px}.dgcvedit .f{max-width:220px;margin:0}
 @media print{ body.dgprint .dgcvedit{display:none!important} body.dgprint .dgcover{min-height:250mm;border:0;break-after:page} body.dgprint .dgpal,body.dgprint .dgtabs{display:none!important} body.dgprint .dgcta{-webkit-print-color-adjust:exact;print-color-adjust:exact} }
+@media print{ body:not(.dgprint) #diagov{display:none!important} }
+.dgoffer{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.dgof{border-radius:14px;padding:14px 16px;background:#1F3B6B;color:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:5px;font-size:14px;line-height:1.45}.dgof b{font:700 30px/1.1 'Source Serif 4',Georgia,serif}.dgof2{background:#fff;color:#211E1A;border:1px solid #E2D9C6}.dgtag{background:#E8B94A;color:#2A1F05;font-weight:700;font-size:12.5px;border-radius:99px;padding:3px 10px}.dgtag2{background:#EFE8D8;color:#4A4130}.dgof .btn{margin-top:4px}.dglink{background:none;border:0;padding:0;font:inherit;color:#1F3B6B;text-decoration:underline;cursor:pointer}@media(max-width:640px){.dgoffer{grid-template-columns:1fr}}
 @media print{
  body.dgprint>*:not(#diagov){display:none!important}
  body.dgprint #diagov{position:static;display:block!important;overflow:visible;background:#fff}
