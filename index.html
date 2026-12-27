@@ -858,7 +858,7 @@ async function api(action,data){
   }catch(e){ return {ok:false,msg:'Could not reach the server. Check your internet and try again.'}; }
 }
 function toast(t){ msg=t; const old=document.getElementById('toast'); if(old) old.remove(); if(!t) return; const d=document.createElement('div'); d.id='toast'; d.setAttribute('role','status'); d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#211E1A;color:#FBF9F4;padding:11px 18px;border-radius:99px;font-size:14.5px;z-index:130;max-width:92vw;text-align:center'; d.textContent=t; document.body.appendChild(d); setTimeout(()=>{ if(msg===t){ d.remove(); msg=''; } },4500); }
-function signOut(m){ if(window.photoSignOut) photoSignOut(); if(window.bookClose) bookClose(); if(window.planClose) planClose(); if(window.comebackClose) comebackClose(); token=null; role=''; LS.del('sopaan-token'); LS.del('sopaan-role'); D=null; sel=null; selT=null; clearInterval(poller); view={page:'home',loginRole:view.loginRole||'student'}; render(); if(m) toast(m); }
+function signOut(m){ if(window.photoSignOut) photoSignOut(); if(window.bookClose) bookClose(); if(window.planClose) planClose(); if(window.comebackClose) comebackClose(); if(window.fixClose) fixClose(); token=null; role=''; LS.del('sopaan-token'); LS.del('sopaan-role'); D=null; sel=null; selT=null; clearInterval(poller); view={page:'home',loginRole:view.loginRole||'student'}; render(); if(m) toast(m); }
 async function refresh(){ const j=await api('me'); if(j.ok){ D=j; render(); } else if(j.code!=='token'){ toast(j.msg); } }
 function header(nav,badge){ return `<header class="top"><div class="bar"><button class="brand" data-home type="button"><span class="lgs"><img class="lgw" src="img/bma-word-light.svg?v=1" width="52" height="25" alt=""><i></i><img class="lgi" src="img/sopaan-logo.svg?v=2" width="42" height="42" alt=""></span><span><span class="bt1">Brain &amp; Mind Academy</span><span class="bt2">Sopaan${nav?' · '+nav:''}</span></span></button>${badge?`<span class="role">${badge}</span>`:''}<span style="flex:1"></span>${token?'<button class="btn ghost sm" data-diag="" type="button" style="margin-right:6px">Diagnostic tests</button>'+(typeof D!=='undefined'&&D&&(D.role==='admin'||D.role==='teacher')?'<button class="btn ghost sm" data-chpw type="button" style="margin-right:6px">Change password</button>':'')+'<button class="btn ghost sm" data-signout type="button">Sign out</button>':''}</div></header>`; }
 const loading=()=>`<div class="loading"><span class="spin" aria-hidden="true"></span>Loading…</div>`;
@@ -2526,6 +2526,7 @@ function studentView(){
    <div data-toolsstu>${window.toolsCards?toolsCards():''}</div>
    ${window.bookCard?bookCard():''}
    ${noProg?'':testsCard()}
+   ${window.fixCard?fixCard():''}
    ${homeworkCard('Homework')}
    ${revisionCard()}
    ${homeworkCard('Extra')}
@@ -2546,7 +2547,7 @@ let CUR_SHEET='';
 window.addEventListener('message',e=>{ const d=e.data, f=document.getElementById('sframe'); if(!d||d.sopaan!=='rev'||!f||e.source!==f.contentWindow||!CUR_SHEET||role!=='student') return;
   const right=(d.right||[]).slice(0,200), wrong=(d.wrong||[]).slice(0,200), given=d.given&&typeof d.given==='object'?d.given:{};
   if(/^REV-/.test(CUR_SHEET)) api('revisionResult',{session:CUR_SHEET,right,wrong,given}).then(j=>{ if(j&&j.ok){ if(D) D.revision=j.info; toast([j.mastered?j.mastered+' mastered!':'',j.moved?j.moved+' moved to a longer gap':'',j.early?j.early+' right (they still come back on their day)':'',j.back?j.back+' back tomorrow':''].filter(Boolean).join(' · ')||'Saved'); } }).catch(()=>{});
-  else if(wrong.length||/^CT/.test(CUR_SHEET)) api('revisionAdd',{item:CUR_SHEET,part:String(d.part||''),right,wrong,given}).then(j=>{ if(j&&j.ok&&j.info&&D) D.revision=j.info; }).catch(()=>{}); });
+  else if(wrong.length||/^CT/.test(CUR_SHEET)) api('revisionAdd',{item:CUR_SHEET,part:String(d.part||''),right,wrong,given}).then(j=>{ if(j&&j.ok&&j.info&&D) D.revision=j.info; if(j&&j.ok&&j.fixed!==undefined) toast(j.fixed?'Quick check '+j.check+'. You fixed it!':'Quick check '+j.check+'. Good try. '+(D&&D.student&&D.student.teacherName?'Your teacher will go through it with you.':'We will bring this topic back.')); }).catch(()=>{}); });
 function revisionCard(){ const r=D&&D.revision; return r&&(r.total||r.mastered)&&window.comebackCard?comebackCard(r):''; }
 async function openRevision(o){ const host=document.getElementById('modal'); host.innerHTML=`<div class="sheetwrap">${loading()}</div>`;
   const j=await api('revisionStart',o||{}); if(!j.ok){ host.innerHTML=''; toast(j.msg); return; } CUR_SHEET=j.session;
@@ -2853,6 +2854,7 @@ function homeTab(kind){
   <div class="row" style="align-items:stretch;gap:16px">
    ${box("Today's classes",today.length,today.length?today.map(o=>{ const s=st.find(x=>x.id===o.sid)||{id:o.sid}; return `<div class="row" style="justify-content:space-between;border-bottom:1px solid #EFE8D6;padding:8px 0"><span><b>${esc(fmtTime(o.start))}</b> · ${esc(s.name||s.id)}${window.photoWaiting?photoWaiting(s.id):''}</span>${s.meet?classButtons(s,kind,s.live):''}</div>`; }).join(''):'<span style="color:var(--soft)">No classes today.</span>','p-info')}
    ${box('Open doubts',od.length,od.slice(0,5).map(d=>`<div style="border-bottom:1px solid #EFE8D6;padding:8px 0"><b>${esc(nm(d.sid))}</b>: ${esc(d.question)}<span style="color:var(--soft)">${window.photoCount?photoCount(d):''}</span></div>`).join('')+(od.length?'<button class="btn ghost sm" data-tab="doubts" type="button" style="margin-top:8px">Answer doubts</button>':''),'p-gold')}
+   ${window.fixTeach&&fixTeach().n?box('Teach again',fixTeach().n,fixTeach().html,'p-gold'):''}
    ${window.planBox&&planBox().n?box('Practice Plans to look at',planBox().n,planBox().html,'p-gold'):''}
    ${window.bookWaitBox&&bookWaitBox()?box('School marks to confirm',st.reduce((a,s)=>a+(s.bookWait||0),0),bookWaitBox(),'p-gold'):''}
    ${box('Inactive 7+ days',inactive.length,inactive.slice(0,8).map(s=>row(s,s.lastActive?'Last active '+daysSince(s.lastActive)+' days ago':'Not started yet')).join(''),'p-bad')}
@@ -3244,6 +3246,7 @@ window.SopaanGuide={ catalog:()=>catalog||[], currency:()=>CUR, country:()=>COUN
 <script src="progress-book.js?v=1"></script>
 <script src="practice-plan.js?v=1"></script>
 <script src="comeback-book.js?v=1"></script>
+<script src="fixit-sheet.js?v=1"></script>
 <script>SopaanGuide.place(!REF&&view.page!=='refer');</script>
 </body>
 </html>
