@@ -7,7 +7,7 @@
 :root{--n:#16264A;--i:#4F46E5;--g:#E0A93B;--bg:#F5F4FC;--l:#DAD8EE;--s:#4B5472;--ok:#18794E;--no:#B3261E}
 *{box-sizing:border-box}body{margin:0;font:18px/1.5 "Source Sans 3",system-ui,sans-serif;color:var(--n);background:var(--bg)}
 button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--i)}:focus-visible{outline:3px solid var(--g);outline-offset:2px}
-header{background:#fff;border-bottom:1px solid var(--l)}.top{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--l)}.top{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;justify-content:space-between}
 .br{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--n);font-weight:900;line-height:1.1}.br img{width:38px;height:38px;border-radius:10px}.br small{display:block;font-weight:400;font-size:13px;color:var(--s)}
 main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
 h1{font-size:clamp(28px,7vw,40px);line-height:1.1;font-weight:900;margin:2px 0 6px}.date{color:var(--s);margin:0}
@@ -39,7 +39,7 @@ h1{font-size:clamp(28px,7vw,40px);line-height:1.1;font-weight:900;margin:2px 0 6
 @media(max-width:430px){.pad{grid-template-columns:repeat(6,1fr);gap:5px}.card{padding:16px 11px 18px}.br small{display:none}.pyr .cell{font-size:19px}}
 @media(prefers-reduced-motion:no-preference){.pop{animation:pop .35s}@keyframes pop{40%{transform:scale(1.12)}}}
 </style></head><body>
-<header><div class="top"><a class="br" href="../"><img src="../icon-192.png" alt=""><span>Sopaan<small>Brain &amp; Mind Academy</small></span></a><a href="../#free">All free practice</a></div></header>
+<header><div class="top"><a class="br" href="../" aria-label="Sopaan home" title="Home"><img src="../img/bma-word.svg?v=1" alt="" style="width:50px;height:auto;border-radius:0"><img src="../img/sopaan-logo.svg?v=2" alt="" style="width:40px;height:40px"><span>Sopaan</span></a><a href="../#free">All free practice</a></div></header>
 <main><h1 id="ttl">Daily puzzle</h1><p class="date" id="date"></p>
 <ul class="week" id="week" aria-label="Your last seven days"></ul>
 <div class="lv" id="lv" role="group" aria-label="Choose a level"></div>
