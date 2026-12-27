@@ -14,6 +14,9 @@ function dgPlan(m,skill,strand){
   if(!wk.length&&!wt.length&&dgSat(m)) return {stretch:true, weeks:[
     {h:'Weeks 1–2 · Full-length practice',items:['Take one full-length SAT practice test under real time.','Go back to every question that took you longer than two minutes, and find a shorter way.']},
     {h:'Weeks 3–4 · Hardest questions',items:['Work through the hardest test level, one section at a time.','Keep an error list with three columns: question, reason, rule to remember.']}]};
+  if(!wk.length&&!wt.length&&dgJee(m)) return {stretch:true, weeks:[
+    {h:'Weeks 1–2 · Full papers',items:['Take one full JEE Main mock test in three hours, at the time of day of your real exam.','For every lost mark, write one word: concept, calculation, time or guess.']},
+    {h:'Weeks 3–4 · Harder questions',items:['Move to JEE Advanced sheets in your two strongest chapters of each subject.','Redo your wrong questions after a week, without looking at the solution.']}]};
   if(!wk.length&&!wt.length) return {stretch:true, weeks:[
     {h:'Weeks 1–2 · Stretch',items:['Try the Stage 3 (Mastery) and challenge sheets in each topic.','Do one reasoning puzzle a day and explain the key step.']},
     {h:'Weeks 3–4 · Go beyond',items:['Start the next class\'s first chapter on Sopaan Hub.','Take the next diagnostic test level to find new challenges.']}]};
@@ -31,8 +34,10 @@ const DGC={navy:'#1F3B6B',grid:'#E6E1D6',ink:'#211E1A',soft:'#655D4C',ok:'#2E6B4
 function dgEsc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 /** Label for the class of a test: the SAT readiness test is for Grades 10 to 12. */
 function dgSat(o){ return !!o&&(o.subject==='SAT'||/^SAT\b/.test(o.title||'')); }
-function dgCl(o){ return dgSat(o)?'Grades 10–12':'Class '+o.cls; }
-const dgClB=m=>dgSat(m)?'<b>SAT</b>':`CLASS <b>${m.cls}</b>`;
+/** The JEE Main readiness test is for Classes 11 and 12. */
+function dgJee(o){ return !!o&&(o.subject==='JEE'||/^JEE\b/.test(o.title||'')); }
+function dgCl(o){ return dgSat(o)?'Grades 10–12':dgJee(o)?'Classes 11–12':'Class '+o.cls; }
+const dgClB=m=>dgSat(m)?'<b>SAT</b>':dgJee(m)?'<b>JEE</b>':`CLASS <b>${m.cls}</b>`;
 function dgPct(a,b){ return b?Math.round(100*a/b):0; }
 function dgBand(p){ return p>=80?['Secure',DGC.ok,'#E1F2E7']:p>=50?['Developing','#8A661F','#F6EBD3']:['Needs re-teaching','#8A3B1F','#F9ECE7']; }
 function dgStaff(){ return token&&(role==='teacher'||role==='admin'); }
@@ -68,7 +73,7 @@ function dgHome(){
     <button class="btn" type="button" data-dg="paper">Upload paper answers</button>
     ${(DG.groups||[]).length?`<h4 style="margin:16px 0 6px">Class reports</h4><div class="dgchips">${DG.groups.map(g=>`<button type="button" class="dgchip" data-dg="cls" data-t="${dgEsc(g.test)}" data-g="${dgEsc(g.group)}">${dgEsc(g.test.replace('SDT-',''))} · ${dgEsc(g.group)} · ${g.n} students</button>`).join('')}</div>`:''}</div>`:'';
   return `<div class="dgwrap"><div class="dghero"><h2>Know what your child knows, step by step</h2>
-    <p>A 45–70 minute test in Maths, Science or English for Classes 3 to 10, a 45-minute <b>SAT readiness test</b> in Reading, Writing and Math for Grades 10 to 12, in Computational Thinking for Classes 3 to 8, a 40-minute CUET (UG) readiness test in English and the General Test, and a 45-minute NEET (UG) readiness test in Physics, Chemistry and Biology for Class 11 and 12 students. Like the best school diagnostics, each paper checks the <b>previous</b> class's learning, so it shows what is secure and what needs work before new topics build on it.</p>
+    <p>A 45–70 minute test in Maths, Science or English for Classes 3 to 10, a 45-minute <b>SAT readiness test</b> in Reading, Writing and Math for Grades 10 to 12, in Computational Thinking for Classes 3 to 8, a 60-minute <b>JEE Main readiness test</b> in Physics, Chemistry and Maths, a 40-minute CUET (UG) readiness test in English and the General Test, and a 45-minute NEET (UG) readiness test in Physics, Chemistry and Biology for Class 11 and 12 students. Like the best school diagnostics, each paper checks the <b>previous</b> class's learning, so it shows what is secure and what needs work before new topics build on it.</p>
     <ul class="dgul"><li><b>Adaptive online:</b> the next question gets harder after a right answer and easier after a wrong one.</li><li><b>Fresh paper every time:</b> questions and options are drawn and shuffled for each child.</li><li><b>Free report</b> with skills, topics, the exact misconceptions and next steps. A parent’s name and WhatsApp number open the full report and its PDF.</li><li><b>On paper:</b> booklets are free for one class; teachers upload answers for student and class reports. For the whole school, ask us.</li><li><b>How your child thinks:</b> after each answer we ask “How sure are you?”, so the report can tell a lucky guess from real understanding.</li></ul><p style="margin:12px 0 0"><button type="button" class="btn ghost" data-dg="sample">See a sample report</button></p></div>
     ${DG.err?`<div class="dgerr">${dgEsc(DG.err)}</div>`:''}
     ${DG.msg?`<div class="dgcard dgschool" role="status"><h3>Booklets for more classes</h3><p>Paper booklets are free for one class. For more classes, with a report for every student and every class, ask us about the school plan.</p><button class="btn" type="button" data-dg="school">Ask about the school plan</button></div>`:''}
@@ -80,9 +85,9 @@ function dgYoung(){ return !!DG.test&&Number(DG.test.cls)<=5; }
 function dgStart(){
   const t=DG.test, nm=DG.name||(token&&role==='student'&&D&&D.name?String(D.name).split(' ')[0]:''), v2=(t.v||1)>1, young=dgYoung();
   return `<div class="dgwrap" style="max-width:620px"><div class="dgcard"><span class="seclabel">${dgCl(t)} · ${dgEsc(t.title)}</span><h2 style="margin:6px 0">${young?'Ready for an adventure?':'Ready when you are'}</h2>
-   <p>${t.length} questions · ${t.minutes} minutes · checks ${dgEsc(t.learning)} learning. ${dgSat(t)?'Most questions have four answers to choose from. In some Math questions you <b>type the answer</b>, as in the real test.':v2?'Some questions have four answers to choose from. Others ask you to <b>type a number</b>, <b>tap a picture</b>, <b>put things in order</b> or <b>match pairs</b>.':'Each question has four answers and only one is correct.'} There is no negative marking, so try every question. If time runs out, the test ends and your report is made from what you answered.</p>
-   ${v2&&!dgSat(t)?`<div class="dgkinds"><span>🔢 Type a number</span><span>👆 Tap a picture</span><span>↕️ Put in order</span><span>🔗 Match pairs</span><span>🔘 Choose one</span></div>`:''}
-   <p style="background:#FBF9F4;border-radius:10px;padding:10px 12px">${young?'Climb the Sopaan steps one question at a time. At the top you get your own badge!':'This is not an exam. It shows what you already understand and what to learn next.'} Read slowly, use rough paper, and do your best!</p>${dgSat(t)?'<p class="dgsoft" style="font-size:13px">This is a Sopaan check-up, not an official SAT, and it does not predict a score. SAT® is a trademark of the College Board, which is not connected with this site.</p>':''}
+   <p>${t.length} questions · ${t.minutes} minutes · checks ${dgEsc(t.learning)} learning. ${dgSat(t)?'Most questions have four answers to choose from. In some Math questions you <b>type the answer</b>, as in the real test.':dgJee(t)?'Most questions have four answers to choose from. In some questions you <b>type a number</b>, as in the real test.':v2?'Some questions have four answers to choose from. Others ask you to <b>type a number</b>, <b>tap a picture</b>, <b>put things in order</b> or <b>match pairs</b>.':'Each question has four answers and only one is correct.'} There is no negative marking${dgJee(t)?' here, unlike in the real exam':''}, so try every question. If time runs out, the test ends and your report is made from what you answered.</p>
+   ${v2&&!dgSat(t)&&!dgJee(t)?`<div class="dgkinds"><span>🔢 Type a number</span><span>👆 Tap a picture</span><span>↕️ Put in order</span><span>🔗 Match pairs</span><span>🔘 Choose one</span></div>`:''}
+   <p style="background:#FBF9F4;border-radius:10px;padding:10px 12px">${young?'Climb the Sopaan steps one question at a time. At the top you get your own badge!':'This is not an exam. It shows what you already understand and what to learn next.'} Read slowly, use rough paper, and do your best!</p>${dgSat(t)?'<p class="dgsoft" style="font-size:13px">This is a Sopaan check-up, not an official SAT, and it does not predict a score. SAT® is a trademark of the College Board, which is not connected with this site.</p>':dgJee(t)?'<p class="dgsoft" style="font-size:13px">This is a Sopaan check-up, not an official JEE Main paper, and it does not predict a percentile or a rank. Keep paper and a pen ready. Do not use a calculator.</p>':''}
    <label class="l" for="dgname">First name (shown on the report)</label><input class="f" id="dgname" maxlength="40" value="${dgEsc(nm)}" autocomplete="given-name">
    ${dgStaff()?'<label class="l" for="dggroup">Class / group (optional, for the class report)</label><input class="f" id="dggroup" maxlength="40" placeholder="e.g. 4 Rose">':''}
    <p style="font-size:13px;color:var(--soft);margin-top:10px">The test needs only a first name. To open the full report, a parent leaves a name and WhatsApp number. It is free.</p>
@@ -113,13 +118,13 @@ function dgAnswer(){ const t=DG.q.type||'mcq'; if(!dgReady()) return '';
   if(t==='order') return JSON.stringify(DG.ord); return JSON.stringify(DG.pair); }
 function dgBody(q){
   const t=q.type||'mcq';
-  if(t==='num') return `<div class="dghow">🔢 Type your answer</div><div class="dgnum"><input id="dgnum" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Your answer${q.unit?' in '+dgEsc(q.unit):''}" value="${dgEsc(DG.num||'')}" maxlength="16" placeholder="?">${q.unit&&q.unit!=='₹'?`<span class="dgunit">${dgEsc(q.unit)}</span>`:''}</div>`;
+  if(t==='num') return `<div class="dghow">🔢 Type your answer</div><div class="dgnum"><input id="dgnum" inputmode="${dgSat(DG.test)||dgJee(DG.test)?'text':'decimal'}" autocomplete="off" spellcheck="false" aria-label="Your answer${q.unit?' in '+dgEsc(q.unit):''}" value="${dgEsc(DG.num||'')}" maxlength="16" placeholder="?">${q.unit&&q.unit!=='₹'?`<span class="dgunit">${dgEsc(q.unit)}</span>`:''}</div>`;
   if(t==='tap') return `<div class="dghow">👆 Tap your answer in the picture${DG.tapI!=null?' · <b>chosen</b>, tap another to change':''}</div>`;
   if(t==='order'){ const e=q.ends||['First','Last']; return `<div class="dghow">↕️ Use the arrows to put them in order</div><div class="dgend">⬆ ${dgEsc(e[0])}</div><ol class="dgord">${DG.ord.map((k,p)=>`<li><span class="dgordn">${p+1}</span><span class="dgordt">${q.items[k]}</span><button type="button" class="dgmv" data-dg="up" data-p="${p}" aria-label="Move up" ${p?'':'disabled'}>▲</button><button type="button" class="dgmv" data-dg="down" data-p="${p}" aria-label="Move down" ${p<DG.ord.length-1?'':'disabled'}>▼</button></li>`).join('')}</ol><div class="dgend">⬇ ${dgEsc(e[1])}</div>`; }
   if(t==='match'){ const used={}; DG.pair.forEach((j,i)=>{ if(j!=null) used[j]=i; });
     return `<div class="dghow">🔗 Tap a box on the left, then its partner on the right</div><div class="dgmatch"><div>${q.left.map((l,i)=>{ const c=DG.pair[i]!=null?DG_PAIRC[i%6]:''; return `<button type="button" class="dgml${DG.ml===i?' sel':''}${c?' done':''}" data-dg="ml" data-i="${i}" style="${c?`border-color:${c};box-shadow:inset 6px 0 0 ${c}`:''}" aria-pressed="${DG.ml===i}">${l}</button>`; }).join('')}</div>
      <div>${q.right.map((r,j)=>{ const i=used[j], c=i!=null?DG_PAIRC[i%6]:''; return `<button type="button" class="dgmr${c?' done':''}" data-dg="mr" data-j="${j}" style="${c?`border-color:${c};box-shadow:inset -6px 0 0 ${c}`:''}">${r}${c?`<i style="background:${c}">${i+1}</i>`:''}</button>`; }).join('')}</div></div>`; }
-  return `<div class="dgopts" role="radiogroup">${q.opts.map((o,i)=>`<button type="button" role="radio" aria-checked="${DG.picked==='ABCD'[i]}" class="dgopt${DG.picked==='ABCD'[i]?' on':''}" data-dg="opt" data-a="${'ABCD'[i]}"><span>${'ABCD'[i]}</span>${o}</button>`).join('')}</div>`;
+  return `<div class="dgopts" role="radiogroup">${q.opts.map((o,i)=>`<button type="button" role="radio" aria-checked="${DG.picked==='ABCD'[i]}" class="dgopt${DG.picked==='ABCD'[i]?' on':''}" data-dg="opt" data-a="${'ABCD'[i]}"><span>${'ABCD'[i]}</span><div class="dgot">${o}</div></button>`).join('')}</div>`;
 }
 /* How sure the child was, and how long each question took: kept on this device only, and used in the report */
 const DG_SURE=[['s','😀','Sure'],['n','🤔','Not sure'],['g','🎲','Guess']];
@@ -169,14 +174,14 @@ function dgPlay(){
 }
 /* ---------- badge at the end ---------- */
 function dgBadgeSvg(){ const b=DG.badge||{}, i=Math.max(0,DG_LV.indexOf(b.level)), stars=[...Array(4)].map((_,k)=>`<text x="${160+(k-1.5)*34}" y="214" text-anchor="middle" font-size="30" fill="${k<=i?'#F5C84B':'#D9D2C0'}">★</text>`).join('');
-  const nm=dgEsc(b.name||''), tt=dgEsc(b.title||'');
+  const nm=dgEsc(b.name||''), t0=String(b.title||''), tt=dgEsc(t0.length>24?t0.split(':')[0]:t0);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 330" width="320" height="330" font-family="Inter,Arial"><defs><linearGradient id="dgbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22407A"/><stop offset="1" stop-color="#16264A"/></linearGradient></defs>
    <path d="M120 250 l-22 70 l30 -16 l18 26 l14 -80 z M200 250 l22 70 l-30 -16 l-18 26 l-14 -80 z" fill="#C0392B"/>
    <circle cx="160" cy="150" r="128" fill="#C79A3E"/><circle cx="160" cy="150" r="116" fill="url(#dgbg)"/><circle cx="160" cy="150" r="108" fill="none" stroke="#E0C27F" stroke-dasharray="3 5"/>
    <path d="M88 168 h28 v-18 h28 v-18 h28 v-18 h28 v-18 h28" stroke="#E0C27F" stroke-width="7" fill="none" stroke-linejoin="round"/><text x="232" y="92" font-size="26" text-anchor="middle">🚩</text>
    <text x="160" y="66" text-anchor="middle" fill="#E0C27F" font-size="12" font-weight="700" letter-spacing="3">SOPAAN CLIMBER</text>
    <text x="160" y="190" text-anchor="middle" fill="#fff" font-size="${nm.length>12?18:24}" font-weight="800">${nm}</text>
-   ${stars}<text x="160" y="240" text-anchor="middle" fill="#F4EFDF" font-size="11">${/^SAT/.test(b.title||tt)?'':'Class '+dgEsc(b.cls||'')} ${tt} · ${dgEsc(b.date||'')}</text></svg>`; }
+   ${stars}<text x="160" y="240" text-anchor="middle" fill="#F4EFDF" font-size="11">${/^(SAT|JEE)/.test(b.title||tt)?'':'Class '+dgEsc(b.cls||'')} ${tt} · ${dgEsc(b.date||'')}</text></svg>`; }
 function dgBadge(){ const b=DG.badge||{}, i=Math.max(0,DG_LV.indexOf(b.level));
   const msg=['You climbed all the way! Your report shows the steps to practise next.','Great climbing! A few more steps and you will be at your level.','Brilliant! You are right where you should be.','Amazing! You climbed above the expected level.'][i];
   return `<div class="dgwrap" style="max-width:560px;text-align:center"><div class="dgcard dgbadgecard"><div class="dgconf" aria-hidden="true">${[...Array(18)].map((_,k)=>`<i style="left:${(k*53)%100}%;animation-delay:${(k%6)*.18}s;background:${DG_PAIRC[k%6]}"></i>`).join('')}</div>
@@ -249,7 +254,7 @@ function dgProgramsHTML(rep,parent){ const P=rep.meta.programs||{}, strand=dgAgg
   (good?(P.ahead||[]):(P.catchup||[])).forEach(id=>{ if(!pick.includes(id)) pick.push(id); });
   if(good) (P.ahead||[]).slice(0,1).forEach(id=>{ if(!why[id]) why[id]=['next']; });
   const cat=(typeof catalog!=='undefined'&&catalog)||[], card=id=>{ const p=cat.find(x=>x.id===id); if(!p) return ''; const pr=typeof priceOf==='function'?priceOf(p):0, w=why[id];
-    const reason=w&&w[0]!=='next'?'Builds '+w.map(dgEsc).join(', ')+' step by step.':good?(dgSat(rep.meta)?'Full-length tests at your level, against the clock.':'Ready for the next class: keeps the momentum going.'):dgSat(rep.meta)?'Builds the SAT skills step by step, with short daily sheets.':'Fills the gaps from the class before, with short daily sheets.';
+    const reason=w&&w[0]!=='next'?'Builds '+w.map(dgEsc).join(', ')+' step by step.':good?(dgSat(rep.meta)||dgJee(rep.meta)?'Full-length tests at your level, against the clock.':'Ready for the next class: keeps the momentum going.'):dgSat(rep.meta)?'Builds the SAT skills step by step, with short daily sheets.':dgJee(rep.meta)?'Builds the JEE Main basics chapter by chapter, with worked solutions.':'Fills the gaps from the class before, with short daily sheets.';
     return `<div class="dgprog2"><b>${dgEsc(p.name)}</b><span>${reason}</span><div class="dgbtns">${!token&&p.demo?`<button type="button" class="btn ghost sm" data-sample="${dgEsc(p.demo)}">Try a free sheet</button>`:''}${!token&&pr?`<button type="button" class="btn sm" data-buy="${dgEsc(p.id)}">Add to cart · ${typeof money==='function'?money(pr,CUR):pr}</button>`:''}</div></div>`; };
   const cards=pick.slice(0,3).map(card).filter(Boolean).join(''); if(!cards) return '';
   return `<h4>${parent?'Recommended Sopaan practice':'Sopaan programs for my next steps'}</h4><div class="dg3">${cards}</div>`; }
@@ -363,7 +368,7 @@ function dgRender(){
   if(DG.view==='rep'&&dgLocked(DG.rep)) body=`<div class="dgwrap">${dgLite(DG.rep)}</div>`;
   else if(DG.view==='cls') body=`<div class="dgwrap"><div class="dgact"><button class="btn" type="button" data-dg="print">Save as PDF / print</button></div>${DG.cls?dgCover(DG.cls)+dgClass(DG.cls):'<p>Loading class report…</p>'}</div>`;
   else if(DG.view==='paper') body=dgPaper();
-  ov.innerHTML=`<div class="dgov">${dgTop(DG.view==='play'&&DG.test?(dgSat(DG.test)?'':'Class '+DG.test.cls+' ')+DG.test.title:'')}${body}</div>`;
+  ov.innerHTML=`<div class="dgov">${dgTop(DG.view==='play'&&DG.test?(dgSat(DG.test)||dgJee(DG.test)?'':'Class '+DG.test.cls+' ')+DG.test.title:'')}${body}</div>`;
   if(DG.view==='play'&&DG.q){ ov.querySelectorAll('[data-hot]').forEach(g=>{ g.classList.toggle('on',Number(g.dataset.hot)===DG.tapI); g.setAttribute('aria-pressed',Number(g.dataset.hot)===DG.tapI); });
     const ni=document.getElementById('dgnum'); if(ni){ ni.oninput=()=>{ DG.num=ni.value.replace(/[^\d.,\-−\/ ]/g,''); if(ni.value!==DG.num) ni.value=DG.num; const nb=document.getElementById('dgnext'); if(nb) nb.disabled=DG.busy||!dgReady(); };
       ni.onkeydown=e=>{ if(e.key==='Enter'&&dgReady()){ e.preventDefault(); dgSend(dgAnswer()); } }; if(!DG.busy&&DG.focusNum!==DG.q.n){ DG.focusNum=DG.q.n; setTimeout(()=>{ try{ ni.focus({preventScroll:true}); }catch(e){} },30); } } }
@@ -483,6 +488,7 @@ if(/^#diagnostic/.test(location.hash)) setTimeout(()=>diagOpen((location.hash.sp
 .dgopts{display:grid;gap:8px;margin-top:14px}
 .dgopt{display:flex;gap:12px;align-items:center;text-align:left;border:1.5px solid #E4DCC8;background:#fff;border-radius:12px;padding:12px 14px;font-size:16px;cursor:pointer;color:#211E1A;min-height:48px}
 .dgopt span{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid #1F3B6B;color:#1F3B6B;display:inline-flex;align-items:center;justify-content:center;font-weight:800}
+.dgopt .dgot{flex:1;min-width:0;line-height:1.45}.dgopt sup,.dgopt sub,.dgov .dgstem sup{line-height:0}
 .dgopt.on{border-color:#1F3B6B;background:#E7F1FB}.dgopt.on span{background:#1F3B6B;color:#fff}
 .dgact{display:flex;gap:10px;justify-content:flex-end;margin-bottom:12px}
 .dgrep{background:#fff;border:1px solid #E4DCC8;border-radius:16px;padding:18px 20px;color:#211E1A}
