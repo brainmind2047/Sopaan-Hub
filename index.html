@@ -846,6 +846,106 @@ td{padding:12px 14px;border-bottom:1px solid #EFE8D6;vertical-align:middle}
 .qithanks{border-left:4px solid #2E6B47;background:#F1F8F3}.qithanks b{display:block;color:#1F4D33}.qithanks span{font-size:14.5px;color:#3D5A47}.qistar{font-size:30px;color:#D9A23B}
 .ccard2{border-left:4px solid #16264A}
 .seclabel{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--goldtx);font-weight:700}
+
+/* ===== calm look: ink, violet, one gold, and the staircase (sopaan = staircase) ===== */
+.hpg{--ink2:#1D1838;--slate:#544F6B;--vio:#4F35C8;--gld:#F4B740;--mist:#F5F3FB;--ln:#DFDAEE}
+.hpg .edt,.hpg .snav{--ep:var(--vio);--ep2:#432BB0;--epl:var(--mist);--etx:var(--ink2);--emut:var(--slate);--eline:var(--ln);--esoft:var(--mist)}
+.hpg .wrap{max-width:1200px}
+.hpg .edt h1,.hpg .edt h2,.hpg .edt h3,.hpg .edt .ph2{color:var(--ink2);text-wrap:balance}
+.hpg .edt .ph2{font-size:36px!important;font-weight:800;line-height:1.15}
+.hpg .edt .ph2::after{display:none!important}
+.hpg .edt .ehead,.hpg .edt .psec>div:first-child:not(.ptwo>div):not(.howtop){text-align:left!important;max-width:760px!important;margin-left:0!important;margin-right:0!important}
+.hpg .edt .ehead .kick,.hpg .proofs .kick,.hpg #ways .psec>div>.kick,.hpg #enquire .kick,.hpg .edt .vgal .kick,.hpg #how .kick{display:none}
+.hpg #countries,.hpg #exams,.hpg #how,.hpg #diagnostic,.hpg .folds,.hpg .proofs,.hpg .pband,.hpg #ways,.hpg #enquire{--st:#fff;background:#fff}
+.hpg #exams,.hpg #ways,.hpg #enquire{--st:var(--mist);background:var(--mist)}
+.hpg #exams{padding-top:52px;padding-bottom:52px}.hpg .edt .psec{padding-top:52px;padding-bottom:52px}.hpg .fts{padding-top:52px;padding-bottom:52px}
+/* header */
+.hpg .slinks a,.hpg .slinks a.nfree{color:var(--ink2)!important;font-weight:600!important;background:none!important;border-radius:0!important}
+.hpg .slinks a::after,.hpg .slinks a.nfree::after{display:block!important;background:var(--gld)!important;opacity:0!important;bottom:0}.hpg .slinks a:hover::after,.hpg .slinks a[aria-current]::after{opacity:1!important}
+.hpg .snav .btn.sgold{box-shadow:none}
+/* hero */
+.hpg .ehero{background:#fff;padding:44px 0 0}
+.hpg .epill{background:none;border:0;box-shadow:none;padding:0;font-size:15px;font-weight:600;color:var(--slate)}
+.hpg .egrad{background:none!important;-webkit-text-fill-color:currentColor!important;color:inherit!important}
+.hpg .eh1{font-size:clamp(36px,4.5vw,58px)!important;line-height:1.08!important;letter-spacing:-.03em}
+.hpg .elead{font-size:18px;color:var(--slate)}
+.hpg .ebtn.ep{box-shadow:none}.hpg .ecta{margin-bottom:12px}
+.hpg .frl{margin-bottom:14px;font-size:15px}.hpg .frl b{background:none;padding:0;color:var(--ink2)}
+.hpg .modes{gap:0;border:1px solid var(--ln);border-radius:16px;overflow:hidden;margin-bottom:28px}.hpg .mode{border:0;border-radius:0;padding:12px 16px;transition:none}.hpg .mode:hover{transform:none;box-shadow:none;background:var(--mist)}.hpg .mode+.mode{border-left:1px solid var(--ln)}.hpg .mode b{font-size:16px}.hpg .mode>span:last-child{font-size:15px}.hpg .mode .mk{color:var(--vio)!important;font-size:14px}
+.hpg .emock{box-shadow:0 12px 32px rgba(29,24,56,.12);border-radius:16px;gap:14px;padding:20px}.hpg .emk{margin-top:0}
+.hpg .emk-av{background:var(--ink2);border-radius:10px}.hpg .emk-badge{background:var(--mist);color:var(--vio)!important}.hpg .emk-row{border-radius:12px}.hpg .emk-next span{text-transform:none;letter-spacing:0;font-size:14px}
+.emk-foot{display:flex;flex-wrap:wrap;gap:6px 20px;border-top:1px solid var(--eline);padding-top:12px;font-size:14.5px;color:var(--emut);font-weight:600}.emk-foot b{color:var(--etx)}.emk-eg{margin:-6px 0 0;font-size:13.5px;color:var(--emut)}
+/* the staircase */
+.hpg .etrust.stair{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:0;height:150px;margin-top:-6px}
+.hpg .stair svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hpg .stair>div{position:relative;background:none;border:0;border-radius:0;padding:0 14px 0 20px;min-width:0;color:#fff;gap:0}
+.hpg .stair>div:nth-of-type(1){padding-top:84px}.hpg .stair>div:nth-of-type(2){padding-top:60px}.hpg .stair>div:nth-of-type(3){padding-top:36px}.hpg .stair>div:nth-of-type(4){padding-top:12px}
+.hpg .stair b{color:#fff;font-size:27px;line-height:1.15}.hpg .stair span{color:#D9D4EA;font-size:15px}
+.hpg .stair.one{display:none}
+.hpg .stair .tread{animation:climb 1s cubic-bezier(.3,.7,.3,1) both}@keyframes climb{from{clip-path:inset(-10px 100% -10px 0)}to{clip-path:inset(-10px 0 -10px 0)}}
+@media(prefers-reduced-motion:reduce){.hpg .stair .tread{animation:none}}
+/* programs */
+.hpg .xtabs{justify-content:flex-start}.hpg .xtabs button{border-color:var(--ln);color:var(--ink2);font-weight:600}.hpg .xtabs button[aria-selected=true]{background:var(--ink2);border-color:var(--ink2);color:#fff}
+.hpg .xt{background:#fff;border-radius:16px;border-color:var(--ln)}.hpg .xt::before{display:none}.hpg .xt:hover,.hpg .xt:focus-within{box-shadow:none;border-color:var(--vio)}
+.hpg .xt .xst{background:#fff!important;border-color:var(--ln)!important;border-radius:10px;min-height:48px}.hpg .xt .xst:hover,.hpg .xt .xst:focus-visible{background:var(--mist)!important;border-color:var(--vio)!important}.hpg .xt .xst b{color:var(--vio)}.hpg .xt .xst span{color:var(--slate)}
+.hpg .xsub{margin-top:28px}.hpg .xsb{min-height:92px;border-radius:12px;gap:6px;padding:10px 6px;font-size:16px}.hpg .xsb .dic{width:32px;height:32px;background:none!important}.hpg .xsb .dic svg{width:28px;height:28px}
+.hpg .xact .ebtn{min-height:52px;font-size:17px;padding:10px 20px}.hpg .xact .ebtn:first-child{background:var(--vio);color:#fff;border-color:var(--vio)}
+/* what sopaan does */
+.hpg .ft3 article{border:0;padding:0;border-radius:0}.hpg .fvw{background:var(--mist);border-radius:16px;padding:16px;height:176px}.hpg .ft3 article:nth-child(3){--fc:#4F35C8!important}.hpg .ft4{border-top:1px solid var(--ln);margin-top:22px;padding-top:18px}.hpg .ft4 li{border:0;padding:0}
+/* results */
+.hpg .proofs .ph2{font-size:36px!important}.hpg .proofs .rgrid{gap:0;border:1px solid var(--ln);border-radius:16px;overflow:hidden;background:#fff}.hpg .proofs .rcard{background:#fff;border-radius:0;color:var(--ink2);border-left:1px solid var(--ln);padding:12px 18px}.hpg .proofs .rcard:first-child{border-left:0}.hpg .proofs .rcard b{color:var(--vio);font-weight:800;font-family:inherit}.hpg .proofs .rcard em{color:var(--slate)}.hpg .proofs .rcard .rteach{color:var(--slate);font-weight:600;font-size:14px}
+.hpg .proofs .honour{border-color:var(--ln)}.hpg .proofs .hsee{color:var(--vio)}
+.hpg .tcard.mqc{border-color:var(--ln)}.hpg .tcard.mqc .tav{background:var(--mist);color:var(--ink2)}.hpg .tcard.mqc figcaption b{color:var(--ink2)}.hpg .tcard.mqc .mqmore{color:var(--vio)}
+/* two ways */
+.hpg .plans{max-width:none;grid-template-columns:5fr 7fr;gap:20px}.hpg .plan{padding:24px!important;border-radius:16px!important;box-shadow:none!important;border:1px solid var(--ln)!important;gap:6px}.hpg .plan.feat{background:var(--ink2)!important;border-color:var(--ink2)!important}.hpg .plan h3{font-size:25px}.hpg .plan.feat h3{color:#fff!important}.hpg .plan>p{font-size:16px;color:var(--slate)}.hpg .plan.feat>p{color:#D9D4EA}
+.hpg .plan .ptag{text-transform:none;letter-spacing:0;font-size:15px;color:var(--vio);font-weight:700}.hpg .plan.feat .ptag{color:#D9D4EA}.hpg .plan .pbadge{background:var(--gld)!important;color:var(--ink2)!important;text-transform:none;letter-spacing:0;font-size:14px}.hpg .plan.feat .pfee b{color:var(--gld)}
+.hpg .plan li{font-size:16px;line-height:1.4}.hpg .plan ul{gap:8px;margin:6px 0 12px}.hpg .plan li svg{stroke:var(--vio)}.hpg .plan.feat li svg{stroke:var(--gld)}
+.hpg .mtf{max-width:none}.hpg #ways .fold{border:1px solid var(--ln)!important;border-radius:12px}
+/* diagnostic and MathVerse */
+.hpg .dgb{padding-top:36px;padding-bottom:20px}.hpg .dgbi{background:var(--mist);color:var(--ink2);border-radius:16px;padding:18px 24px}.hpg .edt .dgbi h2{color:var(--ink2);font-size:21px}.hpg .dgbi p{color:var(--slate)}.hpg .dgbc button{color:var(--ink2);border:1px solid var(--ln);font-weight:700;min-height:44px;min-width:44px}.hpg .dgbc button:hover{border-color:var(--vio);color:var(--vio)}
+.hpg .mvb{background:var(--ink2);border-radius:16px}.hpg .edt .mvb h2{color:#fff}.hpg .mvc{--mv:#F4B740!important;border-left:1px solid rgba(255,255,255,.16);border-radius:12px}.hpg .mvk{background:none;color:var(--gld);padding:0;font-weight:700;font-size:15px}.hpg .mvall{color:var(--gld)}
+/* four steps climb */
+.hpg #how .hows{gap:0;align-items:end;margin-top:-20px}.hpg #how .hows>li{border:0;border-top:4px solid var(--gld);border-radius:0;background:none;padding:14px 20px 0 16px;align-self:stretch;gap:3px}
+.hpg #how .hows>li:nth-child(1){margin-top:72px}.hpg #how .hows>li:nth-child(2){margin-top:48px}.hpg #how .hows>li:nth-child(3){margin-top:24px}
+.hpg #how .hows>li+li::before{content:"";position:absolute;left:0;top:-4px;width:4px;height:28px;background:var(--gld)}
+.hpg #how .hows .hn{background:none!important;color:var(--vio);width:auto;height:auto;justify-content:flex-start;font-size:28px!important;font-weight:800;font-family:inherit;margin:0;line-height:1.1}
+.hpg #how .hows li>span:last-child{color:var(--slate)}
+.hpg .plead{color:var(--slate)!important}
+/* more about: a quiet list */
+.hpg .folds{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;align-items:start}.hpg .folds>.ph2,.hpg .folds>.fold[open]{grid-column:1/-1}
+.hpg .folds>.fold{border:0!important;border-top:1px solid var(--ln)!important;border-radius:0;margin:0;background:none}.hpg .folds>.fold>summary{padding:13px 4px;min-height:64px}.hpg .fold>summary b{font-size:17px}.hpg .fold>summary span span{font-size:15px}.hpg .fold>summary::after{color:var(--vio)}
+/* contact, footer, floating buttons */
+.hpg #enquire label.l{text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink2)}.hpg #enquire .f{background:#fff;border-color:#8C86A6;border-radius:10px}
+.hpg .pfoot{background:var(--ink2)!important}
+@media(min-width:901px){.hpg .plan.feat ul{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;align-content:start}.hpg .wafloat{padding:14px}.hpg .wafloat span{display:none}}
+@media(max-width:900px){.hpg .plans,.hpg .folds{grid-template-columns:1fr}}
+@media(max-width:640px){
+.hpg .edt .ph2,.hpg .proofs .ph2{font-size:27px!important}.hpg #exams,.hpg .edt .psec,.hpg .fts{padding-top:36px;padding-bottom:36px}
+.hpg .ehero{padding-top:24px}.hpg .elead{font-size:17px}.hpg .modes{grid-template-columns:1fr}.hpg .mode+.mode{border-left:0;border-top:1px solid var(--ln)}
+.hpg .etrust.stair{display:flex;flex-direction:column;align-items:flex-end;height:auto;margin:0 -20px 0 0}.hpg .stair svg{display:none}
+.hpg .stair>div,.hpg .stair>div:nth-of-type(n){flex:none;flex-direction:row;align-items:center;gap:8px;height:44px;padding:0 14px;background:var(--ink2);border-top:3px solid var(--gld);min-width:0;box-sizing:border-box;white-space:nowrap}
+.hpg .stair>div:nth-of-type(1){width:46%}.hpg .stair>div:nth-of-type(2){width:64%}.hpg .stair>div:nth-of-type(3){width:82%}.hpg .stair>div:nth-of-type(4){width:100%}.hpg .stair b{font-size:20px}
+.hpg .xsub{grid-template-columns:1fr 1fr}.hpg .xsb{min-height:52px;flex-direction:row;justify-content:flex-start;padding:6px 12px}.hpg .fvw{height:auto;min-height:0}
+.hpg .proofs .rgrid{gap:0!important}.hpg .proofs .rcard:nth-child(odd){border-left:0}.hpg .proofs .rcard:nth-child(n+3){border-top:1px solid var(--ln)}
+.hpg #how .hows{margin-top:0;grid-template-columns:1fr;gap:14px}.hpg #how .hows>li:nth-child(n){margin-top:0;padding:10px 0 0 12px}.hpg #how .hows>li:nth-child(2){margin-left:12px}.hpg #how .hows>li:nth-child(3){margin-left:24px}.hpg #how .hows>li:nth-child(4){margin-left:36px}.hpg #how .hows>li+li::before{display:none}
+.hpg .folds>.fold>summary{padding:11px 2px}}
+
+.hpg .etrust.stair{width:100%;max-width:none}.hpg .ehero>.ewrap:last-child{max-width:1200px}
+.hpg .edt .ehead{display:block}.hpg .edt .ehead>*{margin-left:0!important;margin-right:0!important;text-align:left!important;max-width:none!important}
+.hpg .ehero{background:linear-gradient(180deg,#F5F3FB,#fff 78%)}
+.hpg .modes{background:#fff}
+.hpg .ft3 article:nth-child(2) .fvw{background:#FFF4DA}.hpg .ft3 article:nth-child(3) .fvw{background:#E8F5F0}.hpg .ft3 article:nth-child(3){--fc:#0F766E!important}
+.hpg .ft3 h3{font-weight:800}
+.hpg .xt h3,.hpg .xth b{font-weight:800}
+.hpg #ways .psec>p{text-align:left!important;max-width:85ch;font-size:15px!important;color:var(--slate)!important}
+.hpg .fts{padding-bottom:20px}
+.hpg .plan.feat .pfee b{font-size:22px}
+.hpg .slinks a,.hpg .slinks a[data-go],.hpg .slinks a.nfree{font-size:15.5px!important;line-height:1.4!important}.hpg .nfree i{line-height:1;font-size:12px}
+.hpg .vli[aria-pressed=true],.hpg .vli.on{background:var(--mist)}
+@media(max-width:900px){.hpg .slinks a,.hpg .slinks a[data-go],.hpg .slinks a.nfree{padding:12px 9px!important}.hpg .wafloat{padding:11px;right:12px;bottom:12px}body:has(.hpg) .sg-open{right:12px!important;bottom:66px!important;padding:2px!important}body:has(.hpg) .sg-open svg{width:38px!important;height:38px!important}}
+.hpg .edt .ehead .ph2{margin-bottom:8px}
+@media(min-width:901px){.hpg .ehero{padding-top:34px}.hpg .etrust.stair{margin-top:-34px}.hpg .ehcopy{gap:0}.hpg .ehcopy .eh1{margin:10px 0 12px;font-size:clamp(36px,4.2vw,54px)!important}.hpg .ehcopy .elead{margin-bottom:18px}.hpg .frl{margin-bottom:8px}}
+@media(max-width:640px){.hpg .fts{padding-bottom:8px}.hpg .etrust.stair{margin-top:-22px}.hpg .modes{margin-bottom:20px}.hpg .xt .xst{min-width:0;padding-left:9px;padding-right:6px}.hpg .xt .xst b{white-space:normal;overflow-wrap:anywhere;font-size:15px}}
 </style>
 </head>
 <body>
@@ -2074,10 +2174,8 @@ document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closes
 function heroMock(){ return `<div class="emock" role="img" aria-label="Example of a student's Sopaan dashboard: course progress, next step, section scores and an estimated test score">
   <div class="emk-top"><span class="emk-av">A</span><div><b>Aarav</b><span>ACT Prep · Complete Course</span></div><span class="emk-badge">Live Maths class · 6:00 pm</span></div>
   <div class="emk-row"><div class="emk-ring" style="--p:62"><span>62%</span></div><div class="emk-next"><span>Next step</span><b>Science 2 · Conflicting viewpoints</b><em>Practise · 6 questions left</em></div></div>
-  <div class="emk-bars">${[['English',82,'#4F46E5'],['Math',73,'#F59E0B'],['Reading',75,'#10B981'],['Science',68,'#EC4899']].map(([t,v,c])=>`<div><span>${t}</span><i><b style="width:${v}%;background:${c}"></b></i><em>${v}%</em></div>`).join('')}</div>
-  <div class="emk-f f1"><b>28</b><span>Estimated<br>ACT Composite</span><em>▲ 3</em></div>
-  <div class="emk-f f2">🔥 <b>12-day</b> streak</div>
-  <div class="emk-f f3">✓ Weekly report sent to parent</div></div>`; }
+  <div class="emk-bars">${[['English',82,'#4F35C8'],['Math',73,'#4F35C8'],['Reading',75,'#4F35C8'],['Science',68,'#4F35C8']].map(([t,v,c])=>`<div><span>${t}</span><i><b style="width:${v}%;background:${c}"></b></i><em>${v}%</em></div>`).join('')}</div>
+  <div class="emk-foot"><span>Estimated ACT <b>28</b></span><span><b>12-day</b> streak</span><span>Report sent to parent</span></div><p class="emk-eg">Example of a student’s page</p></div>`; }
 const EXAMICON={'d:exam':'✎','d:jr':'🧒',sat:'SAT',cbse:'CBSE',jee:'JEE',uscc:'US',ib:'IB',myp:'MYP',ap:'AP',igcse:'IG',alevel:'AL',more:'+'};
 function examReadySec(){ const L=(catalog||[]).filter(isExam); if(!L.length) return '';
   const C=EXAMCATS.map(c=>{ const ps=L.filter(p=>examCat(p)===c); return {c,n:ps.length,papers:ps.reduce((t,p)=>t+(+p.count||0),0)}; }).filter(x=>x.n);
@@ -2239,7 +2337,7 @@ document.addEventListener('keydown',e=>{ const m=document.getElementById('freeme
 function featSec(){ const row=(a,b,c)=>`<li><i style="background:${c}"></i><span>${a}</span><em>${b}</em></li>`;
   const big=[['My Practice Plan','Your child opens Sopaan and knows what to do today. The plan changes as they work.',`<ul class="fv">${row('Today · Fractions','20 min','#4F46E5')}${row('Wednesday · Decimals','15 min','#0F766E')}${row('Friday · Chapter test','30 min','#B45309')}</ul>`,'#4F46E5'],
    ['Comeback Book','Every wrong answer in one place, by chapter and topic. Parents and teachers see it and plan the next step.',`<ul class="fv">${row('Ch 3 · Adding fractions','4 to fix','#B91C1C')}${row('Ch 5 · Angles','2 to fix','#B45309')}${row('Ch 1 · Place value','All fixed','#15803D')}</ul>`,'#B91C1C'],
-   ['Progress Book','Marks from Sopaan, school and classes together, so you can see the change month by month.',`<div class="fv fvb" aria-hidden="true">${[46,54,61,70,82].map((h,i)=>`<span><i style="height:${h}%"></i><em>${['Aug','Sep','Oct','Nov','Dec'][i]}</em></span>`).join('')}</div>`,'#0F766E']];
+   ['Progress Book','Marks from Sopaan, school and classes together, so you can see the change month by month.',`<div class="fv fvb" aria-hidden="true">${[46,54,61,70,82].map((h,i)=>`<span><i style="height:${h}%${i===4?';background:#F4B740':''}"></i><em>${['Aug','Sep','Oct','Nov','Dec'][i]}</em></span>`).join('')}</div>`,'#0F766E']];
   const sm=[['Learn, practise, test','Theory, worked examples, guided practice and a timed test in every chapter'],['Fix-It Sheets','Short practice made from your child’s own mistakes'],['Reports for parents','Weekly, fortnightly or monthly, by chapter and topic'],['Live 1-to-1 classes','An extra you can add for Maths, Physics and Chemistry']];
   return `<section class="ewrap esec fts" aria-labelledby="fth"><div class="ehead"><h2 id="fth" class="ph2">What Sopaan does for your child</h2><p>Not only worksheets. Sopaan finds the weak topic, plans the work and shows you the progress.</p></div>
    <div class="ft3">${big.map(([t,d,v,c])=>`<article style="--fc:${c}"><div class="fvw" role="img" aria-label="Example of ${t}">${v}</div><h3>${t}</h3><p>${d}</p></article>`).join('')}</div>
@@ -2279,7 +2377,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closes
 function partHead(n){ return `<span class="partanch" id="part-${PARTS[n-1][0]}"></span>`; }
 const fold=(id,t,d,body)=>body?`<details class="fold" id="${id}"><summary><span><b>${t}</b><span>${d}</span></span></summary>${body}</details>`:'';
 function partNav(){ return `<nav class="partnav ewrap" aria-label="On this page">${PARTS.map(([id,t],k)=>`<a href="#part-${id}" data-go="part-${id}"><b>${String(k+1).padStart(2,'0')}</b><span>${t}</span></a>`).join('')}</nav>`; }
-function modesBox(){ const n=(catalog||[]).length; return `<div class="modes" aria-label="Two ways to learn"><button type="button" class="mode m1" data-go="ways"><span class="mk">Live online · 1-to-1</span><b>Maths, Physics and Chemistry only</b><span>Your own teacher, your own timetable</span></button><button type="button" class="mode m2" data-go="exams"><span class="mk">Self-paced</span><b>All ${n||''} programs</b><span>Every subject and exam, learn any time</span></button></div>`; }
+function modesBox(){ const n=(catalog||[]).length; return `<div class="modes" aria-label="Two ways to learn"><button type="button" class="mode m1" data-go="ways"><span class="mk">Live online · 1-to-1</span><b>Maths, Physics and Chemistry only</b><span>Your own teacher, your own timetable</span></button><button type="button" class="mode m2" data-go="exams"><span class="mk">Self-paced</span><b>All ${n||''} programs</b><span>${(SITE.fees||{})['Self-paced course']&&/\d/.test(SITE.fees['Self-paced course'].price||'')?esc(ownCur(SITE.fees['Self-paced course'].price))+', learn any time':'Every subject and exam, learn any time'}</span></button></div>`; }
 function modeTable(){ const y=`<span class="yes" role="img" aria-label="Yes">${tick}</span>`, no='<span class="no">Coming soon</span>';
   const R=[['Mathematics','School maths, SAT, PSAT and ACT Math, AP, IB, A Level, JEE',1],['Physics','School boards, AP, IB, A Level, JEE and NEET Physics',1],['Chemistry','School boards, AP, IB, A Level, JEE and NEET Chemistry',1],['Biology and Science','All boards and NEET Biology',0],['English','Common Core, AP, CBSE and SAT Reading & Writing',0],['Commerce and Economics','CBSE, ISC and Cambridge',0],['Reasoning, aptitude and other exam papers','Olympiad reasoning, CUET, NDA GAT, SSC and more',0]];
   return `<div class="mtw"><table class="mtb"><caption>What you can study, and how</caption><thead><tr><th scope="col">Subject</th><th scope="col">Self-paced</th><th scope="col">Live 1-to-1</th></tr></thead><tbody>${R.map(([a,b,l])=>`<tr><th scope="row">${a}<span>${b}</span></th><td>${y}</td><td>${l?y:no}</td></tr>`).join('')}</tbody></table></div>`; }
@@ -2294,9 +2392,9 @@ function homeView(){
     <p class="elead">Self-paced courses with practice, tests and progress reports, plus live one-to-one classes in Maths, Physics and Chemistry. For US Common Core, AP, SAT, ACT, IB, IGCSE, A Level, and Indian boards and entrance exams.</p>
     <div class="ecta"><button class="ebtn ep" type="button" data-go="exams">Find your program</button><button class="ebtn eg" type="button" data-go="enquire">${ctaText()}</button></div>${freeLine()}
     ${modesBox()}
-    <div class="etrust">${ps.length?`<div><b>${ps.length}</b><span>programs</span></div><div><b>${sheets}+</b><span>learning sheets</span></div><div><b>${BOARDS.filter(([k])=>ps.some(p=>inBoard(p,k))).length+['neet','oly','cuet'].filter(k=>progsIn(k).length).length}</b><span>boards &amp; exams</span></div>`:''}<div><b>1-to-1</b><span>live Maths, Physics, Chemistry</span></div></div>
    </div>
-   <div class="ehside"><div class="ehmock">${heroMock()}</div></div></div></section>
+   <div class="ehside"><div class="ehmock">${heroMock()}</div></div></div>
+   <div class="ewrap"><div class="etrust stair${ps.length?'':' one'}">${ps.length?`<svg viewBox="0 0 1160 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#1D1838" d="M0 75H290V51H580V27H870V3H1160V150H0Z"/><path class="tread" fill="none" stroke="#F4B740" stroke-width="5" vector-effect="non-scaling-stroke" d="M0 75H290V51H580V27H870V3H1160"/></svg>`:''}${ps.length?`<div><b>${ps.length}</b><span>programs</span></div><div><b>${sheets}+</b><span>learning sheets</span></div><div><b>${BOARDS.filter(([k])=>ps.some(p=>inBoard(p,k))).length+['neet','oly','cuet'].filter(k=>progsIn(k).length).length}</b><span>boards &amp; exams</span></div>`:''}<div><b>1-to-1</b><span>live Maths, Physics, Chemistry</span></div></div></div></section>
   ${partHead(1)}
   ${examSec()}
   <span class="partanch" id="part-features"></span>
@@ -2312,7 +2410,7 @@ function homeView(){
   ${diagBand()}
   ${mathverseSec()}
   ${partHead(2)}
-  <section class="wrap psec" id="how" aria-labelledby="hiw"><div class="howtop"><div><h2 id="hiw" class="ph2">Every chapter, the same four steps</h2><p class="plead" style="margin-top:14px;color:var(--soft)">From the first idea to the final report, each chapter climbs the same staircase, so students always know where they are and what comes next.</p></div></div><ol class="hows">${how.map(([t,d],i)=>`<li><span class="hn">${i+1}</span><b>${t}</b><span>${d}</span></li>`).join('')}</ol>${videoBlock()}</section>
+  <section class="wrap psec" id="how" aria-labelledby="hiw"><div class="howtop"><div><h2 id="hiw" class="ph2">Every chapter, the same four steps</h2><p class="plead" style="margin-top:14px;color:var(--soft)">So your child always knows what comes next.</p></div></div><ol class="hows">${how.map(([t,d],i)=>`<li><span class="hn">${i+1}</span><b>${t}</b><span>${d}</span></li>`).join('')}</ol>${videoBlock()}</section>
   ${partHead(4)}
   ${partHead(6)}
   <section class="wrap psec folds" aria-labelledby="mrh"><h2 id="mrh" class="ph2">More about Sopaan</h2>
