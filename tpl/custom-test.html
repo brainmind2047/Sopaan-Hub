@@ -2917,12 +2917,12 @@ function decorateSlide(){
   var s=secOf(activeTab); if(!s) return; var lo=LOMAP[s.lo]||{};
   document.getElementById('secSub').innerHTML='<b>'+esc(lo.code||'')+'</b> · '+esc(lo.text||s.sub||'');
   var ts=state.tabs[activeTab]; if(!ts) return; var sl=SLIDES[activeTab][ts.idx]; var card=document.querySelector('#wrap .qcard'); if(!card||!sl||card.classList.contains('done-card')) return;
-  var BK={ls:['ls','📘 Learning sheet'],ps:['ps','📗 Practice sheet'],gm:['gm','📗 Textbook practice'],gmx:['gmx','📗 Textbook practice'],xp:['xp','📙 Extra practice'],test:['test','🧪 LO test'],gy:['gy','📕 Board Booster'],aio:['aio','📒 Mixed Mastery'],rsa:['rsa','📘 Skill Builder']}[sl.book]||['gm','📗'];
+  var BK={ls:['ls','📘 Learning sheet'],ps:['ps','📗 Practice sheet'],gm:['gm','📗 Core practice'],gmx:['gmx','📗 Core practice'],xp:['xp','📙 Extra practice'],test:['test','🧪 LO test'],gy:['gy','📕 Board Booster'],aio:['aio','📒 Mixed Mastery'],rsa:['rsa','📘 Skill Builder']}[sl.book]||['gm','📗'];
   var badge=document.createElement('div'); badge.className='src-badge '+BK[0]; badge.textContent=BK[1]+(sl.src&&sl.book!=='test'?' · '+sl.src:'');
   if(!card.querySelector('.src-badge')) card.insertBefore(badge, card.querySelector('.qhead'));
   if(!isTestTab(activeTab)){ var first=SLIDES[activeTab].findIndex(function(x){ return x.book===sl.book||(sl.book!=='xp'&&x.book!=='xp'); });
     if(first===ts.idx && !card.querySelector('.book-head')){ var nb=SLIDES[activeTab].filter(function(x){ return sl.book==='xp'?x.book==='xp':x.book!=='xp'; }).length;
-      var bh=document.createElement('div'); bh.className='book-head '+BK[0]; var bm=BOOK_META[s.book]||BOOK_META.ps; bh.innerHTML=(sl.book==='xp'?'📙 Extra practice <small>· '+nb+' questions for '+esc(lo.code||'')+'</small>':(s.book==='gm'?'📗 Textbook practice':bm.ic+' '+esc(bm.name))+' <small>· '+nb+' questions for '+esc(lo.code||'')+'</small>');
+      var bh=document.createElement('div'); bh.className='book-head '+BK[0]; var bm=BOOK_META[s.book]||BOOK_META.ps; bh.innerHTML=(sl.book==='xp'?'📙 Extra practice <small>· '+nb+' questions for '+esc(lo.code||'')+'</small>':(s.book==='gm'?'📗 Core practice':bm.ic+' '+esc(bm.name))+' <small>· '+nb+' questions for '+esc(lo.code||'')+'</small>');
       card.insertBefore(bh, card.firstChild); } }
 }
 

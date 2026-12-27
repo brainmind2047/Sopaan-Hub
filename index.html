@@ -1005,7 +1005,7 @@ function subjOf(p){ const id=p.id||'', n=(p.name||'')+' '+(p.board||'');
 function bLabel(p){ const n=(p.name||'')+' '+(p.board||'');
   if(/^CUET/.test(p.id||'')) return (p.board||'').split(' · ')[1]||'CUET UG';
   if(p.group==='Mind Lab'||/^MIND/.test(p.id||'')) return 'Reasoning & Aptitude';
-  if(/JEE|NEET|Verma/i.test(n)) return 'JEE & NEET'; if(/Ontario/i.test(n)) return 'Ontario';
+  if(/JEE|NEET|Physics Mastery/i.test(n)) return 'JEE & NEET'; if(/Ontario/i.test(n)) return 'Ontario';
   return {sat:'SAT, PSAT & ACT',cbse:'CBSE',icse:'ICSE',cambridge:'Cambridge',uscc:'US school',ib:'IB Diploma',myp:'IB MYP',ap:'AP',igcse:'IGCSE',alevel:'A Level',more:'More'}[boardOf(p)]||'More'; }
 const BORDER=['CBSE','ICSE','Cambridge','JEE & NEET','IB MYP','IB Diploma','IGCSE','A Level','AP','US school','Ontario','SAT','More'];
 function boardOf(p){ const id=p.id||'', b=p.board||'', n=(p.name||'')+' '+b;
