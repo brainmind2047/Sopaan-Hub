@@ -1938,7 +1938,7 @@ function wirePrices(){ const b=document.getElementById('prbody'); if(!b) return;
 
 
 /* ===== moving strip of exams and subjects under the hero: each name opens its programs ===== */
-/* ===== BMA Career Campus: career counselling, Class 8 to college ===== */
+/* ===== MindHug: career counselling, Class 8 to college ===== */
 const CAREER_URL='https://mindhug.space/', CAREER_JOURNEY='https://mindhug.space/compass.html#journey', CAREER_SNAP='https://mindhug.space/test.html#snapshot';
 const CAREER_STAGES=[
  ['Discover','Class 8','What am I good at, and what do I enjoy?','A free 10-minute Snapshot of interests, intelligences and first career fields, plus the learning style that suits your child.'],
@@ -1946,16 +1946,16 @@ const CAREER_STAGES=[
  ['Stream choice','Class 10','Science, Commerce or Humanities?','Interest, ability and marks together, never guesswork. A Class 11 subject plan for CBSE, ICSE/ISC, UP Board or your state board.'],
  ['Career fit','Class 11–12','Which careers truly suit me?','Best-fit careers with Plan A, B and C, an entrance-exam roadmap (JEE, NEET, CUET, CLAT, CA, design and more) and a college shortlist.'],
  ['Job direction','College','Which specialisation, skills and internships?','Electives that match your strengths, a future-skills check (AI fluency, communication, leadership) and an internship plan.']];
-function careerBar(){ if(COUNTRY!=='IN') return ''; return `<a class="cbar" href="${CAREER_URL}" target="_blank" rel="noopener" data-chit="bar"><span class="cbnew">New</span><span class="cbtx"><b>BMA Career Campus</b><span class="cbx"> · career counselling from Class 8 to college: subjects, career fit and job direction</span></span><span class="cbgo">Explore →</span></a>`; }
+function careerBar(){ if(COUNTRY!=='IN') return ''; return `<a class="cbar" href="${CAREER_URL}" target="_blank" rel="noopener" data-chit="bar"><span class="cbnew">New</span><span class="cbtx"><b>MindHug by Brain &amp; Mind Academy</b><span class="cbx"> · career counselling from Class 8 to college: subjects, career fit and job direction</span></span><span class="cbgo">Explore →</span></a>`; }
 function careerSec(){ const N=CAREER_STAGES.length;
-  if(COUNTRY!=='IN') return `<section class="wrap csec" id="career" aria-label="BMA Career Campus"><a class="cmini" href="${CAREER_URL}" target="_blank" rel="noopener" data-chit="mini"><span class="cbnew">For families in India</span><span><b>BMA Career Campus</b> · career and stream guidance from Class 8 to college, with our Career Compass assessment</span><span class="cbgo">Explore →</span></a></section>`;
+  if(COUNTRY!=='IN') return `<section class="wrap csec" id="career" aria-label="MindHug by Brain &amp; Mind Academy"><a class="cmini" href="${CAREER_URL}" target="_blank" rel="noopener" data-chit="mini"><span class="cbnew">For families in India</span><span><b>MindHug by Brain &amp; Mind Academy</b> · career and stream guidance from Class 8 to college, with our Career Compass assessment</span><span class="cbgo">Explore →</span></a></section>`;
   const nodes=CAREER_STAGES.map(([t,c],i)=>{ const ang=-90+i*360/N; return `<button type="button" class="crn" data-crs="${i}" style="--a:${ang}deg" aria-label="${t}, ${c}"><span class="crni"><b>${t}</b><small>${c}</small></span></button>`; }).join('');
   return `<section class="wrap csec" id="career" aria-labelledby="csh"><div class="ccard">
-   <div class="cleft"><span class="kick" style="color:#E9C46A">New · BMA Career Campus</span>
+   <div class="cleft"><span class="kick" style="color:#E9C46A">New · MindHug by Brain &amp; Mind Academy</span>
     <h2 id="csh" class="ph2" style="color:#fff">From the right subjects <span class="cgl">to the right career.</span></h2>
     <p class="clead">Psychometric career guidance for students from Class 8 to college. We look at what your child enjoys, how they think, where their real strengths lie and how they handle pressure. Then we guide the whole family through subject selection, career fit and job direction, using our Career Compass assessment, a detailed report and a one-to-one session with a BMA counsellor.</p>
     <div class="cfacts"><span><b>8</b> dimensions measured</span><span><b>33</b>-page report</span><span><b>Free</b> 10-minute Snapshot</span><span>English &amp; हिन्दी</span></div>
-    <div class="row" style="gap:10px;flex-wrap:wrap"><a class="ebtn ep cbtn" href="${CAREER_URL}" target="_blank" rel="noopener" data-chit="main">Explore BMA Career Campus →</a><a class="ebtn eg cbtn cbtn2" href="${CAREER_JOURNEY}" target="_blank" rel="noopener" data-chit="journey">See the full journey</a></div></div>
+    <div class="row" style="gap:10px;flex-wrap:wrap"><a class="ebtn ep cbtn" href="${CAREER_URL}" target="_blank" rel="noopener" data-chit="main">Explore MindHug →</a><a class="ebtn eg cbtn cbtn2" href="${CAREER_JOURNEY}" target="_blank" rel="noopener" data-chit="journey">See the full journey</a></div></div>
    <div class="cright"><div class="cring" id="cring"><div class="crrot">${nodes}</div>
      <div class="crc" aria-live="polite"><span class="crk" id="crk"></span><b id="crt"></b><span id="crq"></span></div></div>
     <p class="crd" id="crd"></p></div></div></section>`; }
@@ -2482,7 +2482,7 @@ function homeView(){
    ${fold('f-hub','Everything in the hub','What students, parents and teachers get, with samples',hubSec()+(window.featSmall?featSmall():''))}
    ${fold('f-report','See a sample parent report','Exactly what we send home',reportSec())}
    ${fold('f-ib','Which IB Maths course is right for me?','Five quick questions: AA or AI, SL or HL',ibQuizSec())}
-   ${fold('f-career',`Career guidance, ${COUNTRY==='IN'?'Class':'Grade'} 8 to college`,'BMA Career Campus',careerSec())}
+   ${fold('f-career',`Career guidance, ${COUNTRY==='IN'?'Class':'Grade'} 8 to college`,'MindHug by Brain &amp; Mind Academy',careerSec())}
    ${fold('f-about','Our story','How we began in 2010 and what we care about',credSec()+`<section class="wrap psec" id="about" aria-labelledby="about"><div class="ptwo"><div class="pimg"><img src="img/bright-idea.jpg" alt="A student smiling up at a bright lightbulb and turning gears" loading="lazy"></div><div><span class="kick">Who we are</span><h2 id="about" class="ph2">Nurturing the mind, not just the marks.</h2><p class="plead" style="margin-top:14px">At Brain &amp; Mind Academy we help students reach their highest potential, with everything they need in one learning hub. We teach Mathematics, Physics and Chemistry live, one-to-one, and offer every other subject as a self-paced course. We build confidence, resilience and a sense of purpose. We customise the syllabus and classes to each student's school and needs, and teach online, wherever they live.</p>
    <div class="vals"><div><b>Built for your school</b><span>Syllabus and classes customised to each school and student, chapter by chapter.</span></div><div><b>One objective at a time</b><span>Practice and tests are tagged by learning objective.</span></div><div><b>Confidence as well as marks</b><span>Clear steps that build focus, good study habits and self-belief.</span></div></div>
    <ol class="story" aria-label="Our story"><li><b>2010</b><span>Agrawal Classes begins</span></li><li><b>2017</b><span>Becomes Brain &amp; Mind Academy</span></li><li><b>2020</b><span>Online classes begin</span></li><li><b>Today</b><span>${ps.length?ps.length+' programs on Sopaan':'Sopaan learning hub'}</span></li></ol>
@@ -2674,7 +2674,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closes
 function careerCard(){ if(LS.get('sp_cardone')) return ''; const s=D&&D.student; if(!s) return '';
   const names=(s.progs||[]).map(p=>p.name).concat(s.progName||'').join(' | ');
   if(!/\b(Class|Grade|Std\.?|Year)\s*(8|9|10)\b|\b(CBSE|ICSE|UP Board)\s*(8|9|10)\b/i.test(names)) return '';
-  return `<section class="card ccard2"><div class="row" style="gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between"><div style="flex:1 1 260px"><span class="seclabel">BMA Career Campus</span><h3 style="margin:4px 0 4px;font-size:20px">Not sure which stream or career suits you?</h3><span style="font-size:14.5px;color:var(--soft)">Take the free 10-minute Career Snapshot. It shows your interests, your strongest kinds of intelligence and the career fields that fit you, with a first hint on your stream.</span></div><div class="row" style="gap:8px"><a class="btn" href="${CAREER_SNAP}" target="_blank" rel="noopener" data-chit="hub">Take the free Snapshot</a><button type="button" class="btn ghost" data-cardone>Not now</button></div></div></section>`; }
+  return `<section class="card ccard2"><div class="row" style="gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between"><div style="flex:1 1 260px"><span class="seclabel">MindHug by Brain &amp; Mind Academy</span><h3 style="margin:4px 0 4px;font-size:20px">Not sure which stream or career suits you?</h3><span style="font-size:14.5px;color:var(--soft)">Take the free 10-minute Career Snapshot. It shows your interests, your strongest kinds of intelligence and the career fields that fit you, with a first hint on your stream.</span></div><div class="row" style="gap:8px"><a class="btn" href="${CAREER_SNAP}" target="_blank" rel="noopener" data-chit="hub">Take the free Snapshot</a><button type="button" class="btn ghost" data-cardone>Not now</button></div></div></section>`; }
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-cardone],[data-chit="hub"]'); if(!b) return; if(b.dataset.chit==='hub'){ try{ api('hit',{k:'career:hub'}); }catch(x){} return; } LS.set('sp_cardone','1'); render(); });
 function fmtWhen(ms){ const d=new Date(ms); return d.toLocaleDateString(undefined,Object.assign({weekday:'short',day:'numeric',month:'short'},vz()))+' · '+d.toLocaleTimeString(undefined,Object.assign({hour:'numeric',minute:'2-digit'},vz())); }
 function fmtTime(ms){ return new Date(ms).toLocaleTimeString(undefined,Object.assign({hour:'numeric',minute:'2-digit'},vz())); }
@@ -3460,14 +3460,14 @@ if(!REF) (async()=>{ firstCat(); if(await loadCatalog()){ if(view.page==='home')
 if(token&&!REF){ refresh().then(startPolling); }
 </script>
 <script src="diag-module.js?v=13"></script>
-<script src="support.js?v=2"></script>
+<script src="support.js?v=3"></script>
 <script>
 /* Sopi, the guide on the home page. It answers from the public program list only; nothing typed is stored or sent. */
 window.SopaanGuide={ catalog:()=>catalog||[], currency:()=>CUR, fmt:v=>money(v,CUR), price:p=>priceOf(p), card:()=>PAY.card, country:()=>COUNTRY, live:p=>liveSub(p), role:()=>token&&D?role:view.page==='login'?'login':token?role:'', site:()=>SITE, open:t=>{ SopaanGuide.hide(true); const [m,v]=t.split(':'); setTimeout(()=>m==='d'?openDrawer(v):m==='x'?openX(v,''):m==='p'?openPrices():goSection(v==='trysheet'&&!document.getElementById(v)?'free':v),60); }, teacher:n=>{ openTeachers(null); const i=(SITE.teachers||[]).findIndex(t=>t.name===n), b=document.querySelector('#pdrawer .dbody'), p=b&&b.querySelectorAll('.tpan')[i]; if(p){ b.scrollTop+=p.getBoundingClientRect().top-b.getBoundingClientRect().top-8; p.classList.add('tpon'); } }, base:'',
   go:k=>{ SopaanGuide.hide(); setTimeout(()=>k==='exams'?openPrices():goSection(k==='try'?(document.getElementById('trysheet')?'trysheet':'free'):k),60); },
   actions:p=>{ const A=[], x=f=>()=>{ SopaanGuide.hide(); setTimeout(f,60); }; if(p.demo) A.push(['Open the free lesson',x(()=>openSample(p.demo)),1]); if(!(p.incl||[]).length) A.push(['See the chapters',x(()=>openOwn(p.id))]); A.push([(CUR==='INR'?PAY.upi:PAY.card)?'Buy this program':'Ask to buy',x(()=>openBuy(p))]); return A; } };
 </script>
-<script src="sopi-guide.js?v=17"></script>
+<script src="sopi-guide.js?v=18"></script>
 <script src="placement.js?v=1"></script>
 <script src="sopi-study.js?v=6"></script>
 <script src="student-tools.js?v=3"></script>
