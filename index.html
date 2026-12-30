@@ -965,7 +965,7 @@ td{padding:12px 14px;border-bottom:1px solid #EFE8D6;vertical-align:middle}
 <script src="fun.js?v=1"></script>
 <script src="showcase.js?v=1"></script>
 <script src="tryq.js?v=1"></script>
-<script src="home-plus.js?v=11"></script>
+<script src="home-plus.js?v=12"></script>
 <script>
 /* ====== Paste your Apps Script web app link here (Deploy › Manage deployments › Web app URL, ending in /exec) ====== */
 const API = 'https://script.google.com/macros/s/AKfycbzI7fqI3IJpvMWwmSl2NsjHbw93A9x9nL_Wd-MAPXlBHGv0dmbsA2XQoAZWjqweC4Gh/exec';
@@ -2451,10 +2451,10 @@ function homeView(){
     <h1 class="eh1">Learn smarter for <span class="egrad">every exam</span>, one step at a time.</h1>
     <p class="elead"><b>Brain &amp; Mind Academy</b> teaches students online, from primary school to ${COUNTRY==='IN'?'Class':'Grade'} 12. Your child gets the full course for the board or exam, a test for every topic and help with every mistake. For Maths, Physics and Chemistry, you can add a live 1-to-1 teacher.</p>
     <div class="ecta"><button class="ebtn ep" type="button" data-go="exams">Find your program</button><button class="ebtn eg" type="button" data-go="enquire">${ctaText()}</button></div>${freeLine()}
-    ${modesBox()}
    </div>
    <div class="ehside"><div class="ehmock">${heroMock()}</div></div></div>
-   <div class="ewrap"><div class="etrust stair${ps.length?'':' one'}">${ps.length?`<svg viewBox="0 0 1160 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#1D1838" d="M0 75H290V51H580V27H870V3H1160V150H0Z"/><path class="tread" fill="none" stroke="#F4B740" stroke-width="5" vector-effect="non-scaling-stroke" d="M0 75H290V51H580V27H870V3H1160"/></svg>`:''}${ps.length?`<div><b>${ps.length}</b><span>programs</span></div><div><b>${sheets>=8000?'8,000':sheets}+</b><span>learning sheets</span></div><div><b>${BOARDS.filter(([k])=>ps.some(p=>inBoard(p,k))).length+['neet','oly','cuet'].filter(k=>progsIn(k).length).length}</b><span>boards &amp; exams</span></div>`:''}<div><b>1-to-1</b><span>live Maths, Physics, Chemistry</span></div></div></div></section>
+   ${window.heroWays?heroWays(ps.length):modesBox()}
+   ${window.heroStats?heroStats(ps.length?[ps.length,sheets>=8000?'8,000':sheets,BOARDS.filter(([k])=>ps.some(p=>inBoard(p,k))).length+['neet','oly','cuet'].filter(k=>progsIn(k).length).length]:null):''}</section>
   ${window.whoSec?whoSec():''}
   ${partHead(1)}
   ${examSec()}
