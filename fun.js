@@ -51,6 +51,7 @@ const st=D.createElement('style'); st.textContent=`
 .fun-sopi[data-mood=wave] .fs-r{animation:fsw .4s ease-in-out 5 alternate}@keyframes fsw{to{transform:rotate(-26deg)}}
 .fun-sopi[data-mood=hop] .fs-all{animation:fsh .42s ease-out 2}@keyframes fsh{40%{transform:translateY(-16px)}}
 .fun-sopi[data-mood=cheer] .fs-all{animation:fsh .5s ease-out infinite}.fun-sopi[data-mood=cheer] .fs-r{animation:fsw .25s ease-in-out infinite alternate}.fun-sopi[data-mood=cheer] .fs-l{animation:fsl .25s ease-in-out infinite alternate}@keyframes fsl{from{transform:rotate(80deg)}to{transform:rotate(112deg)}}
+.fun-sopi .fs-mo{transform-box:fill-box;transform-origin:center}.fun-sopi[data-mood=talk] .fs-mo{animation:fsm .22s infinite alternate}@keyframes fsm{to{transform:scaleY(2.6)}}
 .fun-sopi[data-mood=think] .fs-all{animation:fst .5s ease-in-out 2 alternate}@keyframes fst{to{transform:rotate(-5deg)}}
 .fs-b.pop{animation:fbp .3s ease-out}@keyframes fbp{0%{transform:scale(.92);opacity:.3}}}
 @media(max-width:560px){.fun-win{padding:12px 18px 12px 12px;gap:12px}.fun-win b{font-size:21px}.fun-win span{font-size:15.500px}.fun-win .fun-sopi{width:66px;height:69px}}
