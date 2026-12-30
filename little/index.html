@@ -546,8 +546,8 @@ D.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest(
   else if(a==='forget'){if(b.dataset.sure){lp({});location.reload();}else{b.dataset.sure=1;b.textContent='Tap again to clear everything';}}});
 function boot(){call({do:'state'}).then(function(r){if(!r||!r.ok){app.innerHTML='<main class="ovr"><h2>We could not open this</h2><p class="nt">'+E(r&&r.msg||'Please check your internet connection.')+'</p><button data-a="reload" onclick="location.reload()">Try again</button></main>';return;}S={};take(r);if(!S.consent[W.KID.prog]&&S.local)consent();else start();});}
 W.KidTest={make:make,PZ:PZ,QB:QB,PB:PB,GB:GB,sdkN:sdkN,state:function(){return {S:S,G:G,WT:WT};},setLeft:function(n){S.play.left=n;},key:key};
-/* the logo goes to the Sopaan home page for a parent; while a child is playing it opens the parent PIN first */
-(function(){var h=D.getElementById('lghome');if(h)h.onclick=function(){if(inPar&&(PT||!S.consent[W.KID.prog]))location.href='../';else parent();};})();
+/* the logo goes to the Sopaan home page for a parent; while a child is playing it opens the parent page first, and from there it goes home */
+(function(){var h=D.getElementById('lghome');if(h)h.onclick=function(){if(inPar||!S||!S.consent)location.href='../';else parent();};})();
 D.addEventListener('submit',function(e){var f=e.target,k=f.dataset.f,v=function(n){return (f.elements[n]||{}).value||'';};if(!k)return;e.preventDefault();er('');
   if(k==='gate'){if(v('v').trim()===f.dataset.v)call({do:'login',val:''}).then(function(r){take(r);PT=r.ptoken;tab='time';ptab();});else er('That is not right. Please ask a grown-up.');}
   else if(k==='pin'||k==='code')call({do:'login',pin:k==='pin'?1:0,val:v('v')}).then(function(r){if(!r.ok)return er(r.msg);PT=r.ptoken;take(r);tab='time';ptab();});
