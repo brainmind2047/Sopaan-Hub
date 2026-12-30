@@ -71,13 +71,13 @@ frac:`<path d="M40 40V12A28 28 0 1 1 12 40Z" fill="currentColor"/><circle cx="40
 PIC.beam=`<rect x="8" y="40" width="64" height="7" rx="2" fill="currentColor"/><path d="M36 48L26 68H46Z" fill="currentColor" fill-opacity=".3" stroke="#1E1B4B" stroke-width="2.4"/><rect x="10" y="18" width="22" height="21" rx="2" fill="#fff" stroke="#1E1B4B" stroke-width="2.4"/><rect x="56" y="26" width="13" height="13" rx="2" fill="#fff" stroke="#1E1B4B" stroke-width="2.4"/>`;
 const pic=k=>`<svg viewBox="0 0 80 80" aria-hidden="true">${PIC[k]}</svg>`;
 const mix=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
-/* n cards: all from different exams or boards, with Maths, Physics and Chemistry in every set, and at most two from the visitor's own country */
+/* n cards: all from different exams or boards, with Maths, Physics and Chemistry in every set, at most two from the visitor's own country, and outside India at most one Indian exam */
 function pick(n,country,ok){ let r=[]; for(let i=0;i<30&&r.length<n;i++) r=pick1(n,country,ok); try{ sessionStorage.setItem('sp_show',JSON.stringify(r)); }catch(e){} return r; }
 function pick1(n,country,ok){ const ids=Object.keys(P).filter(k=>!ok||ok(k)), H=HOME[country]||[]; let last=[]; try{ last=JSON.parse(sessionStorage.getItem('sp_show')||'[]'); }catch(e){}
- const slots=mix(['m','p','c','m',Math.random()<.4?'b':'p','m'].slice(0,n)), out=[], fam={}; let home=0;
- slots.forEach((s,i)=>{ const L=mix(ids.filter(k=>P[k][1]===s&&!fam[P[k][0]]&&!out.some(z=>P[z][6]===P[k][6]))), fr=L.filter(k=>!last.includes(k)), Z=fr.length?fr:L, h=Z.filter(k=>H.includes(P[k][0])), o=Z.filter(k=>!H.includes(P[k][0]));
-  const k=(i<2&&home<2&&h[0])||o[0]||h[0]; if(!k) return; if(H.includes(P[k][0])) home++; fam[P[k][0]]=1; out.push(k); }); return out; }
+ const slots=mix(['m','p','c','m',Math.random()<.4?'b':'p','m'].slice(0,n)), out=[], fam={}, IND=k=>country!=='IN'&&HOME.IN.includes(P[k][0]); let home=0,ind=0;
+ slots.forEach((s,i)=>{ const L=mix(ids.filter(k=>P[k][1]===s&&!fam[P[k][0]]&&!(ind&&IND(k))&&!out.some(z=>P[z][6]===P[k][6]))), fr=L.filter(k=>!last.includes(k)), Z=fr.length?fr:L, h=Z.filter(k=>H.includes(P[k][0])), o=Z.filter(k=>!H.includes(P[k][0]));
+  const k=(i<2&&home<2&&h[0])||o[0]||h[0]; if(!k) return; if(IND(k)) ind++; if(H.includes(P[k][0])) home++; fam[P[k][0]]=1; out.push(k); }); return out; }
 const lev=k=>{ const s=P[k],n=SUB[s[1]]; return s[2].includes(n)?s[3]:n+', '+s[3]; };
 window.SHOW={lev,P,SUB,pic,pick,mix};
-const st=document.createElement('style'); st.textContent=`.sw-m{--sw:#5B3FD6;--sb:#EDE9FC}.sw-p{--sw:#B86A00;--sb:#FFF0CC}.sw-c{--sw:#0F7A55;--sb:#DDF3E8}.sw-b{--sw:#C2410C;--sb:#FFE7DC}`; document.head.appendChild(st);
+const st=document.createElement('style'); st.textContent=`.sw-m{--sw:#5B3FD6;--sb:#EDE9FC}.sw-p{--sw:#8F5200;--sb:#FFF0CC}.sw-c{--sw:#0F7A55;--sb:#DDF3E8}.sw-b{--sw:#C2410C;--sb:#FFE7DC}`; document.head.appendChild(st);
 })();
