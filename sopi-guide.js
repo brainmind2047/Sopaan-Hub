@@ -44,7 +44,7 @@ let vol=num('sopi_vol',1,0,1), rate=num('sopi_rate',1,.5,2);
 function soundRow(row,again){ const i=row.querySelector('input'), B=[...row.querySelectorAll('[data-r]')], p=()=>B.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===rate)); i.value=Math.round(vol*100); p(); i.oninput=()=>{ vol=i.value/100; keep('sopi_vol',vol); if(PL) PL.vol(vol); }; i.onchange=again; B.forEach(b=>b.onclick=()=>{ rate=+b.dataset.r; keep('sopi_rate',rate); p(); again(); }); }
 const key=t=>{ let h=5381; for(const c of t) h=(h*33^c.codePointAt(0))>>>0; return h.toString(36); };
 /* one voice only: Sopi's own recorded lines. Text without a recording is shown and highlighted, never read by another voice. */
-let PL=null, KEYS=null; const kp=fetch((G.voiceBase||'voice/')+'keys.json?v=2').then(r=>r.json()).then(a=>{ KEYS=new Set(a); }).catch(()=>{ KEYS=new Set(); });
+let PL=null, KEYS=null; const kp=fetch((G.voiceBase||'voice/')+'keys.json?v=3').then(r=>r.json()).then(a=>{ KEYS=new Set(a); }).catch(()=>{ KEYS=new Set(); });
 function player(parts,end){ const el=window.__sopiEl||(window.__sopiEl=new Audio()); let dead=false; const C={stop(){ dead=true; el.onended=el.onerror=null; el.pause(); },vol(v){ el.volume=v; }}; el.onended=el.onerror=null; el.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQAAAAA='; el.play().catch(()=>{});
  (async()=>{ await kp; for(const p of parts){ if(dead) return; let u=null; if(p&&p.u){ try{ u=await p.u; }catch(e){} } else if(p&&KEYS.has(key(p))) u=(G.voiceBase||'voice/')+key(p)+'.mp3?v=3'; if(!u||dead) continue; await new Promise(res=>{ el.onended=el.onerror=res; el.src=u; el.volume=vol; el.defaultPlaybackRate=el.playbackRate=rate; el.play().catch(e=>{ if(e.name!=='AbortError') res(); }); }); } if(!dead) end(); })(); return C; }
 let RE=null; function hush(){ clearTimeout(tmr); av.classList.remove('talk'); if(PL){ PL.stop(); PL=null; } const f=RE; RE=null; if(f) f(); }
@@ -125,7 +125,7 @@ const INFO={
  one:['How many students are in a class?',/how many (students|kids|children)|group (class|size)|batch|crowd/i,'Just one! Every live class is one-to-one, so the teacher looks only at your child.',['Live or self-paced?','s:ways']],
  included:['Do live students get the sheets?',/(live|class).*(include|sheets|material|also get)|include.*(live|class)/i,'Yes. Live class students also get the matching self-paced program.',['Live or self-paced?','s:ways']],
  move:['Can I move a class?',/reschedul|(move|change|miss|skip|postpone|cancel).*(class|lesson|time)|absent/i,'Yes. Tell your teacher at least 12 hours before the class starts, and it can be moved.',['Class policy',POL('refund')]],
- doubts:['Who answers my doubts?',/doubts?|ask (a|my|the) (question|teacher)|homework|assignment/i,'Live class students can ask their teacher any time in Sopaan, and the teacher also sets homework. In self-paced sheets, I help you with tips and the solutions.',['Live or self-paced?','s:ways']],
+ doubts:['Who answers my questions?',/doubts?|ask (a|my|the) (question|teacher)|homework|assignment/i,'Live class students can ask their teacher at any time, and the teacher also sets homework. In self-paced programs, you have hints, solutions and me. You can also request a paid session with a teacher.',['Live or self-paced?','s:ways']],
  meeting:['Are there parent meetings?',/parent.*(meet|talk|call)|\bptm\b|meet.*(teacher|parent)/i,'Yes. For live classes, a parent and teacher meeting can be planned whenever you need one.',['For parents','s:sample-report']],
  report:['What is in the report?',/reports?|progress|track|monitor/i,'It shows sheets finished, homework, scores by chapter and what to practice next. Parents choose weekly, fortnightly or monthly.',['See an example','s:sample-report']],
  score:['Do tests give a score?',/estimated score|predict.*score|score.*(sat|act|test)|full.?length|mock/i,'Yes. SAT, PSAT and ACT practice tests use real exam timing and show an estimated score at the end.',['Exam practice','d:exam']],
@@ -165,11 +165,11 @@ const role=()=>(G.role&&G.role())||'';
 const RH={student:[
  ['How do I open a sheet?',/open|start|begin|sheet|lesson/i,'Choose your program, then press Open on the sheet you want. Read the theory first, then practice, and take the test last.'],
  ['Where is my homework?',/homework|assignment|due/i,'Your homework is on your home screen, with the date it is due. Press Open to start it.'],
- ['How do I ask my teacher?',/teacher|doubt|ask|stuck/i,'Open the sheet and press I am stuck at the top. Your question goes to your teacher with the name of the sheet.'],
+ ['How do I ask my teacher?',/teacher|doubt|ask|stuck/i,'Open the sheet and press I am stuck at the top. If you have live classes, your question goes to your teacher. If you learn on your own, you can request a paid session there.'],
  ['What do the two buttons mean?',/finish|save|close|button/i,'Save and close keeps your work, so you can come back later. I am finished locks the sheet and sends your result.'],
  ['Can I try a test again?',/again|retry|attempt|locked|reopen/i,'A finished sheet is locked, so your result is honest. If you need another try, ask your teacher to open it again.'],
  ['I need more practice',/more practice|hard|difficult|weak|extra|do not understand|don.?t understand/i,'Well done for asking! Press I need more practice on your home screen and type the topic. Extra sheets will come to you there.'],
- ['Can a live teacher help me?',/live|class|tutor|expert|person/i,'Yes! A Sopaan expert can teach you one to one in Maths, Physics or Chemistry, and the first class is free. Ask a parent to press Talk to a person.'],
+ ['Can a live teacher help me?',/live|class|tutor|expert|person/i,'Yes! On your home screen, you can request a paid session in Maths, Physics or Chemistry. We send your parent the price and a time first.'],
  ['Give me a study tip',/tip|study|focus|remember|exam/i,'Study for about thirty minutes, take a short break, and finish with a few questions from last week. You can do this!'],
  ['I feel stressed',/stress|worr|sad|nervous|afraid|scared|tired/i,'Thank you for telling me. Take three slow breaths, and then try just one easy question. If the worry stays, please talk to a parent, a teacher or another adult you trust.']],
 teacher:[
