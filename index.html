@@ -2216,12 +2216,12 @@ const XB=[
  ['camb','Cambridge','Maths, Sciences, Business, Economics and Accounting','#0F5C63','ib','CAIE'],
  ['ib','IB','Maths AA and AI, Physics, Chemistry and Biology at SL and HL','#2E6B47','myp','IB'],
  ['edx','Edexcel','Maths and Further Maths, with exam-style papers','#8A5A2B','exam','EDX'],
- ['us','US Common Core','Math and English, Algebra 1 and 2, Geometry and Pre-calculus','#2D6496','uscc','US'],
+ ['us','US Common Core','Math and English, Algebra 1 and 2, Geometry, Trigonometry and Pre-calculus','#2D6496','uscc','US'],
  ['ap','AP · Advanced Placement','College Board AP courses: Calculus, Precalculus, Statistics, Physics, Chemistry, Biology and English Language','#A21C5B','sat','AP'],
  ['ont','Ontario','Math, Science, English, Physics, Chemistry and Biology for the Ontario curriculum','#4B3A7A','uscc','ON'],
  ['sat','SAT, PSAT & ACT','Complete courses, Reading & Writing, and full-length practice tests','#A34520','sat','SAT'],
  ['oly','Olympiads & talent search','Maths, Science, English and Reasoning, with mock tests','#C2410C','oly','OLY'],
- ['coll','College & more','College Calculus I to III, Oxford MAT and Financial Maths','#655D4C','cuet','COL']];
+ ['coll','College & more','College Calculus I to III, Deep Maths, Oxford MAT and Financial Maths','#655D4C','cuet','COL']];
 const XC=n=>'Class '+n, XG=n=>'Grade '+n;
 function xlv(p,bk){ const id=p.id||'', n=p.name||''; let m;
   if(bk==='cbse'){ if(id==='CBSE-BRIDGE') return [XC(9)]; if(id==='CT-ALL') return [3,4,5,6,7,8].map(XC); if(id==='CBSE-PCMB'||id==='PHYCOP') return [XC(11),XC(12)];
@@ -2232,11 +2232,11 @@ function xlv(p,bk){ const id=p.id||'', n=p.name||''; let m;
   if(bk==='edx') return id==='IG'||/^CALC-I4/.test(id)?['IGCSE']:/^(P2|EFM-CP2|STAT-AL|ALEVEL-PP|CALC-EDIAL|CALC-E9MA0)$/.test(id)?['A Level']:[];
   if(bk==='ib'){ if(/^MYP\d/.test(id)) return ['MYP Maths']; if(/^IBM-CORE/.test(id)) return ['Diploma Maths AA','Diploma Maths AI']; if(/^(IB|CALC-IB|CHEM-IB)/.test(id)) return [/^IBPHY/.test(id)?'Diploma Physics':/^IBBIO/.test(id)?'Diploma Biology':/^CHEM-IB/.test(id)?'Diploma Chemistry':/AA/.test(id)?'Diploma Maths AA':'Diploma Maths AI']; return []; }
   if(bk==='ap') return !/^(AP|CALC-AP|ENG-APLANG)/.test(id)?[]:[/^CALC-|STAT/.test(id)?(/STAT/.test(id)?'AP Statistics':'AP Calculus'):/PHY/.test(id)?'AP Physics':/CHEM/.test(id)?'AP Chemistry':/BIO/.test(id)?'AP Biology':'AP English'];
-  if(bk==='us'){ if(m=id.match(/^(?:MW|JR)-G(\d)$/)) return [XG(m[1])]; if(m=id.match(/^ENG-CC(\d+)$|^USCC(\d)-ALL$/)) return [XG(m[1]||m[2])]; const t={USCCL1:6,USCCL2:7,USCCL3:8,USCC:8,ALG1:9,GEOM:10,ALG2:11,'CALC-PRE':12}[id]; return t?[XG(t)]:[]; }
+  if(bk==='us'){ if(m=id.match(/^(?:MW|JR)-G(\d)$/)) return [XG(m[1])]; if(m=id.match(/^ENG-CC(\d+)$|^USCC(\d)-ALL$/)) return [XG(m[1]||m[2])]; const t={USCCL1:6,USCCL2:7,USCCL3:8,USCC:8,ALG1:9,GEOM:10,ALG2:11,TRIG:11,CGEO:11,TFUN:12,DEEPM:12,'CALC-PRE':12}[id]; return t?[XG(t)]:[]; }
   if(bk==='ont'){ if(/^ON-(MATH|SCI)-SR$/.test(id)) return [XG(11),XG(12)]; const t={MTH1W:9,SNC1W:9,ENL1W:9,MPM2D:10,SNC2D:10,'CHEM-ON11':11,'CHEM-ON12':12}[id]||(/^(MCR|SBI|SPH)3U$/.test(id)?11:/^(MHF|MCV|MDM|SBI|SPH)4U$/.test(id)?12:0); return t?[XG(t)]:[]; }
   if(bk==='sat') return id==='SAT-PSAT'?['SAT','PSAT/NMSQT']:id==='ACT-SAT'?['SAT','ACT']:/^SAT/.test(id)?['SAT']:/^PSAT/.test(id)?['PSAT/NMSQT']:/^ACT/.test(id)?['ACT']:[];
   if(bk==='oly'){ if(id==='NTSE-PREP') return [XC(10),'Talent search']; if(id==='NMMS') return [XC(8),'Talent search']; if(/^OLY-(IOQM|ALG)$/.test(id)) return ['IOQM & Algebra']; m=id.match(/^OLY-[A-Z]+-(KG|\d+)$/); return m?[m[1]==='KG'?'Senior KG':XC(m[1])]:[]; }
-  if(bk==='coll') return /^(CALC-COL|CALCX$|MAT$|FIN-MATH$)/.test(id)?['All courses']:[];
+  if(bk==='coll') return /^(CALC-COL|CALCX$|MAT$|FIN-MATH$|TRIG$|CGEO$|TFUN$|DEEPM$)/.test(id)?['All courses']:[];
   return []; }
 const XORD=['Senior KG',...[1,2,3,4,5,6,7,8,9,10,11,12].map(XC),'ISC Class 11','ISC Class 12',...[3,4,5,6,7,8,9,10,11,12].map(XG),'Lower Secondary','IGCSE','AS & A Level','A Level','MYP Maths','Diploma Maths AA','Diploma Maths AI','Diploma Physics','Diploma Chemistry','Diploma Biology','AP Calculus','AP Statistics','AP Physics','AP Chemistry','AP Biology','AP English','SAT','PSAT/NMSQT','ACT','IOQM & Algebra','Talent search','All courses'];
 /* school stages: how each system groups its grades */
