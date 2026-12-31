@@ -1104,6 +1104,7 @@ const BOARDS=[
  ['cambridge','Cambridge','Lower Secondary Stages 7 to 9, IGCSE 0580, 0606 and 0607, and AS & A Level 9709','#0F5C63'],
  ['igcse','IGCSE','Edexcel IGCSE Mathematics','#8A5A2B'],
  ['alevel','A Level','Edexcel A Level and International A Level','#5B6B2E'],
+ ['deep','Sopaan Deep Maths','Trigonometry, Coordinate Geometry and Trigonometric Functions in Depth: full theory, moving graphs and practice without end','#4B34C9'],
  ['more','College, Ontario & more','College calculus, Ontario, MAT and extra practice','#655D4C'],
  ['cbse','CBSE','Classes 6 to 12, from Foundation to Board level','#1F3B6B'],
  ['icse','ICSE & ISC','ICSE Classes 6 to 10 and ISC Classes 11 and 12 as per the latest CISCE syllabus, with Exam Ready quizzes','#7A2E3B'],
@@ -1139,9 +1140,9 @@ function bLabel(p){ const n=(p.name||'')+' '+(p.board||'');
   if(/^CUET/.test(p.id||'')) return (p.board||'').split(' · ')[1]||'CUET UG';
   if(p.group==='Mind Lab'||/^MIND/.test(p.id||'')) return 'Reasoning & Aptitude';
   if(/JEE|NEET|Physics Mastery/i.test(n)) return 'JEE & NEET'; if(/Ontario/i.test(n)) return 'Ontario';
-  return {sat:'SAT, PSAT & ACT',cbse:'CBSE',icse:'ICSE',cambridge:'Cambridge',uscc:'US school',ib:'IB Diploma',myp:'IB MYP',ap:'AP',igcse:'IGCSE',alevel:'A Level',more:'More'}[boardOf(p)]||'More'; }
+  return {deep:'Deep Maths',sat:'SAT, PSAT & ACT',cbse:'CBSE',icse:'ICSE',cambridge:'Cambridge',uscc:'US school',ib:'IB Diploma',myp:'IB MYP',ap:'AP',igcse:'IGCSE',alevel:'A Level',more:'More'}[boardOf(p)]||'More'; }
 const BORDER=['CBSE','ICSE','Cambridge','JEE & NEET','IB MYP','IB Diploma','IGCSE','A Level','AP','US school','Ontario','SAT','More'];
-function boardOf(p){ const id=p.id||'', b=p.board||'', n=(p.name||'')+' '+b;
+function boardOf(p){ if(/^(TRIG|CGEO|TFUN|DEEPM)$/.test(p.id||'')) return 'deep'; const id=p.id||'', b=p.board||'', n=(p.name||'')+' '+b;
   if(/^JEE-/.test(id)) return 'jee';
   if(p.group==='SAT'||p.group==='ACT'||p.group==='PSAT'||/^(SAT|ACT|PSAT)/.test(id)) return 'sat';
   if(p.group==='ICSE'||/^(ICSE|ISC)\d/.test(id)) return 'icse';
