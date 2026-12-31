@@ -1,0 +1,6 @@
+Sopi's voice is a computer voice (machine-generated speech). No real person is speaking.
+It is made with Supertonic 2 by Supertone Inc. (c) 2026 Supertone Inc.
+Model: BigScience Open RAIL-M licence, dated August 18, 2022. The full text is in LICENSE-model.txt beside this file. Original: https://huggingface.co/Supertone/supertonic-2/blob/main/LICENSE
+The use restrictions of that licence (Section 4 and Attachment A) also apply to anyone who uses these files. For example: do not copy a person's voice without consent, always say that the speech is machine-generated, do not use it to harass or defame.
+Sample code: MIT licence, see LICENSE-code.txt. Sound engine: ONNX Runtime Web, MIT licence. Text rules: sherpa-onnx, Apache 2.0 licence.
+The model files were converted for use in a web page. Brain & Mind Academy is not connected with Supertone Inc.
