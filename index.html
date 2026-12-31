@@ -1141,7 +1141,7 @@ function bLabel(p){ const n=(p.name||'')+' '+(p.board||'');
   if(p.group==='Mind Lab'||/^MIND/.test(p.id||'')) return 'Reasoning & Aptitude';
   if(/JEE|NEET|Physics Mastery/i.test(n)) return 'JEE & NEET'; if(/Ontario/i.test(n)) return 'Ontario';
   return {deep:'Deep Maths',sat:'SAT, PSAT & ACT',cbse:'CBSE',icse:'ICSE',cambridge:'Cambridge',uscc:'US school',ib:'IB Diploma',myp:'IB MYP',ap:'AP',igcse:'IGCSE',alevel:'A Level',more:'More'}[boardOf(p)]||'More'; }
-const BORDER=['CBSE','ICSE','Cambridge','JEE & NEET','IB MYP','IB Diploma','IGCSE','A Level','AP','US school','Ontario','SAT','More'];
+const BORDER=['CBSE','ICSE','Cambridge','JEE & NEET','IB MYP','IB Diploma','IGCSE','A Level','AP','US school','Ontario','SAT','Deep Maths','More'];
 function boardOf(p){ if(/^(TRIG|CGEO|TFUN|DEEPM)$/.test(p.id||'')) return 'deep'; const id=p.id||'', b=p.board||'', n=(p.name||'')+' '+b;
   if(/^JEE-/.test(id)) return 'jee';
   if(p.group==='SAT'||p.group==='ACT'||p.group==='PSAT'||/^(SAT|ACT|PSAT)/.test(id)) return 'sat';
@@ -2202,7 +2202,7 @@ function heroMock(){ return `<div class="emock" role="img" aria-label="Example o
   <div class="emk-row"><div class="emk-ring" style="--p:62"><span>62%</span></div><div class="emk-next"><span>Next step</span><b>Science 2 · Conflicting viewpoints</b><em>Practise · 6 questions left</em></div></div>
   <div class="emk-bars">${[['English',82,'#4F35C8'],['Math',73,'#4F35C8'],['Reading',75,'#4F35C8'],['Science',68,'#4F35C8']].map(([t,v,c])=>`<div><span>${t}</span><i><b style="width:${v}%;background:${c}"></b></i><em>${v}%</em></div>`).join('')}</div>
   <div class="emk-foot"><span>Estimated ACT <b>28</b></span><span><b>12-day</b> streak</span><span>Report sent to parent</span></div><p class="emk-eg">Example of a student’s page</p></div>`; }
-const EXAMICON={'d:exam':'✎','d:jr':'🧒',sat:'SAT',cbse:'CBSE',jee:'JEE',uscc:'US',ib:'IB',myp:'MYP',ap:'AP',igcse:'IG',alevel:'AL',more:'+'};
+const EXAMICON={'d:exam':'✎','d:jr':'🧒',sat:'SAT',cbse:'CBSE',jee:'JEE',uscc:'US',ib:'IB',myp:'MYP',ap:'AP',igcse:'IG',alevel:'AL',deep:'DM',more:'+'};
 function examReadySec(){ const L=(catalog||[]).filter(isExam); if(!L.length) return '';
   const C=EXAMCATS.map(c=>{ const ps=L.filter(p=>examCat(p)===c); return {c,n:ps.length,papers:ps.reduce((t,p)=>t+(+p.count||0),0)}; }).filter(x=>x.n);
   const D={'A Level':'Edexcel Maths Papers 1 & 2 and Further Maths Core Pure, 2018 to 2025','IB Diploma':'Maths AA and AI practice paper sets, SL and HL','CBSE Class 10':'Board-pattern sample papers, Standard and Basic','SAT':'Digital SAT full-length tests at three levels of difficulty','PSAT/NMSQT':'Complete course with full-length practice tests','ACT':'Complete course with full-length English, Math, Reading & Science tests'};
