@@ -44,7 +44,7 @@ let vol=num('sopi_vol',1,0,1), rate=num('sopi_rate',1,.5,2);
 function soundRow(row,again){ const i=row.querySelector('input'), B=[...row.querySelectorAll('[data-r]')], p=()=>B.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===rate)); i.value=Math.round(vol*100); p(); i.oninput=()=>{ vol=i.value/100; keep('sopi_vol',vol); if(PL) PL.vol(vol); }; i.onchange=again; B.forEach(b=>b.onclick=()=>{ rate=+b.dataset.r; keep('sopi_rate',rate); p(); again(); }); }
 const key=t=>{ let h=5381; for(const c of t) h=(h*33^c.codePointAt(0))>>>0; return h.toString(36); };
 /* one voice only: Sopi's own recorded lines. Text without a recording is shown and highlighted, never read by another voice. */
-let PL=null, KEYS=null; const kp=fetch((G.voiceBase||'voice/')+'keys.json?v=5').then(r=>r.json()).then(a=>{ KEYS=new Set(a); }).catch(()=>{ KEYS=new Set(); });
+let PL=null, KEYS=null; const kp=fetch((G.voiceBase||'voice/')+'keys.json?v=6').then(r=>r.json()).then(a=>{ KEYS=new Set(a); }).catch(()=>{ KEYS=new Set(); });
 function player(parts,end){ const el=window.__sopiEl||(window.__sopiEl=new Audio()); let dead=false; const C={stop(){ dead=true; el.onended=el.onerror=null; el.pause(); },vol(v){ el.volume=v; }}; el.onended=el.onerror=null; el.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQAAAAA='; el.play().catch(()=>{});
  (async()=>{ await kp; for(const p of parts){ if(dead) return; let u=null; if(p&&p.u){ try{ u=await p.u; }catch(e){} } else if(p&&KEYS.has(key(p))) u=(G.voiceBase||'voice/')+key(p)+'.mp3?v=5'; if(!u||dead) continue; await new Promise(res=>{ el.onended=el.onerror=res; el.src=u; el.volume=vol; el.defaultPlaybackRate=el.playbackRate=rate; el.play().catch(e=>{ if(e.name!=='AbortError') res(); }); }); } if(!dead) end(); })(); return C; }
 let RE=null; function hush(){ clearTimeout(tmr); av.classList.remove('talk'); if(PL){ PL.stop(); PL=null; } const f=RE; RE=null; if(f) f(); }
@@ -231,5 +231,7 @@ q('form').onsubmit=e=>{ e.preventDefault(); const t=inp.value.trim(); if(!t) ret
 
 /* other parts of the page can use her voice: G.read(address of the recording, what to do at the end); it stops anything she says now */
 G.read=(u,end)=>{ hush(); RE=end; const me=player([{u}],()=>{ if(PL===me) PL=null; const f=RE; RE=null; if(f) f(); }); PL=me; }; G.hush=hush;
+/* other parts of the page can add questions for signed-in people: G.help('student',[[question, words, answer]]) */
+G.help=(r,L)=>{ if(RH[r]&&!RH[r].some(x=>x[0]===L[0][0])) RH[r]=L.concat(RH[r]); };
 G.face=FACE; G.show=open; G.hide=k=>{ if(box.hidden) return; if(k){ box.hidden=true; q('.sg-open').hidden=false; } else close(); }; G.place=on=>{ if(!on) G.hide(); root.hidden=!on; root.style.display=on?'':'none'; root.classList.toggle('sg-in',!!rl()); };
 })();

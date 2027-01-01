@@ -991,7 +991,7 @@ async function api(action,data){
   }catch(e){ return {ok:false,msg:'Could not reach the server. Check your internet and try again.'}; }
 }
 function toast(t){ msg=t; const old=document.getElementById('toast'); if(old) old.remove(); if(!t) return; const d=document.createElement('div'); d.id='toast'; d.setAttribute('role','status'); d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#211E1A;color:#FBF9F4;padding:11px 18px;border-radius:99px;font-size:14.5px;z-index:130;max-width:92vw;text-align:center'; d.textContent=t; document.body.appendChild(d); setTimeout(()=>{ if(msg===t){ d.remove(); msg=''; } },4500); }
-function signOut(m){ if(window.photoSignOut) photoSignOut(); if(window.workReset) workReset(); if(window.bookClose) bookClose(); if(window.planClose) planClose(); if(window.comebackClose) comebackClose(); if(window.fixClose) fixClose(); token=null; role=''; LS.del('sopaan-token'); LS.del('sopaan-role'); D=null; sel=null; selT=null; clearInterval(poller); view={page:'home',loginRole:view.loginRole||'student'}; render(); if(m) toast(m); }
+function signOut(m){ if(window.photoSignOut) photoSignOut(); if(window.workReset) workReset(); if(window.bookClose) bookClose(); if(window.planClose) planClose(); if(window.comebackClose) comebackClose(); if(window.fixClose) fixClose(); if(window.coinsClose) coinsClose(); token=null; role=''; LS.del('sopaan-token'); LS.del('sopaan-role'); D=null; sel=null; selT=null; clearInterval(poller); view={page:'home',loginRole:view.loginRole||'student'}; render(); if(m) toast(m); }
 async function refresh(){ const j=await api('me'); if(j.ok){ D=j; render(); } else if(j.code!=='token'){ toast(j.msg); } }
 function header(nav,badge){ return `<header class="top"><div class="bar"><button class="brand" data-home type="button"><span class="lgs"><img class="lgw" src="img/bma-word-light.svg?v=1" width="52" height="25" alt=""><i></i><img class="lgi" src="img/sopaan-logo.svg?v=2" width="42" height="42" alt=""></span><span><span class="bt1">Brain &amp; Mind Academy</span><span class="bt2">Sopaan${nav?' · '+nav:''}</span></span></button>${badge?`<span class="role">${badge}</span>`:''}<span style="flex:1"></span>${token?'<button class="btn ghost sm" data-diag="" type="button" style="margin-right:6px">Diagnostic tests</button>'+(typeof D!=='undefined'&&D&&(D.role==='admin'||D.role==='teacher')?'<button class="btn ghost sm" data-chpw type="button" style="margin-right:6px">Change password</button>':'')+'<button class="btn ghost sm" data-signout type="button">Sign out</button>':''}</div></header>`; }
 const loading=()=>`<div class="loading"><span class="spin" aria-hidden="true"></span>Loading…</div>`;
@@ -2098,7 +2098,7 @@ function bgState(){ try{ const o=JSON.parse(localStorage.getItem(BG_KEY)||'{}');
 function bgSave(o){ try{ localStorage.setItem(BG_KEY,JSON.stringify(Object.assign({d:today()},o))); }catch(e){} }
 const bgUsed=()=>!!bgState().used;
 let BGDATA=null;
-async function bgData(){ if(BGDATA) return BGDATA; const r=await fetch('free/ll-free.json?v=2'); BGDATA=await r.json(); return BGDATA; }
+async function bgData(){ if(BGDATA) return BGDATA; const r=await fetch('free/ll-free.json?v=3'); BGDATA=await r.json(); return BGDATA; }
 function bgRng(seed){ let h=2166136261; for(const c of String(seed)){ h^=c.charCodeAt(0); h=Math.imul(h,16777619)>>>0; } return ()=>{ h=Math.imul(h^(h>>>15),2246822507)>>>0; h=Math.imul(h^(h>>>13),3266489909)>>>0; h^=h>>>16; return (h>>>0)/4294967296; }; }
 function bgShuffle(a,r){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 const BGTOPICS=[['LL-01','Analogy & Classification'],['LL-02','Number & Letter Series'],['LL-03','Coding–Decoding'],['LL-04','Blood Relations'],['LL-05','Direction & Distance'],['LL-06','Order, Ranking & Seating'],['LL-07','Syllogism & Inequalities'],['LL-08','Maths Operations, Clock & Calendar'],['LL-09','Venn, Puzzles & Data Sufficiency'],['LL-12','Input–Output'],['LL-13','Vedic Maths · Speed Tricks']];
@@ -2122,7 +2122,7 @@ function bgEndCta(msg){ const fp=freeProg();
   return `<div class="bgend"><h3>${msg}</h3><p>That's today's free activity. Come back tomorrow for a new one, or unlock every topic at all 5 levels, timed tests of your choice, unlimited practice and progress reports.</p>
    <div class="row" style="gap:10px;justify-content:center;flex-wrap:wrap">${fp&&canBuy(fp)?`<button class="btn sgold" type="button" data-bgbuy>Add Logic Ladder to cart · ${money(priceOf(fp),CUR)} a year</button>`:''}<button class="btn ghost" type="button" data-bgenq>Ask about classes or courses</button></div></div>`; }
 /* the reasoning sheet itself is in brain-gym.js: rounds, pictures, sounds and the report */
-let BGJS=null; const bgJs=()=>window.BrainGym?Promise.resolve():(BGJS=BGJS||new Promise((ok,no)=>{ const s=document.createElement('script'); s.src='brain-gym.js?v=2'; s.onload=ok; s.onerror=()=>{ BGJS=null; no(); }; document.head.appendChild(s); }));
+let BGJS=null; const bgJs=()=>window.BrainGym?Promise.resolve():(BGJS=BGJS||new Promise((ok,no)=>{ const s=document.createElement('script'); s.src='brain-gym.js?v=3'; s.onload=ok; s.onerror=()=>{ BGJS=null; no(); }; document.head.appendChild(s); }));
 async function bgQuiz(topic){ let st=bgState(), again=st.used==='quiz'&&st.run&&st.topic; if(again) topic=st.topic; else if(bgUsed()){ toast('Today\'s free activity is used. Come back tomorrow.'); return; }
   if(!token&&!visGet()){ gate('reasoning',()=>bgQuiz(topic)); return; }
   if(!again&&!(await bgServerOk('quiz:'+topic))) return;
@@ -2747,6 +2747,7 @@ function studentView(){
   return header('','Student')+`<div class="wrap" style="display:flex;flex-direction:column;gap:22px">${noticesHtml(D.notices)}${accessCard()}${qiThanks()}
    <div><span style="font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--goldtx);font-weight:700">${noProg?'Chosen for you by your teacher':progs.length>1?'Your programs':'Your program'}</span>${progs.length>1?stuProgGroups(progs):''}<div style="display:flex;gap:14px;align-items:center;margin:6px 0">${window.picButton?picButton(s):''}<h1 style="font-size:34px;min-width:0">${esc(curName)}</h1></div><span style="color:var(--soft)">${stuProg==='DIAG-PDF'?'Ready to download':noProg?(D.homework||[]).filter(h=>h.done).length+' of '+(D.homework||[]).length+' done':done+' of '+its.length+' done'} · <b>${esc(s.name)}</b> <span class="mono">${esc(s.id)}</span> · devices ${s.devices} / 3</span></div>
    <div class="card" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;${live?'border:2px solid #2E6B47;background:#F3FAF5':''}"><div><span style="font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:${live?'#1F5A37':'var(--goldtx)'};font-weight:700">${live?'Your class is live':'Live class'}</span><h2 style="font-size:22px;margin-top:4px">${s.meet?'With '+esc(s.teacherName||'your teacher'):(D.slots||[]).length||(D.next||[]).length?'Your class link is on its way':'You are learning at your own pace'}</h2><span style="color:var(--soft);font-size:14.5px">${s.meet?D.classMinutes+'-minute live one-to-one class'+(s.wb?', with a shared Canva whiteboard':''):((D.slots||[]).length||(D.next||[]).length?'Your teacher will add it before your class.':'Want a live teacher as well? See the card below.')}</span></div><div class="row">${classButtons(s,'student',live)}</div></div>
+   ${window.coinCard?coinCard():''}
    ${stuDiagCard()}
    ${!noProg&&window.sheetPlanCard?sheetPlanCard(stuProg):''}${!noProg&&stuProg!=='DIAG-PDF'&&window.practiceCard?practiceCard(stuProg):''}
    ${noProg||stuProg==='DIAG-PDF'?'':progressCard()}
@@ -2774,7 +2775,7 @@ function noticesHtml(list,canDelete){ return (list||[]).map(n=>`<div class="noti
 let CUR_SHEET='';
 window.addEventListener('message',e=>{ const d=e.data, f=document.getElementById('sframe'); if(!d||d.sopaan!=='rev'||!f||e.source!==f.contentWindow||!CUR_SHEET||role!=='student') return;
   const right=(d.right||[]).slice(0,200), wrong=(d.wrong||[]).slice(0,200), given=d.given&&typeof d.given==='object'?d.given:{};
-  if(/^REV-/.test(CUR_SHEET)) api('revisionResult',{session:CUR_SHEET,right,wrong,given}).then(j=>{ if(j&&j.ok){ if(D) D.revision=j.info; toast([j.mastered?j.mastered+' mastered!':'',j.moved?j.moved+' moved to a longer gap':'',j.early?j.early+' right (they still come back on their day)':'',j.back?j.back+' back tomorrow':''].filter(Boolean).join(' · ')||'Saved'); } }).catch(()=>{});
+  if(/^REV-/.test(CUR_SHEET)) api('revisionResult',{session:CUR_SHEET,right,wrong,given}).then(j=>{ if(j&&j.ok){ if(D) D.revision=j.info; if(j.coins&&window.coinsShow){ coinsShow(j.coins,{}); return; } toast([j.mastered?j.mastered+' mastered!':'',j.moved?j.moved+' moved to a longer gap':'',j.early?j.early+' right (they still come back on their day)':'',j.back?j.back+' back tomorrow':''].filter(Boolean).join(' · ')||'Saved'); } }).catch(()=>{});
   else if(wrong.length||/^CT/.test(CUR_SHEET)) api('revisionAdd',{item:CUR_SHEET,part:String(d.part||''),right,wrong,given}).then(j=>{ if(j&&j.ok&&j.info&&D) D.revision=j.info; if(j&&j.ok&&j.fixed!==undefined) toast(j.fixed?'Quick check '+j.check+'. You fixed it!':'Quick check '+j.check+'. Good try. '+(D&&D.student&&D.student.teacherName?'Your teacher will go through it with you.':'We will bring this topic back.')); }).catch(()=>{}); });
 function revisionCard(){ const r=D&&D.revision; return r&&(r.total||r.mastered)&&window.comebackCard?comebackCard(r):''; }
 async function openRevision(o){ const host=document.getElementById('modal'); host.innerHTML=`<div class="sheetwrap">${loading()}</div>`;
@@ -2786,7 +2787,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closes
 window.addEventListener('message',e=>{ const d=e.data, f=document.getElementById('sframe'); if(!d||d.sopaan!=='tick'||!f||e.source!==f.contentWindow||!CUR_SHEET||role!=='student') return;
   api('playTick',{item:CUR_SHEET}).then(j=>{ if(!j||!j.ok||j.skip) return; CUR_PLAY=j.play; try{ f.contentWindow.postMessage({sopaanPlay:j.play,done:!!j.done},'*'); }catch(e){} }).catch(()=>{}); });
 window.addEventListener('message',e=>{ const d=e.data, f=document.getElementById('sframe'); if(!d||d.sopaan!=='score'||!f||e.source!==f.contentWindow||!CUR_SHEET) return;
-  api('score',{item:CUR_SHEET,part:String(d.part||''),name:String(d.name||''),c:+d.c,n:+d.n}).then(j=>{ if(j&&j.ok&&!j.duplicate&&D&&D.scores) D.scores.push({item:CUR_SHEET,part:d.part,name:d.name,c:+d.c,n:+d.n,on:Date.now()}); }).catch(()=>{}); });
+  const it=CUR_SHEET; api('score',{item:CUR_SHEET,part:String(d.part||''),name:String(d.name||''),c:+d.c,n:+d.n}).then(j=>{ if(j&&j.ok&&!j.duplicate&&D&&D.scores) D.scores.push({item:CUR_SHEET,part:d.part,name:d.name,c:+d.c,n:+d.n,on:Date.now()}); if(j&&j.coins&&window.coinsShow&&CUR_SHEET===it) coinsShow(j.coins,{item:it,part:String(d.part||'')}); }).catch(()=>{}); });
 const SCT={act:[[0,1],[.1,8],[.2,12],[.3,15],[.4,18],[.5,20.5],[.6,23],[.7,26],[.8,29],[.9,32.5],[1,36]],psat:[[0,160],[.2,300],[.4,420],[.5,480],[.6,540],[.7,600],[.8,660],[.9,710],[1,760]]};
 const scI=(T,x)=>{ for(let i=1;i<T.length;i++) if(x<=T[i][0]){ const a=T[i-1],b=T[i]; return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]); } return T[T.length-1][1]; };
 function estOf(item,parts){ const g=k=>parts.find(p=>p.part===k), pc=p=>p?p.c/p.n:null;
@@ -3095,6 +3096,7 @@ function homeTab(kind){
   <div class="row" style="align-items:stretch;gap:16px">
    ${box("Today's classes",today.length,today.length?today.map(o=>{ const s=st.find(x=>x.id===o.sid)||{id:o.sid}; return `<div class="row" style="justify-content:space-between;border-bottom:1px solid #EFE8D6;padding:8px 0"><span><b>${esc(fmtTime(o.start))}</b> · ${esc(s.name||s.id)}${window.photoWaiting?photoWaiting(s.id):''}</span>${s.meet?classButtons(s,kind,s.live):''}</div>`; }).join(''):'<span style="color:var(--soft)">No classes today.</span>','p-info')}
    ${box('Open doubts',od.length,od.slice(0,5).map(d=>`<div style="border-bottom:1px solid #EFE8D6;padding:8px 0"><b>${esc(nm(d.sid))}</b>: ${esc(d.question)}<span style="color:var(--soft)">${window.photoCount?photoCount(d):''}</span></div>`).join('')+(od.length?'<button class="btn ghost sm" data-tab="doubts" type="button" style="margin-top:8px">Answer doubts</button>':''),'p-gold')}
+   ${window.coinStaffBox&&coinStaffBox()?box('Sopi Coins',coinStaffBox().n,coinStaffBox().html,'p-gold'):''}
    ${window.fixTeach&&fixTeach().n?box('Teach again',fixTeach().n,fixTeach().html,'p-gold'):''}
    ${window.planBox&&planBox().n?box('Practice Plans to look at',planBox().n,planBox().html,'p-gold'):''}
    ${window.bookWaitBox&&bookWaitBox()?box('School marks to confirm',st.reduce((a,s)=>a+(s.bookWait||0),0),bookWaitBox(),'p-gold'):''}
@@ -3478,7 +3480,7 @@ window.SopaanGuide={ catalog:()=>catalog||[], currency:()=>CUR, fmt:v=>money(v,C
   go:k=>{ SopaanGuide.hide(); setTimeout(()=>k==='exams'?openPrices():goSection(k==='try'?(document.getElementById('trysheet')?'trysheet':'free'):k),60); },
   actions:p=>{ const A=[], x=f=>()=>{ SopaanGuide.hide(); setTimeout(f,60); }; if(p.demo) A.push(['Open the free lesson',x(()=>openSample(p.demo)),1]); if(!(p.incl||[]).length) A.push(['See the chapters',x(()=>openOwn(p.id))]); A.push([(CUR==='INR'?PAY.upi:PAY.card)?'Buy this program':'Ask to buy',x(()=>openBuy(p))]); return A; } };
 </script>
-<script src="sopi-guide.js?v=19"></script>
+<script src="sopi-guide.js?v=20"></script>
 <script src="placement.js?v=1"></script>
 <script src="sopi-study.js?v=7"></script>
 <script src="free-look.js?v=2"></script>
@@ -3492,6 +3494,7 @@ window.SopaanGuide={ catalog:()=>catalog||[], currency:()=>CUR, fmt:v=>money(v,C
 <script src="sheet-plan.js?v=1"></script>
 <script src="comeback-book.js?v=1"></script>
 <script src="fixit-sheet.js?v=1"></script>
+<script src="sopi-coins.js?v=1"></script>
 <script src="logo-home.js?v=1"></script>
 <script>SopaanGuide.place(!REF&&view.page!=='refer');</script>
 </body>
